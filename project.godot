@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 EventBus="*uid://dg24gxd30rlp4"
 SaveManager="*uid://b3yqk3326nn16"
+ImpiantiManager="*uid://82wnv8bvhhig"
 
 [display]
 
