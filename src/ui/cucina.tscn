@@ -2,9 +2,16 @@
 
 [ext_resource type="Script" uid="uid://dud66pnkrfwsw" path="res://src/ui/cucina.gd" id="1_dxedf"]
 [ext_resource type="Texture2D" uid="uid://criwef370kyv7" path="res://assets/sprites/rooms/kitchen_1280x720_on.png" id="1_ou3a7"]
-[ext_resource type="Script" uid="uid://b1rcdcah2ycin" path="res://src/ui/interruttore_luce.gd" id="2_i0kxr"]
 [ext_resource type="Texture2D" uid="uid://bj1cv0pxvqnwe" path="res://assets/sprites/rooms/kitchen_1280x720_off.png" id="3_dxedf"]
+[ext_resource type="Texture2D" uid="uid://8oobufhlf24f" path="res://assets/sprites/overlays/overlay_faucet.png" id="5_5khjx"]
 [ext_resource type="Texture2D" uid="uid://bvofrca3helww" path="res://assets/sprites/overlays/overlay_burners.png" id="5_djaxb"]
+[ext_resource type="Texture2D" uid="uid://c2qg061cry4cu" path="res://assets/sprites/overlays/overlay_oven.png" id="6_j7vya"]
+
+[sub_resource type="GDScript" id="GDScript_lcrm8"]
+script/source = "extends Button
+
+# Alla pressione switcha lo sfondo tra illuminato e non
+"
 
 [node name="Cucina" type="Node2D" unique_id=1913764842]
 script = ExtResource("1_dxedf")
@@ -26,7 +33,7 @@ offset_right = 81.0
 offset_bottom = 436.0
 mouse_default_cursor_shape = 2
 flat = true
-script = ExtResource("2_i0kxr")
+script = SubResource("GDScript_lcrm8")
 
 [node name="Interruttore_burners" type="Button" parent="." unique_id=1380898935]
 offset_left = 886.0
@@ -41,5 +48,33 @@ visible = false
 texture = ExtResource("5_djaxb")
 centered = false
 
+[node name="Faucet_overlay" type="Sprite2D" parent="." unique_id=1914419449]
+visible = false
+texture = ExtResource("5_5khjx")
+centered = false
+
+[node name="Oven_overlay" type="Sprite2D" parent="." unique_id=1492831505]
+visible = false
+texture = ExtResource("6_j7vya")
+centered = false
+
+[node name="Interruttore_oven" type="Button" parent="." unique_id=576711769]
+offset_left = 843.0
+offset_top = 495.0
+offset_right = 978.0
+offset_bottom = 601.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Interruttore_faucet" type="Button" parent="." unique_id=1309371527]
+offset_left = 800.0
+offset_top = 365.0
+offset_right = 886.0
+offset_bottom = 449.0
+mouse_default_cursor_shape = 2
+flat = true
+
 [connection signal="pressed" from="Interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
 [connection signal="pressed" from="Interruttore_burners" to="." method="_on_interruttore_burners_pressed"]
+[connection signal="pressed" from="Interruttore_oven" to="." method="_on_interruttore_oven_pressed"]
+[connection signal="pressed" from="Interruttore_faucet" to="." method="_on_interruttore_faucet_pressed"]
