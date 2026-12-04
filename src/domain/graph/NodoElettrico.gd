@@ -6,7 +6,7 @@ var tensione: bool
 var potenza: int 
 var condizione: Status
 
-func _init(p_id: String, p_nome: String, p_tensione: bool, p_potenza: int, p_tipo: TipoNodo) -> void:
+func _init(p_id: String, p_nome: String, p_potenza: int, p_tipo: TipoNodo, p_tensione: bool = true,) -> void:
 	super._init(p_id, p_nome, p_tipo)
 	tensione = p_tensione
 	potenza = p_potenza

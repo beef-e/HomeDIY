@@ -15,4 +15,14 @@ func aggiungiNodo(p_nodo: NodoImpianto, p_is_sorgente: bool = false) -> void:
 	if (p_is_sorgente):
 		idSorgente = p_nodo.id
 
-#TODO: funzione per aggiungere archi (collegamenti), ricerca nodo, propagazione
+#TODO: funzione per propagazione
+func aggiungiArco(idStart: String, idDest: String) -> void:
+	if nodi.has(idStart) and nodi.has(idDest):
+		if (not archi[idStart].has(idDest)):
+			archi[idStart].append(idDest)
+
+func ricercaNodo(nodeID: String) -> NodoImpianto:
+	return nodi.get(nodeID, null)
+
+func calcolaPropagation() -> void:
+	pass
