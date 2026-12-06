@@ -1,0 +1,74 @@
+extends Node2D
+
+@onready var sfondo_light: Sprite2D = $sfondo_light
+@onready var sfondo_dark: Sprite2D = $sfondo_dark
+@onready var rubinetto_1: Sprite2D = $rubinetto1
+@onready var rubinetto_1_dark: Sprite2D = $rubinetto1_dark
+@onready var rubinetto_2: Sprite2D = $rubinetto2
+@onready var rubinetto_2_dark: Sprite2D = $rubinetto2_dark
+@onready var rubinetto_3: Sprite2D = $rubinetto3
+@onready var rubinetto_3_dark: Sprite2D = $rubinetto3_dark
+@onready var wc_light: Sprite2D = $WC_light
+@onready var wc_dark: Sprite2D = $WC_dark
+@onready var specchio: Sprite2D = $specchio
+@onready var specchio_spento: Sprite2D = $specchio_spento
+@onready var lavatrice: Sprite2D = $lavatrice
+
+
+func _on_interruttore_luce_pressed() -> void:
+	sfondo_light.visible = not sfondo_light.visible
+	sfondo_dark.visible = not sfondo_dark.visible
+	check_luci_specchio()
+	check_tazza_wc()
+	EventBus.interactable_clicked.emit("interruttore_bagno")
+
+
+func _on_interruttore_specchio_pressed() -> void:
+	specchio.visible = not specchio.visible
+	specchio_spento.visible = not specchio_spento.visible
+	check_luci_specchio()
+	check_tazza_wc()
+	EventBus.interactable_clicked.emit("interruttore_specchio")
+
+
+func _on_interruttore_specchio_2_pressed() -> void:
+	_on_interruttore_specchio_pressed()
+
+
+func _on_interruttore_lavatrice_pressed() -> void:
+	lavatrice.visible = not lavatrice.visible
+
+
+func check_luci_specchio() -> void:
+	if(sfondo_dark.visible):
+		specchio_spento.visible = false
+	if (sfondo_light.visible and !specchio.visible):
+		specchio_spento.visible = true
+
+func check_tazza_wc() -> void:
+	if(sfondo_dark.visible and wc_light.visible):
+		wc_light.visible = false
+		wc_dark.visible = true
+		pass
+	if((sfondo_light.visible or specchio.visible) and wc_dark.visible):
+		wc_dark.visible = false
+		wc_light.visible = true
+
+
+func _on_interruttore_rubinetto_1_pressed() -> void:
+	rubinetto_1.visible = not rubinetto_1.visible
+
+
+func _on_interruttore_rubinetto_2_pressed() -> void:
+	rubinetto_2.visible = not rubinetto_2.visible
+
+
+func _on_interruttore_rubinetto_3_pressed() -> void:
+	rubinetto_3.visible = not rubinetto_3.visible
+
+
+func _on_interruttore_wc_pressed() -> void:
+	if (sfondo_light.visible):
+		wc_light.visible = not wc_light.visible
+	else:
+			wc_dark.visible = not wc_dark.visible
