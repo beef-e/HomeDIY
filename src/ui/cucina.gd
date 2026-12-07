@@ -8,8 +8,13 @@ extends Node2D
 
 # TODO: aggiungere controlli per propagazione di tensione/pressione
 func _on_interruttore_luce_pressed() -> void:
-	sfondo_dark.visible=!sfondo_dark.visible
-	sfondo_light.visible=!sfondo_light.visible
+	ImpiantiManager.flip_trigger("INT_CUCINA")
+	if(ImpiantiManager.elettrico.ricercaNodo("LAMP_CUCINA").is_working()):
+		sfondo_dark.visible = false
+		sfondo_light.visible = true
+	else:
+		sfondo_dark.visible = true
+		sfondo_light.visible = false
 	EventBus.interactable_clicked.emit("interruttore_cucina")
 
 func _on_interruttore_burners_pressed() -> void:

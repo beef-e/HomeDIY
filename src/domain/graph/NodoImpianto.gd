@@ -10,7 +10,7 @@ var tipo: TipoNodo
 func _init(p_id: String, p_nome: String, p_tipo: TipoNodo) -> void:
 	id = p_id
 	nome = p_nome
-	trigger = false
+	trigger = true
 	tipo = p_tipo
 
 func is_on() -> bool:
@@ -24,3 +24,6 @@ func attiva() -> void:
 
 func is_working() -> bool:
 	return false
+
+func toggle() -> void:
+	trigger = not trigger

@@ -54,4 +54,6 @@ static func build() -> GrafoImpianto:
 	grafo.aggiungiArco("CUCINA_PRESE","FRIGO")
 	grafo.aggiungiArco("CUCINA_PRESE","FORNO")
 	
+	grafo.calcolaPropagation()
+	
 	return grafo

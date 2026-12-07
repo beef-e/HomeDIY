@@ -11,9 +11,11 @@ func _init(p_id: String, p_nome: String, p_potenza: int, p_tipo: TipoNodo, p_ten
 	tensione = p_tensione
 	potenza = p_potenza
 	condizione = Status.SANO
+	if (tipo == NodoImpianto.TipoNodo.TERMINALE):
+		trigger = true
 
 func is_working() -> bool:
-	return is_on() and (condizione == Status.SANO)
+	return (is_on() and (condizione == Status.SANO) and tensione)
 
 func reset() -> void:
 	tensione = false
