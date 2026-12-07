@@ -14,3 +14,9 @@ func _init(p_id: String, p_nome: String, p_potenza: int, p_tipo: TipoNodo, p_ten
 
 func is_working() -> bool:
 	return is_on() and (condizione == Status.SANO)
+
+func reset() -> void:
+	tensione = false
+
+func attiva() -> void:
+	tensione = true

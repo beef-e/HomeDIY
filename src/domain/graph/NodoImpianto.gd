@@ -15,3 +15,12 @@ func _init(p_id: String, p_nome: String, p_tipo: TipoNodo) -> void:
 
 func is_on() -> bool:
 	return trigger
+
+func reset() -> void:
+	pass
+
+func attiva() -> void:
+	pass
+
+func is_working() -> bool:
+	return false
