@@ -28,5 +28,10 @@ func _on_interruttore_faucet_pressed() -> void:
 
 
 func _on_interruttore_oven_pressed() -> void:
-	oven_overlay.visible = not oven_overlay.visible
+	ImpiantiManager.flip_trigger("FORNO")
+	if(ImpiantiManager.elettrico.ricercaNodo("FORNO").is_working()):
+		oven_overlay.visible = true
+	else:
+		oven_overlay.visible = false
+	#oven_overlay.visible = not oven_overlay.visible
 	EventBus.interactable_clicked.emit("interruttore_forno")

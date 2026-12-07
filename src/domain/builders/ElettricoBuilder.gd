@@ -44,6 +44,7 @@ static func build() -> GrafoImpianto:
 	nodo = NodoElettrico.new("FRIGO", "Frigorifero", 170, NodoImpianto.TipoNodo.TERMINALE)
 	grafo.aggiungiNodo(nodo)
 	nodo = NodoElettrico.new("FORNO", "Piano cucina", 5, NodoImpianto.TipoNodo.TERMINALE)
+	nodo.trigger = false
 	grafo.aggiungiNodo(nodo)
 	
 	# Creazione collegamenti utilizzatori finali
