@@ -55,6 +55,41 @@ static func build() -> GrafoImpianto:
 	grafo.aggiungiArco("CUCINA_PRESE","FRIGO")
 	grafo.aggiungiArco("CUCINA_PRESE","FORNO")
 	
+	
+	### BAGNO ###
+	nodo = NodoElettrico.new("BAGNO_LUCI", "Derivazione bagno", 0, NodoImpianto.TipoNodo.CONTROLLO)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("BAGNO_PRESE", "Derivazione bagno", 0, NodoImpianto.TipoNodo.CONTROLLO)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("INT_BAGNO", "Interruttore bagno", 0, NodoImpianto.TipoNodo.CONTROLLO)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("LAMP_BAGNO", "Lampadina bagno", 15, NodoImpianto.TipoNodo.TERMINALE)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("INT_BAGNO_SPECCHIO", "Interruttore bagno specchio", 0, NodoImpianto.TipoNodo.CONTROLLO)
+	nodo.trigger = false
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("LAMP_SPECCHIO", "Lampadina specchio", 10, NodoImpianto.TipoNodo.TERMINALE)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("LAVATRICE", "Lavatrice", 500, NodoImpianto.TipoNodo.TERMINALE)
+	nodo.trigger = false
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("PRESA1_BAGNO", "Presa 1 bagno", 0, NodoImpianto.TipoNodo.CONTROLLO)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("PRESA2_BAGNO", "Presa 2 bagno", 0, NodoImpianto.TipoNodo.CONTROLLO)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("SCALDABAGNO", "Scaldabagno", 1200, NodoImpianto.TipoNodo.TERMINALE)
+	
+	grafo.aggiungiArco("MAGN_LUCI","BAGNO_LUCI")
+	grafo.aggiungiArco("MAGN_PRESE","BAGNO_PRESE")
+	grafo.aggiungiArco("BAGNO_LUCI","INT_BAGNO")
+	grafo.aggiungiArco("INT_BAGNO","LAMP_BAGNO")
+	grafo.aggiungiArco("BAGNO_LUCI","INT_BAGNO_SPECCHIO")
+	grafo.aggiungiArco("INT_BAGNO_SPECCHIO","LAMP_SPECCHIO")
+	grafo.aggiungiArco("BAGNO_PRESE","PRESA1_BAGNO")
+	grafo.aggiungiArco("BAGNO_PRESE","PRESA2_BAGNO")
+	grafo.aggiungiArco("BAGNO_PRESE","LAVATRICE")
+	grafo.aggiungiArco("BAGNO_PRESE","SCALDABAGNO")
+	
 	grafo.calcolaPropagation()
 	
 	return grafo

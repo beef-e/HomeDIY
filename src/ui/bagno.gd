@@ -16,16 +16,30 @@ extends Node2D
 
 
 func _on_interruttore_luce_pressed() -> void:
-	sfondo_light.visible = not sfondo_light.visible
-	sfondo_dark.visible = not sfondo_dark.visible
+	ImpiantiManager.flip_trigger("INT_BAGNO")
+	if(ImpiantiManager.elettrico.ricercaNodo("LAMP_BAGNO").is_working()):
+		sfondo_dark.visible = false
+		sfondo_light.visible = true
+	else:
+		sfondo_light.visible = false
+		sfondo_dark.visible = true
+	#sfondo_light.visible = not sfondo_light.visible
+	#sfondo_dark.visible = not sfondo_dark.visible
 	check_luci_specchio()
 	check_tazza_wc()
 	EventBus.interactable_clicked.emit("interruttore_bagno")
 
 
 func _on_interruttore_specchio_pressed() -> void:
-	specchio.visible = not specchio.visible
-	specchio_spento.visible = not specchio_spento.visible
+	ImpiantiManager.flip_trigger("INT_BAGNO_SPECCHIO")
+	if(ImpiantiManager.elettrico.ricercaNodo("LAMP_SPECCHIO").is_working()):
+		specchio.visible = true
+		specchio_spento.visible = false
+	else:
+		specchio.visible = false
+		specchio_spento.visible = true
+	#specchio.visible = not specchio.visible
+	#specchio_spento.visible = not specchio_spento.visible
 	check_luci_specchio()
 	check_tazza_wc()
 	EventBus.interactable_clicked.emit("interruttore_specchio")
@@ -36,7 +50,11 @@ func _on_interruttore_specchio_2_pressed() -> void:
 
 
 func _on_interruttore_lavatrice_pressed() -> void:
-	lavatrice.visible = not lavatrice.visible
+	ImpiantiManager.flip_trigger("LAVATRICE")
+	if(ImpiantiManager.elettrico.ricercaNodo("LAVATRICE").is_working()):
+		lavatrice.visible = true
+	else:
+		lavatrice.visible = false
 
 
 func check_luci_specchio() -> void:
