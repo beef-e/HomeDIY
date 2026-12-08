@@ -6,7 +6,6 @@ extends Node2D
 @onready var faucet_overlay: Sprite2D = $Faucet_overlay
 @onready var oven_overlay: Sprite2D = $Oven_overlay
 
-# TODO: aggiungere controlli per propagazione di tensione/pressione
 func _on_interruttore_luce_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_CUCINA")
 	if(ImpiantiManager.elettrico.ricercaNodo("LAMP_CUCINA").is_working()):
