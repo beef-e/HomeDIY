@@ -45,8 +45,7 @@ func genera_guasto_elettrico() -> void:
 		nodo_bersaglio.condizione = NodoElettrico.Status.ROTTO
 	
 	nodo_bersaglio.scoperto = false
-
-	ImpiantiManager.elettrico.calcolaPropagation()
+	ImpiantiManager.aggiorna_stato_elettrico()
 
 
 func estrai_nodo_da_rompere(grafo: GrafoImpianto) -> NodoElettrico:
@@ -72,16 +71,18 @@ func estrai_nodo_da_rompere(grafo: GrafoImpianto) -> NodoElettrico:
 		accumulatore += nodo.pesoGuasto
 		if valore_estratto <= accumulatore:
 			return nodo
-
+	
 	return candidati.back()
 
 # Metodo temporaneo solo per testare in fase di sviluppo (rimuovere prima della consegna)
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_G:
-			print("[DEBUG] Guasti attivi prima del test: ", contaGuasti())
+			timerTerminato()
+			print("[DEBUG] Guasti attivi con il test: ", contaGuasti())
 			for id: String in ImpiantiManager.elettrico.nodi:
 				var nodo := ImpiantiManager.elettrico.nodi[id] as NodoElettrico
 				if nodo != null and nodo.condizione != NodoElettrico.Status.SANO:
 					print(nodo.id)
-			timerTerminato()
+				if nodo != null and nodo.condizione == NodoElettrico.Status.NON_ISOLATO:
+					print(ImpiantiManager.elettrico.ricercaNodo("SALVAVITA").trigger)

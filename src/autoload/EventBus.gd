@@ -13,4 +13,5 @@ signal interactable_clicked(node_id: String)
 # --- Segnali Impianti e Missioni ---
 signal graph_state_changed(impianto_id: String)
 signal critical_failure(reason: String, safety_rule: String)
+signal guasto_scoperto(impianto_id: String, nodo_id: String, descrizione: String)
 # signal mission_completed(mission_id: String)
