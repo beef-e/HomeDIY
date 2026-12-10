@@ -15,11 +15,12 @@ extends Node2D
 @onready var lavatrice: Sprite2D = $lavatrice
 
 func _ready() -> void:
-	EventBus.graph_state_changed.connect(_grafo_elettrico_aggiornato)
+	EventBus.graph_state_changed.connect(_grafo_aggiornato)
+	update_elec()
 
-func _grafo_elettrico_aggiornato(impiantoID: String) -> void:
+func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
-		#devo aggiornare le luci e tutti i componenti elettrici
+		# devo aggiornare le luci e tutti i componenti elettrici
 		update_elec()
 
 func update_elec() -> void:
@@ -53,13 +54,11 @@ func update_elec() -> void:
 
 func _on_interruttore_luce_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_BAGNO")
-	ImpiantiManager.aggiorna_stato_elettrico()
 	EventBus.interactable_clicked.emit("interruttore_bagno")
 
 
 func _on_interruttore_specchio_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_BAGNO_SPECCHIO")
-	ImpiantiManager.aggiorna_stato_elettrico()
 	EventBus.interactable_clicked.emit("interruttore_specchio")
 
 
@@ -69,7 +68,6 @@ func _on_interruttore_specchio_2_pressed() -> void:
 
 func _on_interruttore_lavatrice_pressed() -> void:
 	ImpiantiManager.flip_trigger("LAVATRICE")
-	ImpiantiManager.aggiorna_stato_elettrico()
 	EventBus.interactable_clicked.emit("lavatrice")
 
 

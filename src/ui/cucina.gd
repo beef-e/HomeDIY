@@ -12,9 +12,8 @@ func _ready() -> void:
 
 func _grafo_aggiornato(impiantoID: String) -> void:
 		if(impiantoID == "ELETTRICO"):
-			#devo aggiornare le luci e tutti i componenti elettrici
+			# devo aggiornare le luci e tutti i componenti elettrici
 			update_elec()
-
 
 func update_elec() -> void:
 	var lampa1 := ImpiantiManager.elettrico.ricercaNodo("LAMP_CUCINA")

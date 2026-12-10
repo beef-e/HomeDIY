@@ -27,6 +27,7 @@ texture = ExtResource("2_wr1p4")
 centered = false
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=1931012829]
+visible = false
 texture = ExtResource("1_777fk")
 centered = false
 
@@ -36,6 +37,7 @@ texture = ExtResource("11_bhw66")
 centered = false
 
 [node name="specchio_spento" type="Sprite2D" parent="." unique_id=1070358098]
+visible = false
 texture = ExtResource("12_bnjup")
 centered = false
 
