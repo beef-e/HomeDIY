@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbosatcxff2ix"]
 
-[ext_resource type="Script" uid="uid://dud66pnkrfwsw" path="res://src/ui/cucina.gd" id="1_dxedf"]
+[ext_resource type="Script" uid="uid://dud66pnkrfwsw" path="res://src/ui/rooms/cucina.gd" id="1_dxedf"]
 [ext_resource type="Texture2D" uid="uid://criwef370kyv7" path="res://assets/sprites/rooms/kitchen_1280x720_on.png" id="1_ou3a7"]
 [ext_resource type="Texture2D" uid="uid://bj1cv0pxvqnwe" path="res://assets/sprites/rooms/kitchen_1280x720_off.png" id="3_dxedf"]
 [ext_resource type="Texture2D" uid="uid://8oobufhlf24f" path="res://assets/sprites/overlays/overlay_faucet.png" id="5_5khjx"]

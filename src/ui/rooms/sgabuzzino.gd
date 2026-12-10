@@ -21,7 +21,12 @@ func update_elec() -> void:
 		sfondo_dark.visible = true
 		sfondo_light.visible = false
 
-
 func _on_interruttore_sgabuzzino_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_SGABUZZINO")
 	EventBus.interactable_clicked.emit("interruttore_sgabuzzino")
+
+
+func _on_lampadine_nuove_pressed() -> void:
+	var ricambio := Item.new("LAMPADINA_NUOVA", "Lampadina LED", Item.Categoria.NUOVO)
+	print("eccomi")
+	InventoryManager.aggiungiItem(ricambio)

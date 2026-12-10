@@ -21,6 +21,8 @@ EventBus="*uid://dg24gxd30rlp4"
 SaveManager="*uid://b3yqk3326nn16"
 ImpiantiManager="*uid://82wnv8bvhhig"
 GuastiManager="*uid://bljeckd50umyp"
+InventoryManager="*uid://bgur3seky7sjy"
+InventoryHud="*uid://ce77xkxv24wav"
 
 [display]
 

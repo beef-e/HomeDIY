@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4kjdv2y81c1f"]
 
 [ext_resource type="Texture2D" uid="uid://tuop6ei1w1v8" path="res://assets/sprites/rooms/bathroom_1280x720_on.png" id="1_777fk"]
-[ext_resource type="Script" uid="uid://day6yeq3xjw8a" path="res://src/ui/bagno.gd" id="1_mh4xr"]
+[ext_resource type="Script" uid="uid://day6yeq3xjw8a" path="res://src/ui/rooms/bagno.gd" id="1_mh4xr"]
 [ext_resource type="Texture2D" uid="uid://cgu68ca6xdbga" path="res://assets/sprites/rooms/bathroom_1280x720_off.png" id="2_wr1p4"]
 [ext_resource type="Texture2D" uid="uid://c658446glvmsi" path="res://assets/sprites/overlays/overlay_bathroom_bidet_faucet.png" id="3_ab1ol"]
 [ext_resource type="Texture2D" uid="uid://dfd6wh3pfrv7o" path="res://assets/sprites/overlays/overlay_bathroom_bidet_faucet_off.png" id="4_5bbq5"]

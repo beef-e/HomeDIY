@@ -8,7 +8,7 @@ signal interactable_clicked(node_id: String)
 # --- Segnali Inventario ---
 # signal tool_picked_up(tool_id: String)
 # signal tool_dropped(tool_id: String)
-# signal inventory_updated(slots: Array[String])
+signal inventory_updated(slots: Array[String])
 
 # --- Segnali Impianti e Missioni ---
 signal graph_state_changed(impianto_id: String)

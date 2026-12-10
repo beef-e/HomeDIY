@@ -1,27 +1,28 @@
 [gd_scene format=3 uid="uid://bmr32fart37ok"]
 
-[ext_resource type="Script" uid="uid://bn3t7lk50f4h4" path="res://src/ui/sgabuzzino.gd" id="1_2rf4m"]
-[ext_resource type="Texture2D" uid="uid://crlkjj1gnkglo" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_accesa(1).png" id="1_yn68h"]
-[ext_resource type="Texture2D" uid="uid://bp12aoukx1vlu" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_spenta(1).png" id="2_2rf4m"]
+[ext_resource type="Script" uid="uid://bn3t7lk50f4h4" path="res://src/ui/rooms/sgabuzzino.gd" id="1_1b5v2"]
+[ext_resource type="Texture2D" uid="uid://crlkjj1gnkglo" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_accesa(1).png" id="2_gw7g1"]
+[ext_resource type="Texture2D" uid="uid://bp12aoukx1vlu" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_spenta(1).png" id="3_raqye"]
 
 [node name="Sgabuzzino" type="Node2D" unique_id=453799343]
-script = ExtResource("1_2rf4m")
+script = ExtResource("1_1b5v2")
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=753534830]
-texture = ExtResource("1_yn68h")
+texture = ExtResource("2_gw7g1")
 centered = false
 
 [node name="sfondo_dark" type="Sprite2D" parent="." unique_id=2013587811]
 visible = false
-texture = ExtResource("2_2rf4m")
+texture = ExtResource("3_raqye")
 centered = false
 
-[node name="Lampadine_nuove" type="Button" parent="." unique_id=1567764770]
+[node name="lampadine_nuove" type="Button" parent="." unique_id=1567764770]
 offset_left = 879.0
 offset_top = 565.0
 offset_right = 943.0
 offset_bottom = 692.0
 mouse_default_cursor_shape = 2
+flat = true
 
 [node name="interruttore_sgabuzzino" type="Button" parent="." unique_id=1229339122]
 offset_left = 249.0
@@ -31,4 +32,5 @@ offset_bottom = 393.0
 mouse_default_cursor_shape = 2
 flat = true
 
+[connection signal="pressed" from="lampadine_nuove" to="." method="_on_lampadine_nuove_pressed"]
 [connection signal="pressed" from="interruttore_sgabuzzino" to="." method="_on_interruttore_sgabuzzino_pressed"]
