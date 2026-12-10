@@ -1,0 +1,27 @@
+extends Node2D
+
+@onready var sfondo_light: Sprite2D = $sfondo_light
+@onready var sfondo_dark: Sprite2D = $sfondo_dark
+
+func _ready() -> void:
+	EventBus.graph_state_changed.connect(_grafo_aggiornato)
+	update_elec()
+
+func _grafo_aggiornato(impiantoID: String) -> void:
+	if(impiantoID == "ELETTRICO"):
+		# devo aggiornare le luci e tutti i componenti elettrici
+		update_elec()
+
+func update_elec() -> void:
+	var lampa := ImpiantiManager.elettrico.ricercaNodo("LAMP_SGABUZZINO")
+	if (lampa.is_working()):
+		sfondo_dark.visible = false
+		sfondo_light.visible = true
+	else:
+		sfondo_dark.visible = true
+		sfondo_light.visible = false
+
+
+func _on_interruttore_sgabuzzino_pressed() -> void:
+	ImpiantiManager.flip_trigger("INT_SGABUZZINO")
+	EventBus.interactable_clicked.emit("interruttore_sgabuzzino")

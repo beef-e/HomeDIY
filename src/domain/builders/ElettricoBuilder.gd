@@ -90,6 +90,27 @@ static func build() -> GrafoImpianto:
 	grafo.aggiungiArco("BAGNO_PRESE","LAVATRICE")
 	grafo.aggiungiArco("BAGNO_PRESE","SCALDABAGNO")
 	
+	nodo = NodoElettrico.new("SGABUZZINO_LUCI", "Derivazione sgabuzzino", 0, NodoImpianto.TipoNodo.CONTROLLO, 1.0, 0.8)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("SGABUZZINO_PRESE", "Derivazione sgabuzzino", 0, NodoImpianto.TipoNodo.CONTROLLO, 1.0, 0.8)
+	grafo.aggiungiNodo(nodo)
+	
+	grafo.aggiungiArco("MAGN_LUCI", "SGABUZZINO_LUCI")
+	grafo.aggiungiArco("MAGN_PRESE", "SGABUZZINO_PRESE")
+	
+	nodo = NodoElettrico.new("INT_SGABUZZINO", "Interruttore sgabuzzino", 0, NodoImpianto.TipoNodo.CONTROLLO, 4.0, 0.1)
+	grafo.aggiungiNodo(nodo)
+	nodo = NodoElettrico.new("LAMP_SGABUZZINO", "Lampadina sgabuzzino", 0, NodoImpianto.TipoNodo.TERMINALE, 10)
+	grafo.aggiungiNodo(nodo)
+	
+	grafo.aggiungiArco("SGABUZZINO_LUCI", "INT_SGABUZZINO")
+	grafo.aggiungiArco("INT_SGABUZZINO", "LAMP_SGABUZZINO")
+	
+	nodo = NodoElettrico.new("PRESA1_SGABUZZINO", "Presa 1 sgabuzzino", 0, NodoImpianto.TipoNodo.CONTROLLO, 4.0, 0.5)
+	grafo.aggiungiNodo(nodo)
+	
+	grafo.aggiungiArco("SGABUZZINO_PRESE", "PRESA1_SGABUZZINO")
+	
 	grafo.calcolaPropagation()
 	
 	return grafo
