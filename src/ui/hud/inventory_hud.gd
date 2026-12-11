@@ -28,8 +28,10 @@ func aggiornaHUDInventario(slots: Array[Item], index: int) -> void:
 			# Evidenzia lo slot attualmente selezionato
 			if i == index:
 				slot_panels[i].self_modulate = Color(1.0, 0.85, 0.35)
+				slot_labels[i].set("theme_override_colors/font_color", Color(1.0, 0.85, 0.35))
 			else:
 				slot_panels[i].self_modulate = Color(1.0, 1.0, 1.0, 0.75)
+				slot_labels[i].set("theme_override_colors/font_color", Color(1.0, 1.0, 1.0))
 
 		else:
 			# Slot vuoto

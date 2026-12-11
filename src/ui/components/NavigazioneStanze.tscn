@@ -6,6 +6,7 @@
 font_italic = true
 font_weight = 999
 font_stretch = 150
+subpixel_positioning = 0
 
 [node name="NavigazioneStanze" type="CanvasLayer" unique_id=1674718038]
 script = ExtResource("1_4g6py")
@@ -20,18 +21,18 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="ButtonLeft" type="Button" parent="Control" unique_id=1398109845]
-custom_minimum_size = Vector2(180, 90)
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -90.0
+offset_top = -50.0
 offset_right = 180.0
 grow_vertical = 0
 focus_mode = 0
 
 [node name="ButtonRight" type="Button" parent="Control" unique_id=971307881]
-custom_minimum_size = Vector2(180, 90)
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -39,7 +40,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -180.0
-offset_top = -90.0
+offset_top = -50.0
 grow_horizontal = 0
 grow_vertical = 0
 focus_mode = 0
