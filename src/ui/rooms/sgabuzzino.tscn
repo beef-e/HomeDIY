@@ -2,14 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bn3t7lk50f4h4" path="res://src/ui/rooms/sgabuzzino.gd" id="1_1b5v2"]
 [ext_resource type="Texture2D" uid="uid://crlkjj1gnkglo" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_accesa(1).png" id="2_gw7g1"]
+[ext_resource type="PackedScene" uid="uid://c5t0kr51mxra" path="res://src/ui/overlays/Salvavita.tscn" id="2_raqye"]
 [ext_resource type="Texture2D" uid="uid://bp12aoukx1vlu" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_spenta(1).png" id="3_raqye"]
 [ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="4_gw7g1"]
 
 [node name="Sgabuzzino" type="Node2D" unique_id=453799343]
 script = ExtResource("1_1b5v2")
+scena_quadro_elettrico = ExtResource("2_raqye")
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=753534830]
-visible = false
 texture = ExtResource("2_gw7g1")
 centered = false
 
@@ -44,6 +45,13 @@ offset_bottom = 95.0
 mouse_default_cursor_shape = 2
 flat = true
 
+[node name="bottone_salvavita" type="Button" parent="." unique_id=1284721494]
+offset_left = 926.0
+offset_top = 205.0
+offset_right = 1027.0
+offset_bottom = 347.0
+
 [connection signal="pressed" from="lampadine_nuove" to="." method="_on_lampadine_nuove_pressed"]
 [connection signal="pressed" from="interruttore_sgabuzzino" to="." method="_on_interruttore_sgabuzzino_pressed"]
 [connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
+[connection signal="pressed" from="bottone_salvavita" to="." method="_on_bottone_salvavita_pressed"]

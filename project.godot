@@ -23,6 +23,7 @@ ImpiantiManager="*uid://82wnv8bvhhig"
 GuastiManager="*uid://bljeckd50umyp"
 InventoryManager="*uid://bgur3seky7sjy"
 InventoryHud="*uid://ce77xkxv24wav"
+OverlayManager="*uid://coop4s3hnwfq1"
 
 [display]
 

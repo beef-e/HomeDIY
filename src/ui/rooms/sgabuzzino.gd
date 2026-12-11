@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var sfondo_light: Sprite2D = $sfondo_light
 @onready var sfondo_dark: Sprite2D = $sfondo_dark
+@export var scena_quadro_elettrico: PackedScene
 
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
@@ -35,3 +36,7 @@ func _on_lampadine_nuove_pressed() -> void:
 
 func _on_bottone_lampadina_pressed() -> void:
 	ImpiantiManager.montaSmonta("LAMP_SGABUZZINO")
+
+
+func _on_bottone_salvavita_pressed() -> void:
+	OverlayManager.apriOverlay(scena_quadro_elettrico)

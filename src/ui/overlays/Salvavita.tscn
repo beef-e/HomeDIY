@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c5t0kr51mxra"]
+
+[ext_resource type="Script" uid="uid://4wpvg6wc0jco" path="res://src/ui/overlays/salvavita.gd" id="1_02lco"]
+[ext_resource type="Texture2D" uid="uid://c6cu5bdllfkj3" path="res://assets/sprites/overlays/breaker_panel_1280x720_base.png" id="2_h1s20"]
+[ext_resource type="Texture2D" uid="uid://bx7dak3gxrfke" path="res://assets/sprites/overlays/overlay_breaker_salvavita_down.png" id="3_nat8v"]
+[ext_resource type="Texture2D" uid="uid://dj2mkslg4culm" path="res://assets/sprites/overlays/overlay_breaker_prese_down.png" id="4_an2yk"]
+[ext_resource type="Texture2D" uid="uid://cwjvog0d3gqxw" path="res://assets/sprites/overlays/overlay_breaker_luci_down.png" id="5_7ecd7"]
+
+[node name="Salvavita" type="Control" unique_id=1336864106]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_02lco")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2015018933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="sfondo_main" type="Sprite2D" parent="PanelContainer" unique_id=901948126]
+texture = ExtResource("2_h1s20")
+centered = false
+
+[node name="button_interruttore1" type="Button" parent="PanelContainer/sfondo_main" unique_id=1117232705]
+offset_left = 487.0
+offset_top = 316.0
+offset_right = 559.0
+offset_bottom = 414.0
+
+[node name="button_interruttore2" type="Button" parent="PanelContainer/sfondo_main" unique_id=1598829231]
+offset_left = 663.0
+offset_top = 315.0
+offset_right = 735.0
+offset_bottom = 414.0
+
+[node name="button_interruttore3" type="Button" parent="PanelContainer/sfondo_main" unique_id=1840006697]
+offset_left = 828.0
+offset_top = 315.0
+offset_right = 901.0
+offset_bottom = 414.0
+mouse_default_cursor_shape = 2
+
+[node name="interruttore_1" type="Sprite2D" parent="PanelContainer" unique_id=438560718]
+texture = ExtResource("3_nat8v")
+centered = false
+
+[node name="interruttore_2" type="Sprite2D" parent="PanelContainer" unique_id=838048143]
+texture = ExtResource("4_an2yk")
+centered = false
+
+[node name="interruttore_3" type="Sprite2D" parent="PanelContainer" unique_id=993324627]
+texture = ExtResource("5_7ecd7")
+centered = false
+
+[node name="buttonChiudi" type="Button" parent="." unique_id=951872878]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Chiudi"
+
+[connection signal="pressed" from="PanelContainer/sfondo_main/button_interruttore1" to="." method="_on_button_interruttore_1_pressed"]
+[connection signal="pressed" from="PanelContainer/sfondo_main/button_interruttore2" to="." method="_on_button_interruttore_2_pressed"]
+[connection signal="pressed" from="PanelContainer/sfondo_main/button_interruttore3" to="." method="_on_button_interruttore_3_pressed"]
+[connection signal="pressed" from="buttonChiudi" to="." method="_on_button_chiudi_pressed"]
