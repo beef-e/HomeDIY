@@ -63,7 +63,7 @@ func _on_interruttore_specchio_pressed() -> void:
 
 
 func _on_interruttore_specchio_2_pressed() -> void:
-	_on_interruttore_specchio_pressed()
+	ImpiantiManager.montaSmonta("LAMP_SPECCHIO")
 
 
 func _on_interruttore_lavatrice_pressed() -> void:
