@@ -1,6 +1,6 @@
 extends Node
 
-const MAX_SLOTS = 5 # Da abbassare eventualmente in fase di rilascio
+const MAX_SLOTS = 3 # Da abbassare eventualmente in fase di rilascio
 
 var inventory: Array[Item] = []
 var index: int = 0
@@ -23,7 +23,7 @@ func consumaItem() -> Item:
 	return rimosso
 
 func rimuoviItem(itemID: String) -> bool:
-	for i in range(inventory):
+	for i in range(3):
 		if (inventory[i].id == itemID):
 			inventory.remove_at(i)
 			index = clampi(index, 0, max(0, inventory.size() - 1))

@@ -49,3 +49,7 @@ func _on_interruttore_faucet_pressed() -> void:
 func _on_interruttore_oven_pressed() -> void:
 	ImpiantiManager.flip_trigger("FORNO")
 	EventBus.interactable_clicked.emit("interruttore_forno")
+
+
+func _on_bottone_lampadina_pressed() -> void:
+	ImpiantiManager.montaSmonta("LAMP_CUCINA")

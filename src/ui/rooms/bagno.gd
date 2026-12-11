@@ -104,3 +104,7 @@ func _on_interruttore_wc_pressed() -> void:
 		wc_light.visible = not wc_light.visible
 	else:
 			wc_dark.visible = not wc_dark.visible
+
+
+func _on_bottone_lampadina_pressed() -> void:
+	ImpiantiManager.montaSmonta("LAMP_BAGNO")

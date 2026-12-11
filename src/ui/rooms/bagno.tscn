@@ -105,6 +105,14 @@ centered = false
 [node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("18_y3lci")]
 stanza_corrente = "bagno"
 
+[node name="bottone_lampadina" type="Button" parent="." unique_id=300357016]
+offset_left = 572.0
+offset_top = 10.0
+offset_right = 704.0
+offset_bottom = 83.0
+mouse_default_cursor_shape = 2
+flat = true
+
 [node name="interruttore_luce" type="Button" parent="." unique_id=1281918922]
 offset_left = 21.0
 offset_top = 377.0
@@ -170,6 +178,7 @@ offset_bottom = 641.0
 mouse_default_cursor_shape = 2
 flat = true
 
+[connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
 [connection signal="pressed" from="interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
 [connection signal="pressed" from="interruttore_specchio" to="." method="_on_interruttore_specchio_pressed"]
 [connection signal="pressed" from="interruttore_specchio2" to="." method="_on_interruttore_specchio_2_pressed"]

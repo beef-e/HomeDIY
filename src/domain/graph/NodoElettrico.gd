@@ -1,7 +1,7 @@
 class_name NodoElettrico
 extends NodoImpianto
 
-enum Status {SANO, NON_ISOLATO, ROTTO}
+enum Status {SANO, NON_ISOLATO, ROTTO, ASSENTE}
 var tensione: bool
 var potenza: int 
 var condizione: Status

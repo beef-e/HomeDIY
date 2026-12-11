@@ -23,7 +23,6 @@ texture = ExtResource("3_dxedf")
 centered = false
 
 [node name="Sfondo_light" type="Sprite2D" parent="." unique_id=1851635383]
-visible = false
 texture_filter = 1
 texture = ExtResource("1_ou3a7")
 centered = false
@@ -78,7 +77,16 @@ offset_bottom = 449.0
 mouse_default_cursor_shape = 2
 flat = true
 
+[node name="bottone_lampadina" type="Button" parent="." unique_id=101257920]
+offset_left = 552.0
+offset_top = 41.0
+offset_right = 669.0
+offset_bottom = 138.0
+mouse_default_cursor_shape = 2
+flat = true
+
 [connection signal="pressed" from="Interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
 [connection signal="pressed" from="Interruttore_burners" to="." method="_on_interruttore_burners_pressed"]
 [connection signal="pressed" from="Interruttore_oven" to="." method="_on_interruttore_oven_pressed"]
 [connection signal="pressed" from="Interruttore_faucet" to="." method="_on_interruttore_faucet_pressed"]
+[connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]

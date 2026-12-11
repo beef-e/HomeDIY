@@ -4,7 +4,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_4g6py"]
 font_italic = true
-font_weight = 850
+font_weight = 999
 font_stretch = 150
 
 [node name="NavigazioneStanze" type="CanvasLayer" unique_id=1674718038]
