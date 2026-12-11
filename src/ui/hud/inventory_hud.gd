@@ -33,7 +33,7 @@ func aggiornaHUDInventario(slots: Array[Item], index: int) -> void:
 
 		else:
 			# Slot vuoto
-			slot_labels[i].text = "-"
+			slot_labels[i].text = ""
 			slot_panels[i].self_modulate = Color(0.7, 0.7, 0.7, 0.5)
 
 	_mostra_temporaneamente()

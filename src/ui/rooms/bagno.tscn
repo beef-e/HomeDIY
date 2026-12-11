@@ -1,105 +1,109 @@
 [gd_scene format=3 uid="uid://d4kjdv2y81c1f"]
 
-[ext_resource type="Texture2D" uid="uid://tuop6ei1w1v8" path="res://assets/sprites/rooms/bathroom_1280x720_on.png" id="1_777fk"]
-[ext_resource type="Script" uid="uid://day6yeq3xjw8a" path="res://src/ui/rooms/bagno.gd" id="1_mh4xr"]
-[ext_resource type="Texture2D" uid="uid://cgu68ca6xdbga" path="res://assets/sprites/rooms/bathroom_1280x720_off.png" id="2_wr1p4"]
-[ext_resource type="Texture2D" uid="uid://c658446glvmsi" path="res://assets/sprites/overlays/overlay_bathroom_bidet_faucet.png" id="3_ab1ol"]
-[ext_resource type="Texture2D" uid="uid://dfd6wh3pfrv7o" path="res://assets/sprites/overlays/overlay_bathroom_bidet_faucet_off.png" id="4_5bbq5"]
-[ext_resource type="Texture2D" uid="uid://4bn6uk8pcuw5" path="res://assets/sprites/overlays/overlay_bathroom_sink_faucet.png" id="5_dln6i"]
-[ext_resource type="Texture2D" uid="uid://ckarsjwrjc76l" path="res://assets/sprites/overlays/overlay_bathroom_tub_faucet.png" id="5_gshc4"]
-[ext_resource type="Texture2D" uid="uid://cxlngs2uwo0qy" path="res://assets/sprites/overlays/overlay_bathroom_sink_faucet_off.png" id="6_571yq"]
-[ext_resource type="Texture2D" uid="uid://dwntks5nkc0ep" path="res://assets/sprites/overlays/overlay_bathroom_tub_faucet_off.png" id="6_mh4xr"]
-[ext_resource type="Texture2D" uid="uid://cstgkfuykle7r" path="res://assets/sprites/overlays/overlay_bathroom_toilet_open.png" id="9_7kkjd"]
-[ext_resource type="Texture2D" uid="uid://b7gsh4qjmp85p" path="res://assets/sprites/overlays/overlay_bathroom_toilet_open_off.png" id="10_diqce"]
-[ext_resource type="Texture2D" uid="uid://ca64wfho0dome" path="res://assets/sprites/overlays/overlay_bathroom_mirror_light.png" id="11_bhw66"]
-[ext_resource type="Texture2D" uid="uid://dpsnniajj57o1" path="res://assets/sprites/overlays/overlay_bathroom_sconces_off.png" id="12_bnjup"]
-[ext_resource type="Texture2D" uid="uid://css4u2o0fo6h1" path="res://assets/sprites/overlays/overlay_bathroom_washer_panel_on.png" id="13_enylm"]
-[ext_resource type="Texture2D" uid="uid://xy16bfoasxio" path="res://assets/sprites/overlays/overlay_bathroom_washer_door_open.png" id="14_bh20p"]
-[ext_resource type="Texture2D" uid="uid://d2jn2wa3t2cmj" path="res://assets/sprites/overlays/overlay_bathroom_washer_door_open_off.png" id="15_wxnxo"]
-[ext_resource type="Texture2D" uid="uid://bi6po2b2u7kgk" path="res://assets/sprites/overlays/overlay_bathroom_washer_door_open_mirror.png" id="16_ywpfg"]
+[ext_resource type="Script" uid="uid://day6yeq3xjw8a" path="res://src/ui/rooms/bagno.gd" id="1_nhsf4"]
+[ext_resource type="Texture2D" uid="uid://cgu68ca6xdbga" path="res://assets/sprites/rooms/bathroom_1280x720_off.png" id="2_y3lci"]
+[ext_resource type="Texture2D" uid="uid://tuop6ei1w1v8" path="res://assets/sprites/rooms/bathroom_1280x720_on.png" id="3_swinu"]
+[ext_resource type="Texture2D" uid="uid://ca64wfho0dome" path="res://assets/sprites/overlays/overlay_bathroom_mirror_light.png" id="4_lk5yd"]
+[ext_resource type="Texture2D" uid="uid://dpsnniajj57o1" path="res://assets/sprites/overlays/overlay_bathroom_sconces_off.png" id="5_ns06l"]
+[ext_resource type="Texture2D" uid="uid://4bn6uk8pcuw5" path="res://assets/sprites/overlays/overlay_bathroom_sink_faucet.png" id="6_acl2l"]
+[ext_resource type="Texture2D" uid="uid://cxlngs2uwo0qy" path="res://assets/sprites/overlays/overlay_bathroom_sink_faucet_off.png" id="7_qiga7"]
+[ext_resource type="Texture2D" uid="uid://ckarsjwrjc76l" path="res://assets/sprites/overlays/overlay_bathroom_tub_faucet.png" id="8_20yeg"]
+[ext_resource type="Texture2D" uid="uid://dwntks5nkc0ep" path="res://assets/sprites/overlays/overlay_bathroom_tub_faucet_off.png" id="9_khe0v"]
+[ext_resource type="Texture2D" uid="uid://c658446glvmsi" path="res://assets/sprites/overlays/overlay_bathroom_bidet_faucet.png" id="10_r2p58"]
+[ext_resource type="Texture2D" uid="uid://dfd6wh3pfrv7o" path="res://assets/sprites/overlays/overlay_bathroom_bidet_faucet_off.png" id="11_b874v"]
+[ext_resource type="Texture2D" uid="uid://cstgkfuykle7r" path="res://assets/sprites/overlays/overlay_bathroom_toilet_open.png" id="12_dykrv"]
+[ext_resource type="Texture2D" uid="uid://b7gsh4qjmp85p" path="res://assets/sprites/overlays/overlay_bathroom_toilet_open_off.png" id="13_jrfwy"]
+[ext_resource type="Texture2D" uid="uid://css4u2o0fo6h1" path="res://assets/sprites/overlays/overlay_bathroom_washer_panel_on.png" id="14_5r4pf"]
+[ext_resource type="Texture2D" uid="uid://xy16bfoasxio" path="res://assets/sprites/overlays/overlay_bathroom_washer_door_open.png" id="15_nseqo"]
+[ext_resource type="Texture2D" uid="uid://d2jn2wa3t2cmj" path="res://assets/sprites/overlays/overlay_bathroom_washer_door_open_off.png" id="16_cvwu7"]
+[ext_resource type="Texture2D" uid="uid://bi6po2b2u7kgk" path="res://assets/sprites/overlays/overlay_bathroom_washer_door_open_mirror.png" id="17_ag5nx"]
+[ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="18_y3lci"]
 
 [node name="Bagno" type="Node2D" unique_id=1556815159]
-script = ExtResource("1_mh4xr")
+script = ExtResource("1_nhsf4")
 
 [node name="sfondo_dark" type="Sprite2D" parent="." unique_id=189209236]
 visible = false
-texture = ExtResource("2_wr1p4")
+texture = ExtResource("2_y3lci")
 centered = false
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=1931012829]
 visible = false
-texture = ExtResource("1_777fk")
+texture = ExtResource("3_swinu")
 centered = false
 
 [node name="specchio" type="Sprite2D" parent="." unique_id=1503750845]
 visible = false
-texture = ExtResource("11_bhw66")
+texture = ExtResource("4_lk5yd")
 centered = false
 
 [node name="specchio_spento" type="Sprite2D" parent="." unique_id=1070358098]
 visible = false
-texture = ExtResource("12_bnjup")
+texture = ExtResource("5_ns06l")
 centered = false
 
 [node name="rubinetto1" type="Sprite2D" parent="." unique_id=1167474368]
 visible = false
-texture = ExtResource("5_dln6i")
+texture = ExtResource("6_acl2l")
 centered = false
 
 [node name="rubinetto1_dark" type="Sprite2D" parent="." unique_id=116579171]
 visible = false
-texture = ExtResource("6_571yq")
+texture = ExtResource("7_qiga7")
 centered = false
 
 [node name="rubinetto2" type="Sprite2D" parent="." unique_id=897667403]
 visible = false
-texture = ExtResource("5_gshc4")
+texture = ExtResource("8_20yeg")
 centered = false
 
 [node name="rubinetto2_dark" type="Sprite2D" parent="." unique_id=415592198]
 visible = false
-texture = ExtResource("6_mh4xr")
+texture = ExtResource("9_khe0v")
 centered = false
 
 [node name="rubinetto3" type="Sprite2D" parent="." unique_id=1117449517]
 visible = false
-texture = ExtResource("3_ab1ol")
+texture = ExtResource("10_r2p58")
 centered = false
 
 [node name="rubinetto3_dark" type="Sprite2D" parent="." unique_id=247636452]
 visible = false
-texture = ExtResource("4_5bbq5")
+texture = ExtResource("11_b874v")
 centered = false
 
 [node name="WC_light" type="Sprite2D" parent="." unique_id=2140767346]
 visible = false
-texture = ExtResource("9_7kkjd")
+texture = ExtResource("12_dykrv")
 centered = false
 
 [node name="WC_dark" type="Sprite2D" parent="." unique_id=240596413]
 visible = false
-texture = ExtResource("10_diqce")
+texture = ExtResource("13_jrfwy")
 centered = false
 
 [node name="lavatrice" type="Sprite2D" parent="." unique_id=1078714864]
 visible = false
-texture = ExtResource("13_enylm")
+texture = ExtResource("14_5r4pf")
 centered = false
 
 [node name="sportello_light" type="Sprite2D" parent="." unique_id=663163515]
 visible = false
-texture = ExtResource("14_bh20p")
+texture = ExtResource("15_nseqo")
 centered = false
 
 [node name="sportello_dark" type="Sprite2D" parent="." unique_id=289423042]
 visible = false
-texture = ExtResource("15_wxnxo")
+texture = ExtResource("16_cvwu7")
 centered = false
 
 [node name="sportello_mid" type="Sprite2D" parent="." unique_id=506018330]
 visible = false
-texture = ExtResource("16_ywpfg")
+texture = ExtResource("17_ag5nx")
 centered = false
+
+[node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("18_y3lci")]
+stanza_corrente = "bagno"
 
 [node name="interruttore_luce" type="Button" parent="." unique_id=1281918922]
 offset_left = 21.0

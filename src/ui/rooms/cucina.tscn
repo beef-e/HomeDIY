@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://8oobufhlf24f" path="res://assets/sprites/overlays/overlay_faucet.png" id="5_5khjx"]
 [ext_resource type="Texture2D" uid="uid://bvofrca3helww" path="res://assets/sprites/overlays/overlay_burners.png" id="5_djaxb"]
 [ext_resource type="Texture2D" uid="uid://c2qg061cry4cu" path="res://assets/sprites/overlays/overlay_oven.png" id="6_j7vya"]
+[ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="7_6oogs"]
 
 [sub_resource type="GDScript" id="GDScript_lcrm8"]
 script/source = "extends Button
@@ -27,6 +28,23 @@ texture_filter = 1
 texture = ExtResource("1_ou3a7")
 centered = false
 
+[node name="Burners_overlay" type="Sprite2D" parent="." unique_id=1037881203]
+visible = false
+texture = ExtResource("5_djaxb")
+centered = false
+
+[node name="Faucet_overlay" type="Sprite2D" parent="." unique_id=1914419449]
+visible = false
+texture = ExtResource("5_5khjx")
+centered = false
+
+[node name="Oven_overlay" type="Sprite2D" parent="." unique_id=1492831505]
+visible = false
+texture = ExtResource("6_j7vya")
+centered = false
+
+[node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("7_6oogs")]
+
 [node name="Interruttore_luce" type="Button" parent="." unique_id=194539006]
 offset_left = 33.0
 offset_top = 373.0
@@ -43,21 +61,6 @@ offset_right = 1050.0
 offset_bottom = 477.0
 mouse_default_cursor_shape = 2
 flat = true
-
-[node name="Burners_overlay" type="Sprite2D" parent="." unique_id=1037881203]
-visible = false
-texture = ExtResource("5_djaxb")
-centered = false
-
-[node name="Faucet_overlay" type="Sprite2D" parent="." unique_id=1914419449]
-visible = false
-texture = ExtResource("5_5khjx")
-centered = false
-
-[node name="Oven_overlay" type="Sprite2D" parent="." unique_id=1492831505]
-visible = false
-texture = ExtResource("6_j7vya")
-centered = false
 
 [node name="Interruttore_oven" type="Button" parent="." unique_id=576711769]
 offset_left = 843.0

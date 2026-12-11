@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://chw67uv1tumw1"]
+
+[ext_resource type="Script" uid="uid://yo1r0chh5kgk" path="res://src/ui/components/navigazioneStanze.gd" id="1_4g6py"]
+
+[sub_resource type="SystemFont" id="SystemFont_4g6py"]
+font_italic = true
+font_weight = 850
+font_stretch = 150
+
+[node name="NavigazioneStanze" type="CanvasLayer" unique_id=1674718038]
+script = ExtResource("1_4g6py")
+
+[node name="Control" type="Control" parent="." unique_id=1023115670]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ButtonLeft" type="Button" parent="Control" unique_id=1398109845]
+custom_minimum_size = Vector2(180, 90)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -90.0
+offset_right = 180.0
+grow_vertical = 0
+focus_mode = 0
+
+[node name="ButtonRight" type="Button" parent="Control" unique_id=971307881]
+custom_minimum_size = Vector2(180, 90)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -90.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="LabelDestinazione" type="Label" parent="Control" unique_id=852272483]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -199.0
+offset_top = -112.0
+offset_right = 201.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.7882353, 0.078431375, 1)
+theme_override_colors/font_outline_color = Color(0.18039216, 0.15686275, 0.16470589, 1)
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 16
+theme_override_fonts/font = SubResource("SystemFont_4g6py")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
