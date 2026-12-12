@@ -4,6 +4,10 @@ const MAX_SLOTS = 3 # Da abbassare eventualmente in fase di rilascio
 
 var inventory: Array[Item] = []
 var index: int = 0
+var contenitori: Dictionary = {}
+
+func _ready() -> void:
+	inizializzaContenitori()
 
 func aggiungiItem(item: Item) -> bool:
 	if(inventory.size() >= MAX_SLOTS):
@@ -49,3 +53,26 @@ func _unhandled_input(event: InputEvent) -> void:
 			selezionaSlot(1)
 		elif event.keycode == KEY_3:
 			selezionaSlot(2)
+
+func inizializzaContenitori() -> void:
+	contenitori["cassettiera"] = [
+		Item.new("NASTRO_ISOLANTE", "Nastro Isolante", Item.Categoria.ATTREZZO),
+		Item.new("LAMPADINA_SPECCHIO_NUOVA", "Lampadina LED per specchio", Item.Categoria.NUOVO),
+		Item.new("FORBICI", "Un paio di forbici", Item.Categoria.ATTREZZO),
+		Item.new("FUSIBILE", "Fusibile 16A", Item.Categoria.NUOVO),
+		Item.new("Nastro Americano", "Nastro americano", Item.Categoria.ATTREZZO),
+		Item.new("VITI_PICCOLE", "Viti piccole piatte", Item.Categoria.NUOVO),
+		Item.new("VITI_LUNGHE", "Viti lunghe a croce", Item.Categoria.NUOVO)
+	]
+	contenitori["cassetta_attrezzi"] = [
+		Item.new("CACCIAVITE_CROCE", "Cacciavite Isolato a croce", Item.Categoria.ATTREZZO),
+		Item.new("CACCIAVITE_PIATTO", "Cacciavite Isolato piatto", Item.Categoria.ATTREZZO),
+		Item.new("CERCAFASE", "Cacciavite Cercafase", Item.Categoria.ATTREZZO),
+		Item.new("MARTELLO", "Martello", Item.Categoria.ATTREZZO),
+		Item.new("TRAPANO", "Trapano", Item.Categoria.ATTREZZO),
+		Item.new("CHIAVE_INGLESE", "Chiave inglese", Item.Categoria.ATTREZZO),
+		Item.new("MULTIMETRO", "Tester multimetro", Item.Categoria.ATTREZZO),
+	]
+
+func getOggettiContenitore(contenitoreID: String) -> Array:
+	return contenitori.get(contenitoreID)

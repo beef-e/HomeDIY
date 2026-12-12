@@ -5,6 +5,7 @@ extends Node2D
 @export var scena_quadro_elettrico: PackedScene
 @export var scatolaDerivazioneScene: PackedScene
 @export var textureDerivazioneOpen: Texture2D
+@export var scenaContenitore: PackedScene
 
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
@@ -49,4 +50,18 @@ func _on_bottone_derivazione_pressed() -> void:
 		"nodo_id": "",
 		"texture_aperta": textureDerivazioneOpen,
 		"pos_guasto": ""
+	})
+
+
+func _on_bottone_attrezzi_pressed() -> void:
+	OverlayManager.apriOverlay(scenaContenitore, {
+		"contenitore_id": "cassetta_attrezzi",
+		"titolo": "Cassetta degli Attrezzi"
+	})
+
+
+func _on_bottone_cassettiera_pressed() -> void:
+	OverlayManager.apriOverlay(scenaContenitore, {
+		"contenitore_id": "cassettiera",
+		"titolo": "Cassettiera Ricambi"
 	})
