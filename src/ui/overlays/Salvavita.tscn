@@ -33,12 +33,14 @@ offset_left = 487.0
 offset_top = 316.0
 offset_right = 559.0
 offset_bottom = 414.0
+flat = true
 
 [node name="button_interruttore2" type="Button" parent="PanelContainer/sfondo_main" unique_id=1598829231]
 offset_left = 663.0
 offset_top = 315.0
 offset_right = 735.0
 offset_bottom = 414.0
+flat = true
 
 [node name="button_interruttore3" type="Button" parent="PanelContainer/sfondo_main" unique_id=1840006697]
 offset_left = 828.0
@@ -46,6 +48,7 @@ offset_top = 315.0
 offset_right = 901.0
 offset_bottom = 414.0
 mouse_default_cursor_shape = 2
+flat = true
 
 [node name="interruttore_1" type="Sprite2D" parent="PanelContainer" unique_id=438560718]
 texture = ExtResource("3_nat8v")
