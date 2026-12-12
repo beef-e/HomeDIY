@@ -3,6 +3,8 @@ extends Node2D
 @onready var sfondo_light: Sprite2D = $sfondo_light
 @onready var sfondo_dark: Sprite2D = $sfondo_dark
 @export var scena_quadro_elettrico: PackedScene
+@export var scatolaDerivazioneScene: PackedScene
+@export var textureDerivazioneOpen: Texture2D
 
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
@@ -40,3 +42,11 @@ func _on_bottone_lampadina_pressed() -> void:
 
 func _on_bottone_salvavita_pressed() -> void:
 	OverlayManager.apriOverlay(scena_quadro_elettrico)
+
+
+func _on_bottone_derivazione_pressed() -> void:
+	OverlayManager.apriOverlay(scatolaDerivazioneScene, {
+		"nodo_id": "",
+		"texture_aperta": textureDerivazioneOpen,
+		"pos_guasto": ""
+	})

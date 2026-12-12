@@ -5,6 +5,8 @@ extends Node2D
 @onready var burners_overlay: Sprite2D = $Burners_overlay
 @onready var faucet_overlay: Sprite2D = $Faucet_overlay
 @onready var oven_overlay: Sprite2D = $Oven_overlay
+@export var scatolaDerivazioneScene: PackedScene
+@export var textureDerivazioneOpen: Texture2D
 
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
@@ -53,3 +55,11 @@ func _on_interruttore_oven_pressed() -> void:
 
 func _on_bottone_lampadina_pressed() -> void:
 	ImpiantiManager.montaSmonta("LAMP_CUCINA")
+
+
+func _on_bottone_derivazione_pressed() -> void:
+	OverlayManager.apriOverlay(scatolaDerivazioneScene, {
+		"nodo_id": "",
+		"texture_aperta": textureDerivazioneOpen,
+		"pos_guasto": ""
+	})

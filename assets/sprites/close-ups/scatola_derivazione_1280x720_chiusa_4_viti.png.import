@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6cu5bdllfkj3"
-path="res://.godot/imported/breaker_panel_1280x720_base.png-082a9d9e53ec9344c935c46c5f0dae87.ctex"
+uid="uid://jdrpxp8i0ttb"
+path="res://.godot/imported/scatola_derivazione_1280x720_chiusa_4_viti.png-61490c42b440ed6e2f934517aeb34387.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/overlays/breaker_panel_1280x720_base.png"
-dest_files=["res://.godot/imported/breaker_panel_1280x720_base.png-082a9d9e53ec9344c935c46c5f0dae87.ctex"]
+source_file="res://assets/sprites/close-ups/scatola_derivazione_1280x720_chiusa_4_viti.png"
+dest_files=["res://.godot/imported/scatola_derivazione_1280x720_chiusa_4_viti.png-61490c42b440ed6e2f934517aeb34387.ctex"]
 
 [params]
 

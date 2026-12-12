@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dud66pnkrfwsw" path="res://src/ui/rooms/cucina.gd" id="1_dxedf"]
 [ext_resource type="Texture2D" uid="uid://criwef370kyv7" path="res://assets/sprites/rooms/kitchen_1280x720_on.png" id="1_ou3a7"]
+[ext_resource type="PackedScene" uid="uid://cuxbj8o4403xq" path="res://src/ui/overlays/scatola_derivazione.tscn" id="2_6f6wt"]
+[ext_resource type="Texture2D" uid="uid://c7h5y8kd8ryeu" path="res://assets/sprites/close-ups/scatola_derivazione_kitchen_1280x720_aperta.png" id="3_1i0u6"]
 [ext_resource type="Texture2D" uid="uid://bj1cv0pxvqnwe" path="res://assets/sprites/rooms/kitchen_1280x720_off.png" id="3_dxedf"]
 [ext_resource type="Texture2D" uid="uid://8oobufhlf24f" path="res://assets/sprites/overlays/overlay_faucet.png" id="5_5khjx"]
 [ext_resource type="Texture2D" uid="uid://bvofrca3helww" path="res://assets/sprites/overlays/overlay_burners.png" id="5_djaxb"]
@@ -16,6 +18,8 @@ script/source = "extends Button
 
 [node name="Cucina" type="Node2D" unique_id=1913764842]
 script = ExtResource("1_dxedf")
+scatolaDerivazioneScene = ExtResource("2_6f6wt")
+textureDerivazioneOpen = ExtResource("3_1i0u6")
 
 [node name="Sfondo_dark" type="Sprite2D" parent="." unique_id=2030932375]
 visible = false
@@ -86,8 +90,18 @@ offset_bottom = 138.0
 mouse_default_cursor_shape = 2
 flat = true
 
+[node name="bottone_derivazione" type="Button" parent="." unique_id=199738160]
+offset_left = 19.0
+offset_top = 49.0
+offset_right = 75.3172
+offset_bottom = 101.682205
+rotation = 0.2617994
+mouse_default_cursor_shape = 2
+flat = true
+
 [connection signal="pressed" from="Interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
 [connection signal="pressed" from="Interruttore_burners" to="." method="_on_interruttore_burners_pressed"]
 [connection signal="pressed" from="Interruttore_oven" to="." method="_on_interruttore_oven_pressed"]
 [connection signal="pressed" from="Interruttore_faucet" to="." method="_on_interruttore_faucet_pressed"]
 [connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
+[connection signal="pressed" from="bottone_derivazione" to="." method="_on_bottone_derivazione_pressed"]

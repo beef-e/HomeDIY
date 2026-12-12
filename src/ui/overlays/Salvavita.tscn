@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5t0kr51mxra"]
 
 [ext_resource type="Script" uid="uid://4wpvg6wc0jco" path="res://src/ui/overlays/salvavita.gd" id="1_02lco"]
-[ext_resource type="Texture2D" uid="uid://c6cu5bdllfkj3" path="res://assets/sprites/overlays/breaker_panel_1280x720_base.png" id="2_h1s20"]
+[ext_resource type="Texture2D" uid="uid://c6cu5bdllfkj3" path="res://assets/sprites/close-ups/breaker_panel_1280x720_base.png" id="2_h1s20"]
 [ext_resource type="Texture2D" uid="uid://bx7dak3gxrfke" path="res://assets/sprites/overlays/overlay_breaker_salvavita_down.png" id="3_nat8v"]
 [ext_resource type="Texture2D" uid="uid://dj2mkslg4culm" path="res://assets/sprites/overlays/overlay_breaker_prese_down.png" id="4_an2yk"]
 [ext_resource type="Texture2D" uid="uid://cwjvog0d3gqxw" path="res://assets/sprites/overlays/overlay_breaker_luci_down.png" id="5_7ecd7"]

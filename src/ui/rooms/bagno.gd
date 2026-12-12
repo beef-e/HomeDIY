@@ -13,6 +13,8 @@ extends Node2D
 @onready var specchio: Sprite2D = $specchio
 @onready var specchio_spento: Sprite2D = $specchio_spento
 @onready var lavatrice: Sprite2D = $lavatrice
+@export var scatolaDerivazioneScene: PackedScene
+@export var textureDerivazioneOpen: Texture2D
 
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
@@ -108,3 +110,11 @@ func _on_interruttore_wc_pressed() -> void:
 
 func _on_bottone_lampadina_pressed() -> void:
 	ImpiantiManager.montaSmonta("LAMP_BAGNO")
+
+
+func _on_bottone_derivazione_pressed() -> void:
+	OverlayManager.apriOverlay(scatolaDerivazioneScene, {
+		"nodo_id": "",
+		"texture_aperta": textureDerivazioneOpen,
+		"pos_guasto": ""
+	})
