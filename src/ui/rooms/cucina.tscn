@@ -3,12 +3,16 @@
 [ext_resource type="Script" uid="uid://dud66pnkrfwsw" path="res://src/ui/rooms/cucina.gd" id="1_dxedf"]
 [ext_resource type="Texture2D" uid="uid://criwef370kyv7" path="res://assets/sprites/rooms/kitchen_1280x720_on.png" id="1_ou3a7"]
 [ext_resource type="PackedScene" uid="uid://cuxbj8o4403xq" path="res://src/ui/overlays/scatola_derivazione.tscn" id="2_6f6wt"]
-[ext_resource type="Texture2D" uid="uid://c7h5y8kd8ryeu" path="res://assets/sprites/close-ups/scatola_derivazione_kitchen_1280x720_aperta.png" id="3_1i0u6"]
+[ext_resource type="Texture2D" uid="uid://dtjjvwovvbb16" path="res://assets/sprites/close-ups/scatola_derivazione_kitchen_1280x720_aperta.png" id="3_1i0u6"]
 [ext_resource type="Texture2D" uid="uid://bj1cv0pxvqnwe" path="res://assets/sprites/rooms/kitchen_1280x720_off.png" id="3_dxedf"]
+[ext_resource type="Texture2D" uid="uid://s4ve31tcp55j" path="res://assets/sprites/overlays/overlay_junction_kitchen_luci_stripped.png" id="4_cug7x"]
 [ext_resource type="Texture2D" uid="uid://8oobufhlf24f" path="res://assets/sprites/overlays/overlay_faucet.png" id="5_5khjx"]
+[ext_resource type="Texture2D" uid="uid://dnfunq74vrcec" path="res://assets/sprites/overlays/overlay_junction_kitchen_prese_stripped.png" id="5_18yy6"]
 [ext_resource type="Texture2D" uid="uid://bvofrca3helww" path="res://assets/sprites/overlays/overlay_burners.png" id="5_djaxb"]
 [ext_resource type="Texture2D" uid="uid://c2qg061cry4cu" path="res://assets/sprites/overlays/overlay_oven.png" id="6_j7vya"]
+[ext_resource type="Texture2D" uid="uid://cah4c1gai4eeu" path="res://assets/sprites/overlays/overlay_junction_kitchen_luci_taped.png" id="6_xtj0x"]
 [ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="7_6oogs"]
+[ext_resource type="Texture2D" uid="uid://dsxt0a81ur6ru" path="res://assets/sprites/overlays/overlay_junction_kitchen_prese_taped.png" id="7_58uvl"]
 
 [sub_resource type="GDScript" id="GDScript_lcrm8"]
 script/source = "extends Button
@@ -20,6 +24,10 @@ script/source = "extends Button
 script = ExtResource("1_dxedf")
 scatolaDerivazioneScene = ExtResource("2_6f6wt")
 textureDerivazioneOpen = ExtResource("3_1i0u6")
+textureLuciDerivazone = ExtResource("4_cug7x")
+texturePreseDerivazone = ExtResource("5_18yy6")
+textureNastroLuci = ExtResource("6_xtj0x")
+textureNastroPrese = ExtResource("7_58uvl")
 
 [node name="Sfondo_dark" type="Sprite2D" parent="." unique_id=2030932375]
 visible = false

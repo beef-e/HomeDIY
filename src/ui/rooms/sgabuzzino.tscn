@@ -8,6 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://pu0qebbpf21t" path="res://assets/sprites/close-ups/scatola_derivazione_closet_1280x720_aperta.png" id="4_6saa7"]
 [ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="4_gw7g1"]
 [ext_resource type="PackedScene" uid="uid://dqx21dllkrmyp" path="res://src/ui/overlays/contenitoreUI.tscn" id="5_6saa7"]
+[ext_resource type="Texture2D" uid="uid://bpyeu07ladyfp" path="res://assets/sprites/overlays/overlay_junction_closet_luci_stripped.png" id="6_qlcgh"]
+[ext_resource type="Texture2D" uid="uid://c8n4rcpn8idp5" path="res://assets/sprites/overlays/overlay_junction_closet_prese_stripped.png" id="7_ybip2"]
+[ext_resource type="Texture2D" uid="uid://cnm1rjjrva2nh" path="res://assets/sprites/overlays/overlay_junction_closet_luci_taped.png" id="8_gvlpg"]
+[ext_resource type="Texture2D" uid="uid://bvtg40bnqagi6" path="res://assets/sprites/overlays/overlay_junction_closet_prese_taped.png" id="9_b2a6i"]
 
 [node name="Sgabuzzino" type="Node2D" unique_id=453799343]
 script = ExtResource("1_1b5v2")
@@ -15,6 +19,10 @@ scena_quadro_elettrico = ExtResource("2_raqye")
 scatolaDerivazioneScene = ExtResource("3_8ymd1")
 textureDerivazioneOpen = ExtResource("4_6saa7")
 scenaContenitore = ExtResource("5_6saa7")
+textureLuciDerivazone = ExtResource("6_qlcgh")
+texturePreseDerivazone = ExtResource("7_ybip2")
+textureNastroLuci = ExtResource("8_gvlpg")
+textureNastroPrese = ExtResource("9_b2a6i")
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=753534830]
 texture = ExtResource("2_gw7g1")

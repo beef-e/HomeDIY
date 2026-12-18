@@ -5,9 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://cgu68ca6xdbga" path="res://assets/sprites/rooms/bathroom_1280x720_off.png" id="2_y3lci"]
 [ext_resource type="Texture2D" uid="uid://wlfl0b4yh7ar" path="res://assets/sprites/close-ups/scatola_derivazione_bathroom_1280x720_aperta.png" id="3_ns06l"]
 [ext_resource type="Texture2D" uid="uid://tuop6ei1w1v8" path="res://assets/sprites/rooms/bathroom_1280x720_on.png" id="3_swinu"]
+[ext_resource type="Texture2D" uid="uid://qyh53tkpiiwu" path="res://assets/sprites/overlays/overlay_junction_bathroom_luci_stripped.png" id="4_acl2l"]
 [ext_resource type="Texture2D" uid="uid://ca64wfho0dome" path="res://assets/sprites/overlays/overlay_bathroom_mirror_light.png" id="4_lk5yd"]
 [ext_resource type="Texture2D" uid="uid://dpsnniajj57o1" path="res://assets/sprites/overlays/overlay_bathroom_sconces_off.png" id="5_ns06l"]
+[ext_resource type="Texture2D" uid="uid://jat7uxnupat" path="res://assets/sprites/overlays/overlay_junction_bathroom_prese_stripped.png" id="5_qiga7"]
+[ext_resource type="Texture2D" uid="uid://0pybgqy5g7uo" path="res://assets/sprites/overlays/overlay_junction_bathroom_luci_taped.png" id="6_20yeg"]
 [ext_resource type="Texture2D" uid="uid://4bn6uk8pcuw5" path="res://assets/sprites/overlays/overlay_bathroom_sink_faucet.png" id="6_acl2l"]
+[ext_resource type="Texture2D" uid="uid://cqjaxpa7biuxo" path="res://assets/sprites/overlays/overlay_junction_bathroom_prese_taped.png" id="7_khe0v"]
 [ext_resource type="Texture2D" uid="uid://cxlngs2uwo0qy" path="res://assets/sprites/overlays/overlay_bathroom_sink_faucet_off.png" id="7_qiga7"]
 [ext_resource type="Texture2D" uid="uid://ckarsjwrjc76l" path="res://assets/sprites/overlays/overlay_bathroom_tub_faucet.png" id="8_20yeg"]
 [ext_resource type="Texture2D" uid="uid://dwntks5nkc0ep" path="res://assets/sprites/overlays/overlay_bathroom_tub_faucet_off.png" id="9_khe0v"]
@@ -25,6 +29,10 @@
 script = ExtResource("1_nhsf4")
 scatolaDerivazioneScene = ExtResource("2_lk5yd")
 textureDerivazioneOpen = ExtResource("3_ns06l")
+textureLuciDerivazone = ExtResource("4_acl2l")
+texturePreseDerivazone = ExtResource("5_qiga7")
+textureNastroLuci = ExtResource("6_20yeg")
+textureNastroPrese = ExtResource("7_khe0v")
 
 [node name="sfondo_dark" type="Sprite2D" parent="." unique_id=189209236]
 visible = false

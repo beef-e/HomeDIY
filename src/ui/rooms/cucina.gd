@@ -7,6 +7,10 @@ extends Node2D
 @onready var oven_overlay: Sprite2D = $Oven_overlay
 @export var scatolaDerivazioneScene: PackedScene
 @export var textureDerivazioneOpen: Texture2D
+@export var textureLuciDerivazone: Texture2D
+@export var texturePreseDerivazone: Texture2D
+@export var textureNastroLuci: Texture2D
+@export var textureNastroPrese: Texture2D
 
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
@@ -59,7 +63,10 @@ func _on_bottone_lampadina_pressed() -> void:
 
 func _on_bottone_derivazione_pressed() -> void:
 	OverlayManager.apriOverlay(scatolaDerivazioneScene, {
-		"nodo_id": "",
+		"stanza_id": "CUCINA",
 		"texture_aperta": textureDerivazioneOpen,
-		"pos_guasto": ""
+		"texture_luci": textureLuciDerivazone,
+		"texture_prese": texturePreseDerivazone,
+		"texture_nastro_prese": textureNastroPrese,
+		"texture_nastro_luci": textureNastroLuci
 	})

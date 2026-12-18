@@ -78,6 +78,7 @@ func estrai_nodo_da_rompere(grafo: GrafoImpianto) -> NodoElettrico:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_G:
+			#ImpiantiManager.elettrico.ricercaNodo("BAGNO_PRESE").condizione = NodoElettrico.Status.NON_ISOLATO
 			timerTerminato()
 			print("[DEBUG] Guasti attivi con il test: ", contaGuasti())
 			for id: String in ImpiantiManager.elettrico.nodi:

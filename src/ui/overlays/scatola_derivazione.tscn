@@ -30,6 +30,14 @@ grow_vertical = 2
 visible = false
 centered = false
 
+[node name="overlay_prese" type="Sprite2D" parent="PanelContainer" unique_id=1640404287]
+visible = false
+centered = false
+
+[node name="overlay_luci" type="Sprite2D" parent="PanelContainer" unique_id=60240942]
+visible = false
+centered = false
+
 [node name="ScatolaChiusa" type="Sprite2D" parent="PanelContainer" unique_id=1840229284]
 visible = false
 texture = ExtResource("2_vx8sg")
@@ -110,9 +118,27 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Chiudi"
 
+[node name="bottoneRiparaLuci" type="Button" parent="." unique_id=613475382]
+layout_mode = 0
+offset_left = 479.0
+offset_top = 132.0
+offset_right = 597.0
+offset_bottom = 262.0
+flat = true
+
+[node name="bottoneRiparaPrese" type="Button" parent="." unique_id=2100549806]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 125.0
+offset_right = 808.0
+offset_bottom = 255.0
+flat = true
+
 [connection signal="pressed" from="button_tl" to="." method="_on_button_tl_pressed"]
 [connection signal="pressed" from="button_tr" to="." method="_on_button_tr_pressed"]
 [connection signal="pressed" from="button_bl" to="." method="_on_button_bl_pressed"]
 [connection signal="pressed" from="button_br" to="." method="_on_button_br_pressed"]
 [connection signal="pressed" from="button_coperchio" to="." method="_on_button_coperchio_pressed"]
 [connection signal="pressed" from="buttonChiudi" to="." method="_on_button_chiudi_pressed"]
+[connection signal="pressed" from="bottoneRiparaLuci" to="." method="_on_bottone_ripara_luci_pressed"]
+[connection signal="pressed" from="bottoneRiparaPrese" to="." method="_on_bottone_ripara_prese_pressed"]
