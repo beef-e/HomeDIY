@@ -1,6 +1,6 @@
 extends Node
 
-const MAX_SLOTS = 3 # Da abbassare eventualmente in fase di rilascio
+const MAX_SLOTS = 5 # Da abbassare eventualmente in fase di rilascio
 
 var inventory: Array[Item] = []
 var index: int = 0

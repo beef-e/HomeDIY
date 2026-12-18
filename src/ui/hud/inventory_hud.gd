@@ -5,12 +5,16 @@ var tweenFade: Tween
 @onready var slot_panels: Array[PanelContainer] = [
 	$HBox_slots/PanelContainer,
 	$HBox_slots/PanelContainer2,
-	$HBox_slots/PanelContainer3
+	$HBox_slots/PanelContainer3,
+	$HBox_slots/PanelContainer4,
+	$HBox_slots/PanelContainer5,
 ]
 @onready var slot_labels: Array[Label] = [
 	$HBox_slots/PanelContainer/Label,
 	$HBox_slots/PanelContainer2/Label,
-	$HBox_slots/PanelContainer3/Label
+	$HBox_slots/PanelContainer3/Label,
+	$HBox_slots/PanelContainer4/Label,
+	$HBox_slots/PanelContainer5/Label
 ]
 
 func _ready() -> void:
