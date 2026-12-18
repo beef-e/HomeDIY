@@ -23,7 +23,6 @@ func _ready() -> void:
 	EventBus.inventory_updated.connect(aggiornaHUDInventario)
 
 func aggiornaHUDInventario(slots: Array[Item], index: int) -> void:
-	print("sono in aggiornahud")
 	for i: int in range(slot_labels.size()):
 		if i < slots.size():
 			# Scrive il nome dell'Item presente in quello slot

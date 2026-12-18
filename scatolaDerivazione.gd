@@ -138,8 +138,11 @@ func _on_button_chiudi_pressed() -> void:
 	chiudi()
 
 func _on_bottone_ripara_luci_pressed() -> void:
-	if (ImpiantiManager.elettrico.ricercaNodo(stanzaID + "_LUCI").condizione != NodoElettrico.Status.SANO):
-		#and ho nastro isolante in inventario
+	#IF non c'è corrente
+	if(ImpiantiManager.elettrico.ricercaNodo(stanzaID + "_LUCI").tensione):
+		EventBus.critical_failure.emit("Nel circuito c'è ancora corrente!", "Operare sempre su circuiti non alimentati")
+		return
+	if (ImpiantiManager.elettrico.ricercaNodo(stanzaID + "_LUCI").condizione != NodoElettrico.Status.SANO and InventoryManager.getSelectedItem().id == "NASTRO_ISOLANTE"):
 		overlay_luci.texture = nastroLuciOverlay
 		bottone_ripara_luci.disabled = true
 		bottone_ripara_luci.mouse_default_cursor_shape = Control.CURSOR_ARROW
@@ -149,8 +152,10 @@ func _on_bottone_ripara_luci_pressed() -> void:
 		# cambia la texture di overlayprese con quella del riparato e cambia condizione nodo
 
 func _on_bottone_ripara_prese_pressed() -> void:
-	if (ImpiantiManager.elettrico.ricercaNodo(stanzaID + "_PRESE").condizione != NodoElettrico.Status.SANO):
-		#and ho nastro isolante in inventario
+	if(ImpiantiManager.elettrico.ricercaNodo(stanzaID + "_PRESE").tensione):
+		EventBus.critical_failure.emit("Nel circuito c'è ancora corrente!", "Operare sempre su circuiti non alimentati")
+		return
+	if (ImpiantiManager.elettrico.ricercaNodo(stanzaID + "_PRESE").condizione != NodoElettrico.Status.SANO and InventoryManager.getSelectedItem().id == "NASTRO_ISOLANTE"):
 		overlay_prese.texture = nastroPreseOverlay
 		bottone_ripara_prese.disabled = true
 		bottone_ripara_prese.mouse_default_cursor_shape = Control.CURSOR_ARROW
