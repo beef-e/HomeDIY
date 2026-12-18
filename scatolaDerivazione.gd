@@ -29,42 +29,49 @@ func _ready() -> void:
 	bottone_ripara_luci.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bottone_ripara_prese.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-# Funzioni momentanee, da verificare se ho in mano il cacciavite
 func _on_button_tl_pressed() -> void:
-	# if ho cacciavite in mano
-	buco_tl.visible = !buco_tl.visible
-	if (buco_tl.visible):
-		viti -= 1
+	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
+		buco_tl.visible = !buco_tl.visible
+		if (buco_tl.visible):
+			viti -= 1
+		else:
+			viti += 1
+		aggiorna()
 	else:
-		viti += 1
-	aggiorna()
+		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func _on_button_tr_pressed() -> void:
-	# if ho cacciavite in mano
-	buco_tr.visible = !buco_tr.visible
-	if (buco_tr.visible):
-		viti -= 1
+	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
+		buco_tr.visible = !buco_tr.visible
+		if (buco_tr.visible):
+			viti -= 1
+		else:
+			viti += 1
+		aggiorna()
 	else:
-		viti += 1
-	aggiorna()
+		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func _on_button_bl_pressed() -> void:
-	# if ho cacciavite in mano
-	buco_bl.visible = !buco_bl.visible
-	if (buco_bl.visible):
-		viti -= 1
+	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
+		buco_bl.visible = !buco_bl.visible
+		if (buco_bl.visible):
+			viti -= 1
+		else:
+			viti += 1
+		aggiorna()
 	else:
-		viti += 1
-	aggiorna()
+		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func _on_button_br_pressed() -> void:
-	# if ho cacciavite in mano
-	buco_br.visible = !buco_br.visible
-	if (buco_br.visible):
-		viti -= 1
+	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
+		buco_br.visible = !buco_br.visible
+		if (buco_br.visible):
+			viti -= 1
+		else:
+			viti += 1
+		aggiorna()
 	else:
-		viti += 1
-	aggiorna()
+		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func inizializza(dati: Dictionary) -> void:
 	stanzaID = dati.get("stanza_id", "")
