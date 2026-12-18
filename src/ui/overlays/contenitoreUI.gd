@@ -48,11 +48,14 @@ func moveToInventario(indice_contenitore: int) -> void:
 	
 	var item := oggetti_contenitore[indice_contenitore] as Item
 	if InventoryManager.aggiungiItem(item):
-		oggetti_contenitore.remove_at(indice_contenitore)
+		if(item.infinito == false): 
+			oggetti_contenitore.remove_at(indice_contenitore)
 		listUpdate()
 
 func _on_sposta_in_contenitore(indice_inventario: int) -> void:
-	var item: Item = InventoryManager.rimuovi_item_at(indice_inventario)
+	InventoryManager.selezionaSlot(indice_inventario)
+	var item: Item = InventoryManager.getSelectedItem()
+	InventoryManager.rimuoviItem(item.id)
 	if item != null:
 		var oggetti_contenitore: Array = InventoryManager.getOggettiContenitore(contenitoreID)
 		oggetti_contenitore.append(item)

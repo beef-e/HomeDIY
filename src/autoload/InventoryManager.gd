@@ -27,7 +27,7 @@ func consumaItem() -> Item:
 	return rimosso
 
 func rimuoviItem(itemID: String) -> bool:
-	for i in range(3):
+	for i in range(MAX_SLOTS):
 		if (inventory[i].id == itemID):
 			inventory.remove_at(i)
 			index = clampi(index, 0, max(0, inventory.size() - 1))
@@ -53,16 +53,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			selezionaSlot(1)
 		elif event.keycode == KEY_3:
 			selezionaSlot(2)
+		elif event.keycode == KEY_4:
+			selezionaSlot(3)
+		elif event.keycode == KEY_5:
+			selezionaSlot(4)
 
 func inizializzaContenitori() -> void:
 	contenitori["cassettiera"] = [
 		Item.new("NASTRO_ISOLANTE", "Nastro Isolante", Item.Categoria.ATTREZZO),
-		Item.new("LAMPADINA_SPECCHIO_NUOVA", "Lampadina LED per specchio", Item.Categoria.NUOVO),
+		Item.new("LAMPADINA_SPECCHIO_NUOVA", "Lampadina LED per specchio", Item.Categoria.NUOVO, true),
 		Item.new("FORBICI", "Un paio di forbici", Item.Categoria.ATTREZZO),
-		Item.new("FUSIBILE", "Fusibile 16A", Item.Categoria.NUOVO),
+		Item.new("FUSIBILE", "Fusibile 16A", Item.Categoria.NUOVO, true),
 		Item.new("Nastro Americano", "Nastro americano", Item.Categoria.ATTREZZO),
-		Item.new("VITI_PICCOLE", "Viti piccole piatte", Item.Categoria.NUOVO),
-		Item.new("VITI_LUNGHE", "Viti lunghe a croce", Item.Categoria.NUOVO)
+		Item.new("VITI_PICCOLE", "Viti piccole piatte", Item.Categoria.NUOVO, true),
+		Item.new("VITI_LUNGHE", "Viti lunghe a croce", Item.Categoria.NUOVO, true)
 	]
 	contenitori["cassetta_attrezzi"] = [
 		Item.new("CACCIAVITE_CROCE", "Cacciavite Isolato a croce", Item.Categoria.ATTREZZO),
