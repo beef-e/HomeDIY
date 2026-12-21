@@ -12,6 +12,7 @@ func _ready() -> void:
 func aggiungiItem(item: Item) -> bool:
 	if(inventory.size() >= MAX_SLOTS):
 		print("Inventario pieno, impossibile raccogliere")
+		EventBus.inventory_full.emit(item.nome)
 		return false
 	inventory.append(item)
 	index = inventory.size() - 1

@@ -26,6 +26,7 @@ InventoryHud="*uid://ce77xkxv24wav"
 OverlayManager="*uid://coop4s3hnwfq1"
 MissionManager="*uid://csydqlpvi4qai"
 MissionHud="*uid://bceyd42iv1v5s"
+FeedbackHud="*uid://dvctpv3t37ow2"
 
 [display]
 
