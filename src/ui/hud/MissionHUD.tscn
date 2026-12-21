@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bceyd42iv1v5s"]
+
+[ext_resource type="Script" uid="uid://cnebwvuojgj4g" path="res://src/ui/hud/missionHud.gd" id="1_lx0fu"]
+
+[node name="MissionHud" type="CanvasLayer" unique_id=993459008]
+layer = 4
+script = ExtResource("1_lx0fu")
+
+[node name="Schermo" type="Control" parent="." unique_id=1314116876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Missionbtn" type="Button" parent="Schermo" unique_id=333411677]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "Missioni (0)"
+
+[connection signal="pressed" from="Schermo/Missionbtn" to="." method="_on_missionbtn_pressed"]

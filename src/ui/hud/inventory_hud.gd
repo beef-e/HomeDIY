@@ -40,7 +40,6 @@ func aggiornaHUDInventario(slots: Array[Item], index: int) -> void:
 			# Slot vuoto
 			slot_labels[i].text = ""
 			slot_panels[i].self_modulate = Color(0.7, 0.7, 0.7, 0.5)
-
 	_mostra_temporaneamente()
 
 func _mostra_temporaneamente() -> void:
@@ -58,7 +57,7 @@ func _mostra_temporaneamente() -> void:
 	tweenFade.tween_callback(slot_container.hide)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
+	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_E:
 			#if (slot_container.visible):
 				#print("prova")

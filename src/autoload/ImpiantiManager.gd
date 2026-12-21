@@ -11,6 +11,7 @@ func _ready() -> void:
 func flip_trigger(nodoID: String) -> void:
 	elettrico.ricercaNodo(nodoID).toggle()
 	aggiorna_stato_elettrico()
+	verificaGuasti(elettrico.ricercaNodo(nodoID))
 
 func aggiorna_stato_elettrico() -> void:
 	elettrico.calcolaPropagation()
@@ -65,3 +66,24 @@ func montaSmonta(nodoId: String) -> void:
 		else:
 			EventBus.feedback_azione.emit("Seleziona una lampadina nuova dall'inventario.", true)
 			print("[RIPARAZIONE] Portalampada vuoto: serve LAMPADINA_NUOVA selezionata.")
+
+func verificaGuasti(nodo: NodoElettrico) -> void:
+	if nodo.condizione != NodoElettrico.Status.SANO and not nodo.scoperto:
+		scopriGuasto(nodo)
+		return
+	
+	if not nodo.trigger:
+		return
+	
+	for figlioID: String in elettrico.archi[nodo.id]:
+		var figlio := elettrico.ricercaNodo(figlioID) as NodoElettrico
+		if figlio == null:
+			continue
+		
+		if figlio.condizione != NodoElettrico.Status.SANO and figlio.tensione and not figlio.scoperto:
+			scopriGuasto(figlio)
+
+func scopriGuasto(nodo: NodoElettrico) -> void:
+	nodo.scoperto = true
+	var descrizione: String = "Guasto rilevato su: " + nodo.nome
+	EventBus.guasto_scoperto.emit("ELETTRICO", nodo.id, descrizione)
