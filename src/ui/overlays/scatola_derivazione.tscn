@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cuxbj8o4403xq"]
 
-[ext_resource type="Script" uid="uid://ci0smlgebs7b7" path="res://scatolaDerivazione.gd" id="1_burp4"]
+[ext_resource type="Script" uid="uid://ci0smlgebs7b7" path="res://src/ui/overlays/scatolaDerivazione.gd" id="1_burp4"]
 [ext_resource type="Texture2D" uid="uid://jdrpxp8i0ttb" path="res://assets/sprites/close-ups/scatola_derivazione_1280x720_chiusa_4_viti.png" id="2_vx8sg"]
 [ext_resource type="Texture2D" uid="uid://dvn1k7okh323l" path="res://assets/sprites/overlays/overlay_junction_hole_tl.png" id="3_b6cv3"]
 [ext_resource type="Texture2D" uid="uid://5dkyhouxe8kn" path="res://assets/sprites/overlays/overlay_junction_hole_tr.png" id="4_7rb3u"]
