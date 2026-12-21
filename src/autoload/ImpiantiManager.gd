@@ -55,7 +55,7 @@ func montaSmonta(nodoId: String) -> void:
 			# EventBus.feedback_azione.emit("Lampadina fulminata smontata.", false)
 			print("[ERRATO] Questa lampadina non va bene, è troppo potente: ")
 			return
-		if taken != null and taken.id == "LAMPADINA_NUOVA":
+		if taken != null and taken.id == "LAMPADINA_NUOVA" or (taken.id == "LAMPADINA_SPECCHIO_NUOVA" and nodo.id.contains("SPECCHIO")):
 			InventoryManager.consumaItem()
 			nodo.condizione = NodoElettrico.Status.SANO
 			nodo.scoperto = false
