@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="HomeDIY"
-run/main_scene="uid://dbosatcxff2ix"
+run/main_scene="uid://dg0wh842re2a0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

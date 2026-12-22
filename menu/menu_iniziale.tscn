@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://dg0wh842re2a0"]
+
+[ext_resource type="Script" uid="uid://ejeelwtpwyrm" path="res://menu/menu_iniziale.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bc1f2j0iun1mm" path="res://menu/menu_sfondo.png" id="2_sfondo"]
+[ext_resource type="FontFile" uid="uid://c181p88yr8kil" path="res://menu/fonts/PressStart2P-Regular.ttf" id="3_titolo"]
+[ext_resource type="FontFile" uid="uid://djm5p4sb5kvvt" path="res://menu/fonts/PixelifySans.ttf" id="4_testo"]
+
+[sub_resource type="StyleBoxFlat" id="giallo_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.949, 0.7569, 0.3059, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="giallo_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.851, 0.6471, 0.1843, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="giallo_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.9843, 0.8275, 0.4314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="grigio_d"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.8118, 0.7804, 0.6902, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="crema_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.9529, 0.902, 0.7412, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="crema_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.8627, 0.7961, 0.5961, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="crema_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(1, 0.9529, 0.8196, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="rosso_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.6039, 0.2314, 0.1647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="rosso_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.4941, 0.1725, 0.1137, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="rosso_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.7059, 0.3137, 0.2392, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[node name="MenuIniziale" type="Control" unique_id=328841924]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+scena_gioco = "uid://dbosatcxff2ix"
+
+[node name="Sfondo" type="TextureRect" parent="." unique_id=947130401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sfondo")
+expand_mode = 1
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=2021204361]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 40.0
+offset_right = 436.0
+offset_bottom = 540.0
+theme_override_constants/separation = 18
+
+[node name="Titolo" type="Label" parent="Menu" unique_id=467816798]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_shadow_color = Color(0.949, 0.7569, 0.3059, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("3_titolo")
+theme_override_font_sizes/font_size = 52
+text = "HomeDIY"
+
+[node name="NuovaPartita" type="Button" parent="Menu" unique_id=1702660542]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_focus_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_pressed_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_hover_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_disabled_color = Color(0.549, 0.5255, 0.4471, 1)
+theme_override_fonts/font = ExtResource("4_testo")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("giallo_n")
+theme_override_styles/pressed = SubResource("giallo_p")
+theme_override_styles/hover = SubResource("giallo_h")
+theme_override_styles/disabled = SubResource("grigio_d")
+theme_override_styles/focus = SubResource("giallo_h")
+text = "Nuova partita"
+
+[node name="RiprendiPartita" type="Button" parent="Menu" unique_id=411043604]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_focus_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_pressed_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_hover_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_disabled_color = Color(0.549, 0.5255, 0.4471, 1)
+theme_override_fonts/font = ExtResource("4_testo")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("crema_n")
+theme_override_styles/pressed = SubResource("crema_p")
+theme_override_styles/hover = SubResource("crema_h")
+theme_override_styles/disabled = SubResource("grigio_d")
+theme_override_styles/focus = SubResource("crema_h")
+text = "Riprendi partita"
+
+[node name="Impostazioni" type="Button" parent="Menu" unique_id=652274593]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_focus_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_pressed_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_hover_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_disabled_color = Color(0.549, 0.5255, 0.4471, 1)
+theme_override_fonts/font = ExtResource("4_testo")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("crema_n")
+theme_override_styles/pressed = SubResource("crema_p")
+theme_override_styles/hover = SubResource("crema_h")
+theme_override_styles/disabled = SubResource("grigio_d")
+theme_override_styles/focus = SubResource("crema_h")
+text = "Impostazioni"
+
+[node name="Crediti" type="Button" parent="Menu" unique_id=1489378502]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_focus_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_pressed_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_hover_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_disabled_color = Color(0.549, 0.5255, 0.4471, 1)
+theme_override_fonts/font = ExtResource("4_testo")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("crema_n")
+theme_override_styles/pressed = SubResource("crema_p")
+theme_override_styles/hover = SubResource("crema_h")
+theme_override_styles/disabled = SubResource("grigio_d")
+theme_override_styles/focus = SubResource("crema_h")
+text = "Crediti"
+
+[node name="Esci" type="Button" parent="Menu" unique_id=1186020689]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.549, 0.5255, 0.4471, 1)
+theme_override_fonts/font = ExtResource("4_testo")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("rosso_n")
+theme_override_styles/pressed = SubResource("rosso_p")
+theme_override_styles/hover = SubResource("rosso_h")
+theme_override_styles/disabled = SubResource("grigio_d")
+theme_override_styles/focus = SubResource("rosso_h")
+text = "Esci dal gioco"
+
+[connection signal="pressed" from="Menu/NuovaPartita" to="." method="_on_nuova_partita_pressed"]
+[connection signal="pressed" from="Menu/RiprendiPartita" to="." method="_on_riprendi_partita_pressed"]
+[connection signal="pressed" from="Menu/Impostazioni" to="." method="_on_impostazioni_pressed"]
+[connection signal="pressed" from="Menu/Crediti" to="." method="_on_crediti_pressed"]
+[connection signal="pressed" from="Menu/Esci" to="." method="_on_esci_pressed"]
