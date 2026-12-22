@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://fppxrjy5t1uu"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_8eexo"]
+
+[resource]
+script = ExtResource("1_8eexo")
+id = "gen_sicurezza"
+titolo = "Sicurezza e comandi"
+leftTitle = "Regola d'oro: stacca la tensione"
+leftText = "Prima di toccare [b]lampadine[/b] o aprire una [b]scatola di derivazione[/b], assicurati sempre che non arrivi corrente.
+
+• Per una singola luce basta spegnere l'[b]interruttore[/b] della stanza.
+• Per lavori su cavi e scatole, stacca il circuito dal [b]quadro elettrico[/b]."
+rightTitle = "Comandi Essenziali"
+rightText = "• [b]Angoli inferiori[/b]: per spostarti tra le 4 stanze.
+• [b]Tasti 1 -> 5[/b]: seleziona lo slot attivo in mano.
+• [b]Tasto J[/b]: apri il menù delle missioni.
+• [b]Tasto M[/b]: apri questo manuale.
+• [b]ESC[/b]: chiude qualsiasi visuale aperta."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

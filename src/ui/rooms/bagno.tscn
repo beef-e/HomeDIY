@@ -40,6 +40,7 @@ texture = ExtResource("2_y3lci")
 centered = false
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=1931012829]
+visible = false
 texture = ExtResource("3_swinu")
 centered = false
 

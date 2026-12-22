@@ -25,6 +25,7 @@ textureNastroLuci = ExtResource("8_gvlpg")
 textureNastroPrese = ExtResource("9_b2a6i")
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=753534830]
+visible = false
 texture = ExtResource("2_gw7g1")
 centered = false
 

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://cd6r2211k3gdr"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_jxgtg"]
+
+[resource]
+script = ExtResource("1_jxgtg")
+id = "elec_quadro"
+ordine = 30
+titolo = "Quadro e salvavita"
+leftTitle = "Salvavita vs Magnetotermico"
+leftText = "Il [b]quadro elettrico[/b] nello Sgabuzzino protegge tutta la casa:
+
+• [b]Salvavita[/b]: scatta automaticamente quando rileva una dispersione (es. isolamento danneggiato).
+• [b]Magnetotermici[/b]: ti permettono di isolare la corrente di una parte dell'impianto durante i lavori di manutenzione."
+rightTitle = "Se il salvavita non resta su"
+rightText = "Se riarmi il salvavita ma scatta subito di nuovo, nell'impianto c'è ancora un [b]guasto attivo[/b] (manca isolamento in qualche componente).
+
+1. Lascia il salvavita staccato.
+2. Ispeziona le scatole di derivazione delle stanze, gli interruttori o le prese.
+3. Ripara il danno, poi torna a riattivare il salvavita."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

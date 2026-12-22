@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://brk6pmil07vl6"]
+
+[ext_resource type="Texture2D" uid="uid://d0dpw0s4p0og2" path="res://assets/sprites/close-ups/manuale_istruzioni_1280x720.png" id="1_pv8xl"]
+[ext_resource type="Script" uid="uid://b0eesc2e87y77" path="res://src/ui/overlays/Manuale.gd" id="1_sul7h"]
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="2_mkmk5"]
+[ext_resource type="Resource" uid="uid://fppxrjy5t1uu" path="res://data/manuale/generale/01_sicurezza_base.tres" id="3_yhbo1"]
+[ext_resource type="Resource" uid="uid://b768cdvs7lg84" path="res://data/manuale/attrezzi/01_strumenti_contenitori.tres" id="4_j0sig"]
+[ext_resource type="Resource" uid="uid://dmmiiap8fe4ax" path="res://data/manuale/elettrico/01_lampadina.tres" id="5_glyg3"]
+[ext_resource type="Resource" uid="uid://rvy4433l2gcc" path="res://data/manuale/elettrico/02_scatola_derivazione.tres" id="6_ln8ea"]
+[ext_resource type="Resource" uid="uid://cd6r2211k3gdr" path="res://data/manuale/elettrico/03_salvavita.tres" id="7_tytk1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqrfk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0dd5r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Manuale" type="Control" unique_id=1750480250]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_sul7h")
+pagine = Array[ExtResource("2_mkmk5")]([ExtResource("3_yhbo1"), ExtResource("4_j0sig"), ExtResource("5_glyg3"), ExtResource("6_ln8ea"), ExtResource("7_tytk1")])
+
+[node name="Centratore" type="CenterContainer" parent="." unique_id=1910277869]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AreaLibro" type="Control" parent="Centratore" unique_id=757458299]
+custom_minimum_size = Vector2(980, 540)
+layout_mode = 2
+
+[node name="Texture" type="TextureRect" parent="Centratore/AreaLibro" unique_id=1340456827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_pv8xl")
+
+[node name="MarginiLibro" type="MarginContainer" parent="Centratore/AreaLibro" unique_id=1512936870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 69
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 175
+theme_override_constants/margin_bottom = 20
+
+[node name="Contenuto" type="VBoxContainer" parent="Centratore/AreaLibro/MarginiLibro" unique_id=1023680018]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderIndice" type="HBoxContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto" unique_id=561907587]
+layout_mode = 2
+
+[node name="LabelCategoria" type="Label" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/HeaderIndice" unique_id=1245626712]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+
+[node name="Spaziatore" type="Control" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/HeaderIndice" unique_id=1538844647]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DoppiaPagina" type="HBoxContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto" unique_id=1869012614]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 36
+
+[node name="PaginaSinistra" type="PanelContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina" unique_id=396405751]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_bqrfk")
+
+[node name="MarginSx" type="MarginContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaSinistra" unique_id=1321183930]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxSx" type="VBoxContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaSinistra/MarginSx" unique_id=1911510914]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitoloSx" type="Label" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaSinistra/MarginSx/VBoxSx" unique_id=1082308691]
+custom_minimum_size = Vector2(0.1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+autowrap_mode = 3
+
+[node name="TestoSx" type="RichTextLabel" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaSinistra/MarginSx/VBoxSx" unique_id=1119192777]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+theme_override_colors/font_outline_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+bbcode_enabled = true
+
+[node name="ImmagineSx" type="TextureRect" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaSinistra/MarginSx/VBoxSx" unique_id=1367512611]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DidascaliaSx" type="Label" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaSinistra/MarginSx/VBoxSx" unique_id=1614958093]
+custom_minimum_size = Vector2(0.1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+autowrap_mode = 3
+
+[node name="PaginaDestra" type="PanelContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina" unique_id=1764534132]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_0dd5r")
+
+[node name="MarginDx" type="MarginContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra" unique_id=1874289553]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxDx" type="VBoxContainer" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra/MarginDx" unique_id=877919413]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitoloDx" type="Label" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra/MarginDx/VBoxDx" unique_id=1348905406]
+custom_minimum_size = Vector2(0.1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+autowrap_mode = 3
+
+[node name="TestoDx" type="RichTextLabel" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra/MarginDx/VBoxDx" unique_id=772828854]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+bbcode_enabled = true
+
+[node name="ImmagineDx" type="TextureRect" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra/MarginDx/VBoxDx" unique_id=1200341181]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DidascaliaDx" type="Label" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra/MarginDx/VBoxDx" unique_id=1337066215]
+custom_minimum_size = Vector2(0.1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+autowrap_mode = 3
+
+[node name="LinkApprofondimento" type="LinkButton" parent="Centratore/AreaLibro/MarginiLibro/Contenuto/DoppiaPagina/PaginaDestra" unique_id=325284356]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06666667, 0.16470589, 0.27450982, 1)
+text = "Guida completa online ↗"
+
+[node name="SegnalibriContainer" type="VBoxContainer" parent="Centratore/AreaLibro" unique_id=1262350635]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = 16.0
+offset_right = 25.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="buttonChiudi" type="Button" parent="." unique_id=727309509]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+text = "Chiudi"
+
+[node name="HeaderNavigazione" type="HBoxContainer" parent="." unique_id=2047704867]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_right = 0.95
+offset_bottom = 31.0
+grow_horizontal = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="buttonPrecedente" type="Button" parent="HeaderNavigazione" unique_id=386362717]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+focus_mode = 0
+text = "Precedente"
+
+[node name="LabelContatore" type="Label" parent="HeaderNavigazione" unique_id=850822944]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "69"
+horizontal_alignment = 1
+
+[node name="buttonSuccessivo" type="Button" parent="HeaderNavigazione" unique_id=1958605446]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+focus_mode = 0
+text = "Successivo"
+
+[connection signal="pressed" from="buttonChiudi" to="." method="_on_button_chiudi_pressed"]
