@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://rvy4433l2gcc"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_yrwib"]
+
+[resource]
+script = ExtResource("1_yrwib")
+id = "elec_scatola"
+ordine = 20
+titolo = "Scatole di derivazione"
+leftTitle = "Quando controllarla"
+leftText = "Le scatole di derivazione nascondono giunzioni e morsetti. Un cavo scoperto o rovinato può causare dispersioni e far scattare il [b]salvavita[/b].
+
+Attrezzi necessari:
+• [b]Cacciavite[/b] (per rimuovere il coperchio).
+• [b]Nastro isolante[/b] (per isolare il cavo).
+
+N.B: Questo è un intervento [b]temporaneo[/b]. Stabilizzata la situazione, conviene sempre chiamare un professionista"
+rightTitle = "Procedura di riparazione"
+rightText = "1. Vai al quadro elettrico e [b]stacca la corrente[/b].
+2. Torna alla stanza e apri la scatola usando il [b]cacciavite[/b].
+3. Individua il guasto all'interno.
+4. Applica il [b]nastro isolante[/b] per ripristinare l'isolamento.
+5. Riattiva la corrente dal quadro per verificare."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

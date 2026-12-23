@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="HomeDIY"
-run/main_scene="uid://dfla3hr806dny"
+run/main_scene="uid://dg0wh842re2a0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,11 +19,20 @@ config/icon="res://icon.svg"
 
 EventBus="*uid://dg24gxd30rlp4"
 SaveManager="*uid://b3yqk3326nn16"
+ImpiantiManager="*uid://82wnv8bvhhig"
+GuastiManager="*uid://bljeckd50umyp"
+InventoryManager="*uid://bgur3seky7sjy"
+InventoryHud="*uid://ce77xkxv24wav"
+OverlayManager="*uid://coop4s3hnwfq1"
+MissionManager="*uid://csydqlpvi4qai"
+MissionHud="*uid://bceyd42iv1v5s"
+FeedbackHud="*uid://dvctpv3t37ow2"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 

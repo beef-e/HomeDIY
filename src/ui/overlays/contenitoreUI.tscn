@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dqx21dllkrmyp"]
+
+[ext_resource type="Script" uid="uid://bhcyjceyhuxcl" path="res://src/ui/overlays/contenitoreUI.gd" id="1_63i00"]
+
+[node name="ContenitoreGenerico" type="Control" unique_id=1292364768]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_63i00")
+
+[node name="Pannelli" type="HBoxContainer" parent="." unique_id=514254499]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -570.0
+offset_top = -245.0
+offset_right = 570.0
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="PannelloContenitore" type="PanelContainer" parent="Pannelli" unique_id=1883892837]
+custom_minimum_size = Vector2(550, 490)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pannelli/PannelloContenitore" unique_id=1304287731]
+layout_mode = 2
+
+[node name="TitoloContenitore" type="Label" parent="Pannelli/PannelloContenitore/VBoxContainer" unique_id=1725014469]
+layout_mode = 2
+
+[node name="ListaContenitore" type="VBoxContainer" parent="Pannelli/PannelloContenitore/VBoxContainer" unique_id=152141649]
+layout_mode = 2
+
+[node name="PannelloInventario" type="PanelContainer" parent="Pannelli" unique_id=1945209238]
+custom_minimum_size = Vector2(550, 490)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pannelli/PannelloInventario" unique_id=1504608400]
+layout_mode = 2
+
+[node name="TitoloInventario" type="Label" parent="Pannelli/PannelloInventario/VBoxContainer" unique_id=755868477]
+layout_mode = 2
+
+[node name="ListaInventario" type="VBoxContainer" parent="Pannelli/PannelloInventario/VBoxContainer" unique_id=527922640]
+layout_mode = 2
+
+[node name="buttonChiudi" type="Button" parent="." unique_id=574541060]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Chiudi"
+
+[connection signal="pressed" from="buttonChiudi" to="." method="_on_button_chiudi_pressed"]

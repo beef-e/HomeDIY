@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://b768cdvs7lg84"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_0m6n2"]
+
+[resource]
+script = ExtResource("1_0m6n2")
+id = "att_contenitori"
+categoria = 1
+titolo = "Attrezzi e inventario"
+leftTitle = "Cassetta e cassettiera"
+leftText = "Nello [b]Sgabuzzino[/b] trovi tre contenitori persistenti:
+
+• [b]Cassetta degli attrezzi[/b]: contiene cacciaviti, cercafase e strumenti da lavoro.
+• [b]Cassettiera[/b]: contiene ricambi e consumabili vari (lampadine LED, ecc.).
+• [b]Pila delle lampadine[/b]: fornisce le lampadine di ricambio per tutta la casa!
+
+Clicca su un oggetto per spostarlo nel tuo inventario e viceversa."
+rightTitle = "Gestione dell'inventario"
+rightText = "Puoi portare al massimo [b]5 oggetti[/b] alla volta.
+
+Se l'inventario è pieno, non potrai raccogliere nuovi attrezzi né smontare componenti guasti: riponi ciò che non ti serve nello sgabuzzino prima di tornare al lavoro."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

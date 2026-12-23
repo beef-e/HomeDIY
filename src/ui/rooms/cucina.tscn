@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dbosatcxff2ix"]
+
+[ext_resource type="Script" uid="uid://dud66pnkrfwsw" path="res://src/ui/rooms/cucina.gd" id="1_dxedf"]
+[ext_resource type="Texture2D" uid="uid://criwef370kyv7" path="res://assets/ui/rooms/kitchen_1280x720_on.png" id="1_ou3a7"]
+[ext_resource type="PackedScene" uid="uid://cuxbj8o4403xq" path="res://src/ui/overlays/scatola_derivazione.tscn" id="2_6f6wt"]
+[ext_resource type="Texture2D" uid="uid://dtjjvwovvbb16" path="res://assets/sprites/close-ups/scatola_derivazione_kitchen_1280x720_aperta.png" id="3_1i0u6"]
+[ext_resource type="Texture2D" uid="uid://bj1cv0pxvqnwe" path="res://assets/ui/rooms/kitchen_1280x720_off.png" id="3_dxedf"]
+[ext_resource type="Texture2D" uid="uid://s4ve31tcp55j" path="res://assets/sprites/overlays/overlay_junction_kitchen_luci_stripped.png" id="4_cug7x"]
+[ext_resource type="Texture2D" uid="uid://8oobufhlf24f" path="res://assets/sprites/overlays/overlay_faucet.png" id="5_5khjx"]
+[ext_resource type="Texture2D" uid="uid://dnfunq74vrcec" path="res://assets/sprites/overlays/overlay_junction_kitchen_prese_stripped.png" id="5_18yy6"]
+[ext_resource type="Texture2D" uid="uid://bvofrca3helww" path="res://assets/sprites/overlays/overlay_burners.png" id="5_djaxb"]
+[ext_resource type="Texture2D" uid="uid://c2qg061cry4cu" path="res://assets/sprites/overlays/overlay_oven.png" id="6_j7vya"]
+[ext_resource type="Texture2D" uid="uid://cah4c1gai4eeu" path="res://assets/sprites/overlays/overlay_junction_kitchen_luci_taped.png" id="6_xtj0x"]
+[ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="7_6oogs"]
+[ext_resource type="Texture2D" uid="uid://dsxt0a81ur6ru" path="res://assets/sprites/overlays/overlay_junction_kitchen_prese_taped.png" id="7_58uvl"]
+
+[sub_resource type="GDScript" id="GDScript_lcrm8"]
+script/source = "extends Button
+
+# Alla pressione switcha lo sfondo tra illuminato e non
+"
+
+[node name="Cucina" type="Node2D" unique_id=1913764842]
+script = ExtResource("1_dxedf")
+scatolaDerivazioneScene = ExtResource("2_6f6wt")
+textureDerivazioneOpen = ExtResource("3_1i0u6")
+textureLuciDerivazone = ExtResource("4_cug7x")
+texturePreseDerivazone = ExtResource("5_18yy6")
+textureNastroLuci = ExtResource("6_xtj0x")
+textureNastroPrese = ExtResource("7_58uvl")
+
+[node name="Sfondo_dark" type="Sprite2D" parent="." unique_id=2030932375]
+visible = false
+texture = ExtResource("3_dxedf")
+centered = false
+
+[node name="Sfondo_light" type="Sprite2D" parent="." unique_id=1851635383]
+visible = false
+texture_filter = 1
+texture = ExtResource("1_ou3a7")
+centered = false
+
+[node name="Burners_overlay" type="Sprite2D" parent="." unique_id=1037881203]
+visible = false
+texture = ExtResource("5_djaxb")
+centered = false
+
+[node name="Faucet_overlay" type="Sprite2D" parent="." unique_id=1914419449]
+visible = false
+texture = ExtResource("5_5khjx")
+centered = false
+
+[node name="Oven_overlay" type="Sprite2D" parent="." unique_id=1492831505]
+visible = false
+texture = ExtResource("6_j7vya")
+centered = false
+
+[node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("7_6oogs")]
+
+[node name="Interruttore_luce" type="Button" parent="." unique_id=194539006]
+offset_left = 33.0
+offset_top = 373.0
+offset_right = 81.0
+offset_bottom = 436.0
+mouse_default_cursor_shape = 2
+flat = true
+script = SubResource("GDScript_lcrm8")
+
+[node name="Interruttore_burners" type="Button" parent="." unique_id=1380898935]
+offset_left = 886.0
+offset_top = 444.0
+offset_right = 1050.0
+offset_bottom = 477.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Interruttore_oven" type="Button" parent="." unique_id=576711769]
+offset_left = 843.0
+offset_top = 495.0
+offset_right = 978.0
+offset_bottom = 601.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Interruttore_faucet" type="Button" parent="." unique_id=1309371527]
+offset_left = 800.0
+offset_top = 365.0
+offset_right = 886.0
+offset_bottom = 449.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_lampadina" type="Button" parent="." unique_id=101257920]
+offset_left = 552.0
+offset_top = 41.0
+offset_right = 669.0
+offset_bottom = 138.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_derivazione" type="Button" parent="." unique_id=199738160]
+offset_left = 19.0
+offset_top = 49.0
+offset_right = 75.3172
+offset_bottom = 101.682205
+rotation = 0.2617994
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="Interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
+[connection signal="pressed" from="Interruttore_burners" to="." method="_on_interruttore_burners_pressed"]
+[connection signal="pressed" from="Interruttore_oven" to="." method="_on_interruttore_oven_pressed"]
+[connection signal="pressed" from="Interruttore_faucet" to="." method="_on_interruttore_faucet_pressed"]
+[connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
+[connection signal="pressed" from="bottone_derivazione" to="." method="_on_bottone_derivazione_pressed"]

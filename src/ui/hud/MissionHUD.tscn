@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bceyd42iv1v5s"]
+
+[ext_resource type="Script" uid="uid://cnebwvuojgj4g" path="res://src/ui/hud/missionHud.gd" id="1_lx0fu"]
+
+[node name="MissionHud" type="CanvasLayer" unique_id=993459008]
+layer = 4
+script = ExtResource("1_lx0fu")
+
+[node name="Schermo" type="Control" parent="." unique_id=1314116876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Schermo" unique_id=1452995636]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_bottom = 70.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Missionbtn" type="Button" parent="Schermo/HBoxContainer" unique_id=333411677]
+layout_mode = 2
+focus_mode = 0
+text = "Missioni (0)"
+
+[node name="Manualebtn" type="Button" parent="Schermo/HBoxContainer" unique_id=248280925]
+layout_mode = 2
+focus_mode = 0
+text = "Manuale"
+
+[connection signal="pressed" from="Schermo/HBoxContainer/Missionbtn" to="." method="_on_missionbtn_pressed"]
+[connection signal="pressed" from="Schermo/HBoxContainer/Manualebtn" to="." method="_on_manualebtn_pressed"]

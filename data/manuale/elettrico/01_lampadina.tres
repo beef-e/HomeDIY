@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://dmmiiap8fe4ax"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_w7gxr"]
+
+[resource]
+script = ExtResource("1_w7gxr")
+id = "elec_lampadina"
+categoria = 2
+titolo = "Sostituire una lampadina"
+leftTitle = "Come riconoscere il guasto"
+leftText = "Se azioni l'interruttore e la stanza resta buia, il guasto viene registrato nel menù [b]Missioni[/b].
+
+Per cambiare una [b]Lampadina[/b], assicurati di averne almeno nuova e almeno uno slot libero nell'inventario per quella bruciata."
+rightTitle = "Procedura di sostituzione"
+rightText = "1. [b]Spegni l'interruttore[/b] della stanza (tensione assente).
+2. Clicca sul portalampada per [b]smontare[/b] la lampadina fulminata.
+3. Seleziona la [b]Lampadina LED[/b] nell'inventario.
+4. Clicca di nuovo sul portalampada per [b]montarla[/b].
+5. Riaccendi l'interruttore per verificare."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

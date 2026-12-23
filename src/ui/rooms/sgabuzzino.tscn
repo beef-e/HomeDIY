@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bmr32fart37ok"]
+
+[ext_resource type="Script" uid="uid://bn3t7lk50f4h4" path="res://src/ui/rooms/sgabuzzino.gd" id="1_1b5v2"]
+[ext_resource type="Texture2D" uid="uid://crlkjj1gnkglo" path="res://assets/ui/rooms/sgabuzzino_1280x720_luce_accesa(1).png" id="2_gw7g1"]
+[ext_resource type="PackedScene" uid="uid://c5t0kr51mxra" path="res://src/ui/overlays/Salvavita.tscn" id="2_raqye"]
+[ext_resource type="PackedScene" uid="uid://cuxbj8o4403xq" path="res://src/ui/overlays/scatola_derivazione.tscn" id="3_8ymd1"]
+[ext_resource type="Texture2D" uid="uid://bp12aoukx1vlu" path="res://assets/ui/rooms/sgabuzzino_1280x720_luce_spenta(1).png" id="3_raqye"]
+[ext_resource type="Texture2D" uid="uid://pu0qebbpf21t" path="res://assets/sprites/close-ups/scatola_derivazione_closet_1280x720_aperta.png" id="4_6saa7"]
+[ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="4_gw7g1"]
+[ext_resource type="PackedScene" uid="uid://dqx21dllkrmyp" path="res://src/ui/overlays/contenitoreUI.tscn" id="5_6saa7"]
+[ext_resource type="Texture2D" uid="uid://bpyeu07ladyfp" path="res://assets/sprites/overlays/overlay_junction_closet_luci_stripped.png" id="6_qlcgh"]
+[ext_resource type="Texture2D" uid="uid://c8n4rcpn8idp5" path="res://assets/sprites/overlays/overlay_junction_closet_prese_stripped.png" id="7_ybip2"]
+[ext_resource type="Texture2D" uid="uid://cnm1rjjrva2nh" path="res://assets/sprites/overlays/overlay_junction_closet_luci_taped.png" id="8_gvlpg"]
+[ext_resource type="Texture2D" uid="uid://bvtg40bnqagi6" path="res://assets/sprites/overlays/overlay_junction_closet_prese_taped.png" id="9_b2a6i"]
+
+[node name="Sgabuzzino" type="Node2D" unique_id=453799343]
+script = ExtResource("1_1b5v2")
+scena_quadro_elettrico = ExtResource("2_raqye")
+scatolaDerivazioneScene = ExtResource("3_8ymd1")
+textureDerivazioneOpen = ExtResource("4_6saa7")
+scenaContenitore = ExtResource("5_6saa7")
+textureLuciDerivazone = ExtResource("6_qlcgh")
+texturePreseDerivazone = ExtResource("7_ybip2")
+textureNastroLuci = ExtResource("8_gvlpg")
+textureNastroPrese = ExtResource("9_b2a6i")
+
+[node name="sfondo_light" type="Sprite2D" parent="." unique_id=753534830]
+visible = false
+texture = ExtResource("2_gw7g1")
+centered = false
+
+[node name="sfondo_dark" type="Sprite2D" parent="." unique_id=2013587811]
+visible = false
+texture = ExtResource("3_raqye")
+centered = false
+
+[node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("4_gw7g1")]
+stanza_corrente = "sgabuzzino"
+
+[node name="lampadine_nuove" type="Button" parent="." unique_id=1567764770]
+offset_left = 879.0
+offset_top = 565.0
+offset_right = 943.0
+offset_bottom = 692.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="interruttore_sgabuzzino" type="Button" parent="." unique_id=1229339122]
+offset_left = 249.0
+offset_top = 330.0
+offset_right = 292.0
+offset_bottom = 393.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_lampadina" type="Button" parent="." unique_id=1492838063]
+offset_left = 614.0
+offset_right = 665.0
+offset_bottom = 95.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_salvavita" type="Button" parent="." unique_id=1284721494]
+offset_left = 926.0
+offset_top = 205.0
+offset_right = 1027.0
+offset_bottom = 347.0
+flat = true
+
+[node name="bottone_derivazione" type="Button" parent="." unique_id=744231616]
+offset_left = 826.0
+offset_top = 83.0
+offset_right = 903.0
+offset_bottom = 167.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_attrezzi" type="Button" parent="." unique_id=1160290648]
+offset_left = 568.0
+offset_top = 287.0
+offset_right = 713.0
+offset_bottom = 361.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_cassettiera" type="Button" parent="." unique_id=1151657048]
+offset_left = 477.0
+offset_top = 361.0
+offset_right = 794.0
+offset_bottom = 689.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="lampadine_nuove" to="." method="_on_lampadine_nuove_pressed"]
+[connection signal="pressed" from="interruttore_sgabuzzino" to="." method="_on_interruttore_sgabuzzino_pressed"]
+[connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
+[connection signal="pressed" from="bottone_salvavita" to="." method="_on_bottone_salvavita_pressed"]
+[connection signal="pressed" from="bottone_derivazione" to="." method="_on_bottone_derivazione_pressed"]
+[connection signal="pressed" from="bottone_attrezzi" to="." method="_on_bottone_attrezzi_pressed"]
+[connection signal="pressed" from="bottone_cassettiera" to="." method="_on_bottone_cassettiera_pressed"]

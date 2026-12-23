@@ -1,0 +1,72 @@
+extends Node2D
+
+@onready var sfondo_dark: Sprite2D = $Sfondo_dark
+@onready var sfondo_light: Sprite2D = $Sfondo_light
+@onready var burners_overlay: Sprite2D = $Burners_overlay
+@onready var faucet_overlay: Sprite2D = $Faucet_overlay
+@onready var oven_overlay: Sprite2D = $Oven_overlay
+@export var scatolaDerivazioneScene: PackedScene
+@export var textureDerivazioneOpen: Texture2D
+@export var textureLuciDerivazone: Texture2D
+@export var texturePreseDerivazone: Texture2D
+@export var textureNastroLuci: Texture2D
+@export var textureNastroPrese: Texture2D
+
+func _ready() -> void:
+	EventBus.graph_state_changed.connect(_grafo_aggiornato)
+	update_elec()
+
+func _grafo_aggiornato(impiantoID: String) -> void:
+		if(impiantoID == "ELETTRICO"):
+			# devo aggiornare le luci e tutti i componenti elettrici
+			update_elec()
+
+func update_elec() -> void:
+	var lampa1 := ImpiantiManager.elettrico.ricercaNodo("LAMP_CUCINA")
+	var forno := ImpiantiManager.elettrico.ricercaNodo("FORNO")
+	
+	if (lampa1.is_working()):
+		sfondo_dark.visible = false
+		sfondo_light.visible = true
+	else:
+		sfondo_dark.visible = true
+		sfondo_light.visible = false
+		
+		
+	if (forno.is_working()):
+		oven_overlay.visible = true
+	else:
+		oven_overlay.visible = false
+
+func _on_interruttore_luce_pressed() -> void:
+	ImpiantiManager.flip_trigger("INT_CUCINA")
+	EventBus.interactable_clicked.emit("interruttore_cucina")
+
+func _on_interruttore_burners_pressed() -> void:
+	burners_overlay.visible=!burners_overlay.visible
+	EventBus.interactable_clicked.emit("interruttore_fornelli")
+
+
+func _on_interruttore_faucet_pressed() -> void:
+	faucet_overlay.visible=not faucet_overlay.visible
+	EventBus.interactable_clicked.emit("interruttore_lavabo_cucina")
+
+
+func _on_interruttore_oven_pressed() -> void:
+	ImpiantiManager.flip_trigger("FORNO")
+	EventBus.interactable_clicked.emit("interruttore_forno")
+
+
+func _on_bottone_lampadina_pressed() -> void:
+	ImpiantiManager.montaSmonta("LAMP_CUCINA")
+
+
+func _on_bottone_derivazione_pressed() -> void:
+	OverlayManager.apriOverlay(scatolaDerivazioneScene, {
+		"stanza_id": "CUCINA",
+		"texture_aperta": textureDerivazioneOpen,
+		"texture_luci": textureLuciDerivazone,
+		"texture_prese": texturePreseDerivazone,
+		"texture_nastro_prese": textureNastroPrese,
+		"texture_nastro_luci": textureNastroLuci
+	})
