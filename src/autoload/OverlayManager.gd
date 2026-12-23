@@ -54,6 +54,11 @@ func _on_sfondo_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		chiudiCorrente()
 
+func getFirstScene() -> BaseOverlay:
+	if pila_overlay.is_empty():
+		return null
+	return pila_overlay.back()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if isOpen() and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
