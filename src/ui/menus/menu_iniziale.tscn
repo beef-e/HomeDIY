@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dg0wh842re2a0"]
 
-[ext_resource type="Script" uid="uid://ejeelwtpwyrm" path="res://menu/menu_iniziale.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bc1f2j0iun1mm" path="res://menu/menu_sfondo.png" id="2_sfondo"]
-[ext_resource type="FontFile" uid="uid://c181p88yr8kil" path="res://menu/fonts/PressStart2P-Regular.ttf" id="3_titolo"]
-[ext_resource type="FontFile" uid="uid://djm5p4sb5kvvt" path="res://menu/fonts/PixelifySans.ttf" id="4_testo"]
+[ext_resource type="Script" uid="uid://ejeelwtpwyrm" path="res://src/ui/menus/menu_iniziale.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bc1f2j0iun1mm" path="res://assets/ui/menus/menu_sfondo.png" id="2_sfondo"]
+[ext_resource type="FontFile" uid="uid://c181p88yr8kil" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_titolo"]
+[ext_resource type="FontFile" uid="uid://djm5p4sb5kvvt" path="res://assets/fonts/PixelifySans.ttf" id="4_testo"]
 
 [sub_resource type="StyleBoxFlat" id="giallo_n"]
 content_margin_left = 16.0

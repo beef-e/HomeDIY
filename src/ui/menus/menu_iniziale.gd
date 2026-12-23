@@ -8,14 +8,13 @@ extends Control
 @export var fileSalvataggio: String = "user://salvataggio.save"
 
 
-const PAUSA := preload("res://menu/menu_pausa.tscn")
+const PAUSA := preload("res://src/ui/menus/menu_pausa.tscn")
 
 @onready var btnNuova: Button = $Menu/NuovaPartita
 @onready var btnRiprendi: Button = $Menu/RiprendiPartita
 
 
 func _ready() -> void:
-	
 	btnRiprendi.disabled = not FileAccess.file_exists(fileSalvataggio)
 	btnNuova.grab_focus()
 
@@ -41,7 +40,6 @@ func _onNuovaPartitaPressed() -> void:
 
 
 func _onRiprendiPartitaPressed() -> void:
-
 	_avviaGioco()
 
 

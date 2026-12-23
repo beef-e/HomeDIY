@@ -12,8 +12,8 @@ func _ready() -> void:
 	sfondo_oscurato.visible = false
 	
 	# Permette di chiudere il close-up anche cliccando fuori dal pannello centrale
-	#sfondo_oscurato.gui_input.connect(_on_sfondo_gui_input)
-	#add_child(sfondo_oscurato)
+	sfondo_oscurato.gui_input.connect(_on_sfondo_gui_input)
+	add_child(sfondo_oscurato)
 	
 func apriOverlay(scena: PackedScene, dati: Dictionary = {}) -> void:
 	if scena == null:
@@ -59,7 +59,14 @@ func getFirstScene() -> BaseOverlay:
 		return null
 	return pila_overlay.back()
 
+func closeAll() -> void:
+	while not pila_overlay.is_empty():
+		pila_overlay.pop_back().queue_free()
+	sfondo_oscurato.visible = false
+
 func _unhandled_input(event: InputEvent) -> void:
+	if get_tree().paused or not isOpen():
+		return
 	if isOpen() and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			chiudiCorrente()

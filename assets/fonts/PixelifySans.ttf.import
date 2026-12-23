@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://c181p88yr8kil"
-path="res://.godot/imported/PressStart2P-Regular.ttf-7575115833d6f169f46c2b0508ca8e3b.fontdata"
+uid="uid://djm5p4sb5kvvt"
+path="res://.godot/imported/PixelifySans.ttf-4613dc276f227b5d31d032a4586e3281.fontdata"
 
 [deps]
 
-source_file="res://menu/fonts/PressStart2P-Regular.ttf"
-dest_files=["res://.godot/imported/PressStart2P-Regular.ttf-7575115833d6f169f46c2b0508ca8e3b.fontdata"]
+source_file="res://assets/fonts/PixelifySans.ttf"
+dest_files=["res://.godot/imported/PixelifySans.ttf-4613dc276f227b5d31d032a4586e3281.fontdata"]
 
 [params]
 

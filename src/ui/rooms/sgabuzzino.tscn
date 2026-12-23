@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bmr32fart37ok"]
 
 [ext_resource type="Script" uid="uid://bn3t7lk50f4h4" path="res://src/ui/rooms/sgabuzzino.gd" id="1_1b5v2"]
-[ext_resource type="Texture2D" uid="uid://crlkjj1gnkglo" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_accesa(1).png" id="2_gw7g1"]
+[ext_resource type="Texture2D" uid="uid://crlkjj1gnkglo" path="res://assets/ui/rooms/sgabuzzino_1280x720_luce_accesa(1).png" id="2_gw7g1"]
 [ext_resource type="PackedScene" uid="uid://c5t0kr51mxra" path="res://src/ui/overlays/Salvavita.tscn" id="2_raqye"]
 [ext_resource type="PackedScene" uid="uid://cuxbj8o4403xq" path="res://src/ui/overlays/scatola_derivazione.tscn" id="3_8ymd1"]
-[ext_resource type="Texture2D" uid="uid://bp12aoukx1vlu" path="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_spenta(1).png" id="3_raqye"]
+[ext_resource type="Texture2D" uid="uid://bp12aoukx1vlu" path="res://assets/ui/rooms/sgabuzzino_1280x720_luce_spenta(1).png" id="3_raqye"]
 [ext_resource type="Texture2D" uid="uid://pu0qebbpf21t" path="res://assets/sprites/close-ups/scatola_derivazione_closet_1280x720_aperta.png" id="4_6saa7"]
 [ext_resource type="PackedScene" uid="uid://chw67uv1tumw1" path="res://src/ui/components/NavigazioneStanze.tscn" id="4_gw7g1"]
 [ext_resource type="PackedScene" uid="uid://dqx21dllkrmyp" path="res://src/ui/overlays/contenitoreUI.tscn" id="5_6saa7"]

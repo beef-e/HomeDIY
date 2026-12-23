@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tuop6ei1w1v8"
-path="res://.godot/imported/bathroom_1280x720_on.png-c886fec389108750183bc25b07a6dbcf.ctex"
+uid="uid://bp12aoukx1vlu"
+path="res://.godot/imported/sgabuzzino_1280x720_luce_spenta(1).png-ea428c6164b82304ab5c2ddd51372484.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/rooms/bathroom_1280x720_on.png"
-dest_files=["res://.godot/imported/bathroom_1280x720_on.png-c886fec389108750183bc25b07a6dbcf.ctex"]
+source_file="res://assets/ui/rooms/sgabuzzino_1280x720_luce_spenta(1).png"
+dest_files=["res://.godot/imported/sgabuzzino_1280x720_luce_spenta(1).png-ea428c6164b82304ab5c2ddd51372484.ctex"]
 
 [params]
 

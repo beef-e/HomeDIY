@@ -1,8 +1,9 @@
 extends CanvasLayer
 ## Schermata di pausa di HomeDIY: 
 
-const SCENA_MENU := "res://menu/menu_iniziale.tscn"
+const SCENA_MENU := "res://src/ui/menus/menu_iniziale.tscn"
 
+@onready var riprendi: Button = $Centro/Menu/Riprendi
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  
@@ -13,7 +14,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):  # "ui_cancel" = tasto Esc
 		return
 	if _siamoNelMenu():
-		return  
+		return
+	# 2. Se c'è un overlay aperto (e non siamo già in pausa), lascia gestire ESC a OverlayManager
+	if not get_tree().paused and OverlayManager.isOpen():
+		return
 	_impostaPausa(not visible)
 	get_viewport().set_input_as_handled()
 
@@ -27,7 +31,7 @@ func _impostaPausa(attiva: bool) -> void:
 	visible = attiva
 	get_tree().paused = attiva
 	if attiva:
-		$Centro/Menu/Riprendi.grab_focus()
+		riprendi.grab_focus()
 
 
 func _onRiprendiPressed() -> void:

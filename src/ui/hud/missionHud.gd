@@ -11,6 +11,8 @@ var aperto_da_hud: bool = false
 func _ready() -> void:
 	EventBus.mission_update.connect(MissionButtonUpdate)
 	MissionButtonUpdate(MissionManager.get_numero_attive())
+	visible = EventBus.in_partita
+	EventBus.game_mode_changed.connect(onGameModeChange)
 
 func MissionButtonUpdate(num_attive: int) -> void:
 	missionbtn.text = "Missioni: " + str(num_attive)
@@ -35,7 +37,12 @@ func manualToggle() -> void:
 		OverlayManager.apriOverlay(MANUAL_SCENE)
 		aperto_da_hud = true
 
+func onGameModeChange(inGame: bool) -> void:
+	visible = inGame
+
 func _unhandled_input(event: InputEvent) -> void:
+	if not EventBus.in_partita or get_tree().paused:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_J:
 			menuToggle()
