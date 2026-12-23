@@ -212,6 +212,6 @@ theme_override_styles/pressed = SubResource("rosso_p")
 theme_override_styles/focus = SubResource("rosso_h")
 text = "Esci dal gioco"
 
-[connection signal="pressed" from="Centro/Menu/Riprendi" to="." method="_on_riprendi_pressed"]
-[connection signal="pressed" from="Centro/Menu/TornaAlMenu" to="." method="_on_torna_al_menu_pressed"]
-[connection signal="pressed" from="Centro/Menu/Esci" to="." method="_on_esci_pressed"]
+[connection signal="pressed" from="Centro/Menu/Riprendi" to="." method="_onRiprendiPressed"]
+[connection signal="pressed" from="Centro/Menu/TornaAlMenu" to="." method="_onTornaAlMenuPressed"]
+[connection signal="pressed" from="Centro/Menu/Esci" to="." method="_onEsciPressed"]

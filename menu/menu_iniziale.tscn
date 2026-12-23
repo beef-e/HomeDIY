@@ -116,7 +116,7 @@ offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-scena_gioco = "uid://dbosatcxff2ix"
+scenaGioco = "uid://dbosatcxff2ix"
 
 [node name="Sfondo" type="TextureRect" parent="." unique_id=947130401]
 layout_mode = 1
@@ -231,8 +231,8 @@ theme_override_styles/disabled = SubResource("grigio_d")
 theme_override_styles/focus = SubResource("rosso_h")
 text = "Esci dal gioco"
 
-[connection signal="pressed" from="Menu/NuovaPartita" to="." method="_on_nuova_partita_pressed"]
-[connection signal="pressed" from="Menu/RiprendiPartita" to="." method="_on_riprendi_partita_pressed"]
-[connection signal="pressed" from="Menu/Impostazioni" to="." method="_on_impostazioni_pressed"]
-[connection signal="pressed" from="Menu/Crediti" to="." method="_on_crediti_pressed"]
-[connection signal="pressed" from="Menu/Esci" to="." method="_on_esci_pressed"]
+[connection signal="pressed" from="Menu/NuovaPartita" to="." method="_onNuovaPartitaPressed"]
+[connection signal="pressed" from="Menu/RiprendiPartita" to="." method="_onRiprendiPartitaPressed"]
+[connection signal="pressed" from="Menu/Impostazioni" to="." method="_onImpostazioniPressed"]
+[connection signal="pressed" from="Menu/Crediti" to="." method="_onCreditiPressed"]
+[connection signal="pressed" from="Menu/Esci" to="." method="_onEsciPressed"]
