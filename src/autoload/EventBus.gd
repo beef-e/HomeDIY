@@ -18,3 +18,25 @@ signal guasto_scoperto(impianto_id: String, nodo_id: String, descrizione: String
 signal riparazione_completata(impianto_id: String, nodo_id: String)
 signal feedback_azione(messaggio: String, is_errore: bool)
 signal mission_update(numero_attive: int)
+
+# --- Segnali di controllo stato di gioco ---
+signal game_mode_changed(in_partita: bool)
+
+
+const MENU_PRINCIPALE_PATH: String = "res://src/ui/menus/menu_iniziale.tscn"
+
+var in_partita: bool = false
+
+func _ready() -> void:
+	get_tree().scene_changed.connect(_onSceneChange)
+	_onSceneChange.call_deferred()
+
+func _onSceneChange() -> void:
+	var scena: Node = get_tree().current_scene
+	if scena == null:
+		return
+	
+	var nuovo_stato: bool = scena.scene_file_path != MENU_PRINCIPALE_PATH
+	if nuovo_stato != in_partita:
+		in_partita = nuovo_stato
+		game_mode_changed.emit(in_partita)

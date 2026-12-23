@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgu68ca6xdbga"
-path="res://.godot/imported/bathroom_1280x720_off.png-6d75ae0f3c59a310e1e9e0ffe5379eec.ctex"
+uid="uid://tuop6ei1w1v8"
+path="res://.godot/imported/bathroom_1280x720_on.png-1176978d72aa43b31a40b2f26adc4b99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/rooms/bathroom_1280x720_off.png"
-dest_files=["res://.godot/imported/bathroom_1280x720_off.png-6d75ae0f3c59a310e1e9e0ffe5379eec.ctex"]
+source_file="res://assets/ui/rooms/bathroom_1280x720_on.png"
+dest_files=["res://.godot/imported/bathroom_1280x720_on.png-1176978d72aa43b31a40b2f26adc4b99.ctex"]
 
 [params]
 

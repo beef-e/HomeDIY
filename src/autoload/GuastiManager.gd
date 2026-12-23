@@ -18,7 +18,9 @@ func timer_conf() -> void:
 	timer.timeout.connect(timerTerminato)
 	
 	add_child(timer)
-	
+	EventBus.game_mode_changed.connect(onGameModeChange)
+	onGameModeChange(EventBus.in_partita)
+
 func timerTerminato():
 	timer.wait_time = randf_range(min_tempo_guasti, max_tempo_guasti)
 	
@@ -32,6 +34,14 @@ func contaGuasti() -> int:
 		if nodo != null and nodo.condizione != NodoElettrico.Status.SANO:
 			conteggio += 1
 	return conteggio
+
+func onGameModeChange(in_partita: bool) -> void:
+	if in_partita:
+		timer.paused = false
+		if timer.is_stopped():
+			timer.start()
+	else:
+		timer.paused = true
 
 func genera_guasto_elettrico() -> void:
 	var nodo_bersaglio: NodoElettrico = estrai_nodo_da_rompere(ImpiantiManager.elettrico)

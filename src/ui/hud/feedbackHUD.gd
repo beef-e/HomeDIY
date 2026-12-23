@@ -28,6 +28,8 @@ func _ready() -> void:
 	EventBus.feedback_azione.connect(showFeedback)
 	EventBus.guasto_scoperto.connect(showDamage)
 	EventBus.inventory_full.connect(showInventoryMessage)
+	visible = EventBus.in_partita
+	EventBus.game_mode_changed.connect(onGameModeChange)
 
 func showFeedback(text: String, is_errore: bool) -> void:
 	messaggio.text = text
@@ -76,3 +78,6 @@ func showDamage(impiantoID: String, nodoID: String, descrizione: String) -> void
 
 func showInventoryMessage(itemName: String) -> void:
 	showFeedback("Inventario pieno! Impossibile raccogliere: " + itemName, true)
+
+func onGameModeChange(inGame: bool) -> void:
+	visible = inGame

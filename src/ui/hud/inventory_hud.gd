@@ -21,6 +21,8 @@ func _ready() -> void:
 	slot_container.modulate.a = 0.0
 	slot_container.visible = false
 	EventBus.inventory_updated.connect(aggiornaHUDInventario)
+	visible = EventBus.in_partita
+	EventBus.game_mode_changed.connect(onGameModeChange)
 
 func aggiornaHUDInventario(slots: Array[Item], index: int) -> void:
 	for i: int in range(slot_labels.size()):
@@ -55,6 +57,9 @@ func _mostra_temporaneamente() -> void:
 	# Sparisce in 0.5 secondi
 	tweenFade.tween_property(slot_container, "modulate:a", 0.0, 0.5)
 	tweenFade.tween_callback(slot_container.hide)
+
+func onGameModeChange(inGame: bool) -> void:
+	visible = inGame
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:

@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://sds4aeuv71c5"]
+
+[ext_resource type="Script" uid="uid://cn72a3l6q6tfe" path="res://src/ui/menus/menu_pausa.gd" id="1_v8ne5"]
+[ext_resource type="FontFile" uid="uid://c181p88yr8kil" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_v8ne5"]
+[ext_resource type="FontFile" uid="uid://djm5p4sb5kvvt" path="res://assets/fonts/PixelifySans.ttf" id="3_mos8c"]
+
+[sub_resource type="StyleBoxFlat" id="giallo_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.949, 0.7569, 0.3059, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="giallo_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.851, 0.6471, 0.1843, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="giallo_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.9843, 0.8275, 0.4314, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="crema_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.9529, 0.902, 0.7412, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="crema_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.8627, 0.7961, 0.5961, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="crema_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(1, 0.9529, 0.8196, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="rosso_n"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.6039, 0.2314, 0.1647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="rosso_p"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.4941, 0.1725, 0.1137, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[sub_resource type="StyleBoxFlat" id="rosso_h"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.7059, 0.3137, 0.2392, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.1647, 0.0902, 0.0706, 1)
+
+[node name="MenuPausa" type="CanvasLayer" unique_id=894375822]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("1_v8ne5")
+
+[node name="Velo" type="ColorRect" parent="." unique_id=1434814331]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=140113318]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Centro" unique_id=145280652]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Titolo" type="Label" parent="Centro/Menu" unique_id=406189142]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.949, 0.7569, 0.3059, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_v8ne5")
+theme_override_font_sizes/font_size = 44
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="Riprendi" type="Button" parent="Centro/Menu" unique_id=1151940116]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_focus_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_pressed_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_hover_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_fonts/font = ExtResource("3_mos8c")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("giallo_n")
+theme_override_styles/pressed = SubResource("giallo_p")
+theme_override_styles/hover = SubResource("giallo_h")
+theme_override_styles/focus = SubResource("giallo_h")
+text = "Riprendi"
+
+[node name="TornaAlMenu" type="Button" parent="Centro/Menu" unique_id=65973304]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_focus_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_pressed_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_colors/font_hover_color = Color(0.1647, 0.0902, 0.0706, 1)
+theme_override_fonts/font = ExtResource("3_mos8c")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("crema_n")
+theme_override_styles/pressed = SubResource("crema_p")
+theme_override_styles/hover = SubResource("crema_h")
+theme_override_styles/focus = SubResource("crema_h")
+text = "Torna al menù"
+
+[node name="Esci" type="Button" parent="Centro/Menu" unique_id=642854390]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_mos8c")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("rosso_n")
+theme_override_styles/pressed = SubResource("rosso_p")
+theme_override_styles/hover = SubResource("rosso_h")
+theme_override_styles/focus = SubResource("rosso_h")
+text = "Esci dal gioco"
+
+[connection signal="pressed" from="Centro/Menu/Riprendi" to="." method="_onRiprendiPressed"]
+[connection signal="pressed" from="Centro/Menu/TornaAlMenu" to="." method="_onTornaAlMenuPressed"]
+[connection signal="pressed" from="Centro/Menu/Esci" to="." method="_onEsciPressed"]

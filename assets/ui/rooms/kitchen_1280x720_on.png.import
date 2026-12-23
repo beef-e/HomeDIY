@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp12aoukx1vlu"
-path="res://.godot/imported/sgabuzzino_1280x720_luce_spenta(1).png-13d44be40628f0aa5960ff878e4aaf62.ctex"
+uid="uid://criwef370kyv7"
+path="res://.godot/imported/kitchen_1280x720_on.png-6689de2322118816309c2f6e6ff89e57.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/rooms/sgabuzzino_1280x720_luce_spenta(1).png"
-dest_files=["res://.godot/imported/sgabuzzino_1280x720_luce_spenta(1).png-13d44be40628f0aa5960ff878e4aaf62.ctex"]
+source_file="res://assets/ui/rooms/kitchen_1280x720_on.png"
+dest_files=["res://.godot/imported/kitchen_1280x720_on.png-6689de2322118816309c2f6e6ff89e57.ctex"]
 
 [params]
 

@@ -1,126 +1,67 @@
-# HomeDIY
+# 🛠️ HomeDIY — Serious Game per la Manutenzione Domestica
 
-Serious game 2D in pixel art sulla manutenzione domestica, sviluppato per il corso di
-Ingegneria del Software del Politecnico di Bari (Gruppo 48).
+![Godot Engine](https://img.shields.io/badge/Godot-4.3+-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)
+![Language](https://img.shields.io/badge/Language-GDScript_(Typed)-blue?style=for-the-badge)
+![Persistence](https://img.shields.io/badge/Data-JSON-lightgrey?style=for-the-badge)
+![Course](https://img.shields.io/badge/Corso-Ingegneria_del_Software-success?style=for-the-badge)
 
-Il giocatore si muove tra le stanze di una casa in cui, a intervalli casuali, si verificano
-guasti all'impianto elettrico. Per ripararli deve individuare il problema, procurarsi gli
-attrezzi giusti e intervenire rispettando le regole di sicurezza (ad esempio togliendo
-corrente prima di mettere mano a un circuito).
+**HomeDIY** è un serious game 2D in stile pixel art progettato per insegnare in modo sicuro, interattivo e rigoroso le basi della manutenzione domestica e la gestione delle emergenze impiantistiche.
 
-## Requisiti
+---
 
-- [Godot Engine 4.7](https://godotengine.org/download/archive/) (versione standard, non .NET).
-  Versioni successive possono aprire il progetto ma ne aggiornano i file: per evitare
-  modifiche indesiderate ai `.tscn` usare la 4.7.x.
-- Renderer: *Compatibility* (OpenGL), già impostato nel progetto.
+## 🎯 Motivazioni e Obiettivi del Progetto
 
-## Avvio
+Nella vita quotidiana, la gestione degli impianti domestici (elettrico, idraulico, termico) rappresenta spesso un ostacolo pratico ed economico per studenti fuorisede e neolavoratori. Dall'analisi dello stato dell'arte è emerso un chiaro divario nelle soluzioni esistenti:
+* **Guide e video tutorial** offrono una fruizione passiva e non forniscono alcun feedback immediato sugli errori che compromettono la sicurezza.
+* **Simulatori commerciali** privilegiano l'intrattenimento arcade semplificando le reali sequenze operative e le norme di prevenzione.
 
-1. Clonare il repository e passare al branch di sviluppo:
-   ```bash
-   git clone https://github.com/beef-e/HomeDIY.git
-   cd HomeDIY
-   git checkout dev
-   ```
-2. Aprire Godot, *Importa* e selezionare `project.godot`.
-3. Avviare con **F5** (scena principale: `src/ui/rooms/cucina.tscn`).
+**HomeDIY** colma questo divario adottando un approccio *learning-by-doing*: l'utente affronta guasti domestici realistici all'interno di un ambiente simulato in cui ogni impianto segue precise regole fisiche e topologiche. Sbagliare l'ordine di messa in sicurezza (ad esempio intervenire su una presa senza aver abbassato l'interruttore magnetotermico) genera un *Critical Failure* immediato con spiegazione tecnica della norma violata.
 
-## Comandi
+---
 
-| Input | Azione |
-|---|---|
-| Click sugli oggetti | Interagisce con interruttori, elettrodomestici, lampadine, scatole di derivazione, contenitori |
-| Frecce in basso a sinistra/destra | Spostamento tra le stanze |
-| `1` – `5` | Seleziona lo slot dell'inventario |
-| `E` | Mostra l'inventario |
-| `J` | Apre/chiude il menù missioni |
-| `Esc` | Chiude la vista ravvicinata corrente |
+## ✨ Caratteristiche Principali e Task Didattiche
 
-## Meccaniche principali
+* **Impianti Simulati a Grafo:** Gli impianti della casa sono modellati come reti orientate in cui tensione elettrica e pressione idrica si propagano dinamicamente in base allo stato di interruttori e valvole.
+* **Scenari Modulari:**
+  1. **Impianto Elettrico:** Identificazione di un guasto, verifica della tensione con tester/multimetro, apertura del salvavita e sostituzione sicura di una presa.
+  2. **Emergenza Idraulica:** Individuazione di una perdita, chiusura selettiva della valvola d'arresto generale per evitare allagamenti e sostituzione della guarnizione.
+  3. **Manutenzione Ordinaria & Termica:** Sfiatamento dei termosifoni e scelta corretta di punta e tasselli in base al carico e alla tipologia di parete (forato, cartongesso, cemento).
+* **Funzione Undo & Report Errori:** Possibilità di annullare le azioni non distruttive durante la sperimentazione e analisi dettagliata degli errori commessi al termine di ogni livello.
+* **Manuale Tecnico Integrato:** Schede consultabili in-game con simbologia degli impianti, utilizzo degli attrezzi e regole fondamentali di sicurezza.
+* **Salvataggi ed Impostazioni Esportabili in JSON:** Totale portabilità dei progressi e delle configurazioni utente senza dipendenze da database esterni.
 
-- **Impianto elettrico simulato.** L'impianto è un grafo orientato che parte dal contatore e
-  passa per salvavita, magnetotermici (luci/prese), scatole di derivazione e interruttori fino
-  agli utilizzatori. Dopo ogni modifica la tensione viene ricalcolata con una visita in
-  ampiezza (BFS): un nodo di controllo aperto o guasto interrompe il flusso verso tutto il
-  ramo a valle.
-- **Guasti casuali.** Ogni 45–70 secondi viene estratto un componente da guastare, con
-  probabilità proporzionale al suo peso (massimo 2 guasti attivi). Il guasto può essere una
-  rottura o una perdita di isolamento; in quest'ultimo caso la dispersione fa scattare il
-  salvavita.
-- **Scoperta e missioni.** Un guasto diventa una missione quando il giocatore lo scopre (ad
-  esempio accendendo una luce che non funziona o aprendo una scatola di derivazione). Le
-  missioni attive e quelle completate sono consultabili dal menù missioni.
-- **Riparazioni.**
-  - *Lampadine*: spegnere l'interruttore, smontare la lampadina fulminata, prendere un
-    ricambio nello sgabuzzino e montarlo. La lampada dello specchio richiede il ricambio
-    dedicato presente nella cassettiera.
-  - *Scatole di derivazione*: con il cacciavite a croce (cassetta degli attrezzi) si tolgono
-    le quattro viti e si apre il coperchio; dopo aver tolto corrente dal quadro elettrico si
-    isola il collegamento danneggiato con il nastro isolante.
-- **Inventario.** Cinque slot; gli oggetti si prendono e si ripongono nella cassetta degli
-  attrezzi e nella cassettiera dello sgabuzzino.
+---
+<!--
+## 🏗️ Architettura Software e Design Pattern
 
-## Struttura del progetto
+Il progetto applica una netta separazione tra **Domain Layer** (logica di simulazione pura in GDScript tipizzato su classi `RefCounted`, completamente indipendente dalla grafica e testabile in isolamento) e **Presentation Layer** (scene e nodi Godot).
 
-```
-assets/sprites/        grafica: stanze, overlay degli stati, viste ravvicinate
-src/autoload/          singleton globali (EventBus, gestori di impianti, guasti, inventario, missioni)
-src/domain/            logica di gioco indipendente dalla grafica
-  graph/               nodi e grafo dell'impianto, mappa delle stanze
-  builders/            costruzione dell'impianto elettrico della casa
-  inventory/           oggetti dell'inventario
-src/ui/                scene e script di presentazione
-  rooms/               stanze giocabili
-  overlays/            viste ravvicinate (quadro elettrico, scatole di derivazione, contenitori, missioni)
-  hud/                 interfaccia sempre visibile (inventario, missioni, messaggi)
-  components/          componenti riutilizzabili (navigazione tra stanze)
-test/                  test automatici GdUnit4 (stessa struttura di src/)
-docs/                  documentazione tecnica
-```
+I principali Design Pattern implementati nel sistema includono:
+* **Graph / Composite Pattern (`ImpiantoGraph`):** Rappresentazione topologica dei componenti domestici e propagazione degli stati tramite visita BFS.
+* **State Pattern (`ComponentState` & `GameStateMachine`):** Gestione formale del comportamento dei componenti (`Attivo`, `Isolato`, `Guasto`, `Riparato`) e degli stati della partita.
+* **Command Pattern (`CommandHistory`):** Incapsulamento delle interazioni del giocatore (`execute()` / `undo()`) per il supporto all'annullamento delle mosse e al logging didattico.
+* **Strategy Pattern (`ToolStrategy` & `ScoringStrategy`):** Regole di validazione intercambiabili per ciascun attrezzo e calcolo parametrico del punteggio finale.
+* **Observer Pattern (`EventBus` Autoload):** Comunicazione disaccoppiata tra motore di simulazione, interfaccia utente ed effetti sonori tramite *Signals* tipizzati.
+* **Factory Pattern (`ScenarioFactory`):** Istanziazione dinamica degli scenari a partire da file dichiarativi `.json` senza ricompilazione del codice.
 
-La descrizione di ogni script, dei segnali e del flusso dei dati è in
-[docs/ARCHITETTURA.md](docs/ARCHITETTURA.md).
+---
 
-## Test
+<!-- ## 📂 Struttura della Repository
 
-I test automatici usano [GdUnit4](https://github.com/MikeSchulze/gdUnit4), già incluso in
-`addons/`. Coprono la logica di dominio (grafo e propagazione, costruzione dell'impianto,
-mappa delle stanze, oggetti) e i gestori globali (impianti, guasti, inventario, missioni).
-
-**Dall'editor:** pannello *GdUnit* → *Run All Tests*, oppure click destro sulla cartella
-`test/` → *Run Tests*.
-
-**Da riga di comando:**
-
-```bash
-# Linux / macOS
-export GODOT_BIN=/percorso/di/godot
-./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode -a res://test
-
-# Windows
-set GODOT_BIN=C:\percorso\di\godot.exe
-addons\gdUnit4\runtest.cmd --headless --ignoreHeadlessMode -a res://test
-```
-
-I report HTML/XML vengono generati in `reports/` (esclusa dal versionamento).
-
-Linee guida per i nuovi test:
-- un file `NomeClasseTest.gd` per classe, nella cartella corrispondente a quella del codice;
-- nomi dei casi di test descrittivi (`test_<comportamento_atteso>`);
-- i test sui singleton devono ripristinarne lo stato in `before_test()`/`after_test()`
-  (vedi `test/autoload/ImpiantiManagerTest.gd`), altrimenti influenzano gli altri test.
-
-## Contribuire
-
-- Il lavoro si svolge su `dev`; `main` contiene solo versioni stabili.
-- Le modifiche si propongono tramite fork e pull request verso `dev`. Ogni pull request
-  viene revisionata da un altro membro del gruppo prima del merge.
-- Messaggi di commit nella forma `Tipo: descrizione` (`Feat`, `Fix`, `Chore`, `Test`, `Docs`).
-- Prima di aprire una pull request eseguire la suite di test.
-
-## Crediti
-
-Progetto del Gruppo 48: Giammaria Biffi, Ilario Pio D'Amore, Lorenzo Martinelli, Alberto Ranieri.
-
-Distribuito con licenza riportata nel file [LICENSE](LICENSE).
+```text
+HomeDIY/
+├── .github/workflows/   # Pipeline CI per l'esecuzione automatica dei test
+├── assets/
+│   ├── audio/           # Effetti sonori
+│   ├── fonts/           # Font pixel art
+│   ├── scenarios/       # Definizioni JSON degli scenari di gioco
+│   └── sprites/         # Grafica 2D in pixel art
+├── src/
+│   ├── autoload/        # Singleton globali (EventBus, SaveManager)
+│   ├── domain/          # Logica pura (Grafo, State, Command, Strategy, Factory)
+│   ├── ui/              # Scene Godot (.tscn) e controller di interfaccia
+│   └── utils/           # Costanti, enum e validatori
+├── tests/               # Suite di Unit Test (GdUnit4)
+├── docker/              # Dockerfile per build headless e verifica test
+├── docs/                # Documentazione di progetto (Stato dell'Arte, SRS, UML)
+└── project.godot      # File di configurazione Godot 4 -->
