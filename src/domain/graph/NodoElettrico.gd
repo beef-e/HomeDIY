@@ -23,5 +23,5 @@ func is_working() -> bool:
 func reset() -> void:
 	tensione = false
 
-func attiva() -> void:
+func attiva(nodoAttuale: NodoImpianto, idPadre: String) -> void:
 	tensione = true

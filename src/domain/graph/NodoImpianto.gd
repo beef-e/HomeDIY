@@ -25,7 +25,7 @@ func is_on() -> bool:
 func reset() -> void:
 	pass
 
-func attiva() -> void:
+func attiva(nodoAttuale: NodoImpianto, idPadre: String) -> void:
 	pass
 
 func is_working() -> bool:

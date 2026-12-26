@@ -6,7 +6,8 @@ const ID_SALVAVITA: String = "SALVAVITA"
 
 func _ready() -> void:
 	elettrico = ElettricoBuilder.build()
-	var raggiunti: Array[String] = elettrico.calcolaPropagation()
+	idraulico = IdraulicoBuilder.build()
+	#var raggiunti: Array[String] = elettrico.calcolaPropagation()
 
 func flip_trigger(nodoID: String) -> void:
 	elettrico.ricercaNodo(nodoID).toggle()
@@ -15,6 +16,7 @@ func flip_trigger(nodoID: String) -> void:
 
 func aggiorna_stato_elettrico() -> void:
 	elettrico.calcolaPropagation()
+	# Rilevazione dispersione salvavita
 	var dispersione_rilevata: bool = false
 	for id: String in elettrico.nodi:
 		var nodo = elettrico.nodi[id] as NodoElettrico
@@ -27,6 +29,13 @@ func aggiorna_stato_elettrico() -> void:
 			salvavita.trigger = false
 			elettrico.calcolaPropagation()
 	EventBus.graph_state_changed.emit("ELETTRICO")
+
+func aggiorna_stato_idraulico() -> void:
+	idraulico.calcolaPropagation()
+	
+	EventBus.graph_state_changed.emit("IDRAULICO")
+	
+	pass
 
 func montaSmonta(nodoId: String) -> void:
 	var nodo := ImpiantiManager.elettrico.ricercaNodo(nodoId)

@@ -83,7 +83,7 @@ func _resetNodo(nodo: NodoImpianto) -> void:
 	nodo.reset()
 
 func _nodoRaggiunto(nodo: NodoImpianto, id_precedente: String) -> void:
-	nodo.attiva()
+	nodo.attiva(nodo, id_precedente)
 
 func _lasciaPassare(nodo: NodoImpianto) -> bool:
 	if nodo.tipo == NodoImpianto.TipoNodo.CONTROLLO:
