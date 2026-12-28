@@ -99,7 +99,7 @@ offset_bottom = 598.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="buttonChiudi" type="Button" parent="." unique_id=1664793145]
+[node name="buttonChiudi" type="Button" parent="." unique_id=1664793145 groups=["NoSfx"]]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -110,7 +110,7 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "Chiudi"
 
-[node name="bottoneRiparaLuci" type="Button" parent="." unique_id=613475382]
+[node name="bottoneRiparaLuci" type="Button" parent="." unique_id=613475382 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 479.0
 offset_top = 132.0
@@ -126,7 +126,7 @@ offset_right = 844.0
 offset_bottom = 557.0
 flat = true
 
-[node name="bottoneRiparaPrese" type="Button" parent="." unique_id=2100549806]
+[node name="bottoneRiparaPrese" type="Button" parent="." unique_id=2100549806 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 690.0
 offset_top = 125.0

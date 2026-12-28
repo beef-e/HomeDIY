@@ -122,7 +122,7 @@ centered = false
 [node name="NavigazioneStanze" parent="." unique_id=637169130 instance=ExtResource("18_y3lci")]
 stanza_corrente = "bagno"
 
-[node name="bottone_lampadina" type="Button" parent="." unique_id=300357016]
+[node name="bottone_lampadina" type="Button" parent="." unique_id=300357016 groups=["NoSfx"]]
 offset_left = 572.0
 offset_top = 10.0
 offset_right = 704.0
@@ -168,7 +168,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_rubinetto1" type="Button" parent="." unique_id=117596272 groups=["Acqua"]]
+[node name="interruttore_rubinetto1" type="Button" parent="." unique_id=117596272 groups=["Martello"]]
 offset_left = 289.0
 offset_top = 375.0
 offset_right = 335.0
@@ -177,7 +177,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_rubinetto2" type="Button" parent="." unique_id=1142664051 groups=["Acqua"]]
+[node name="interruttore_rubinetto2" type="Button" parent="." unique_id=1142664051 groups=["Martello"]]
 offset_left = 778.0
 offset_top = 399.0
 offset_right = 889.0
@@ -186,7 +186,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_rubinetto3" type="Button" parent="." unique_id=1057975180 groups=["Acqua"]]
+[node name="interruttore_rubinetto3" type="Button" parent="." unique_id=1057975180 groups=["Martello"]]
 offset_left = 1003.0
 offset_top = 476.0
 offset_right = 1080.0

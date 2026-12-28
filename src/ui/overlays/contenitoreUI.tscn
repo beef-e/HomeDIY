@@ -53,7 +53,7 @@ layout_mode = 2
 [node name="ListaInventario" type="VBoxContainer" parent="Pannelli/PannelloInventario/VBoxContainer" unique_id=527922640]
 layout_mode = 2
 
-[node name="buttonChiudi" type="Button" parent="." unique_id=574541060]
+[node name="buttonChiudi" type="Button" parent="." unique_id=574541060 groups=["NoSfx"]]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

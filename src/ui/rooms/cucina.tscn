@@ -76,7 +76,7 @@ offset_bottom = 477.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Interruttore_oven" type="Button" parent="." unique_id=576711769]
+[node name="Interruttore_oven" type="Button" parent="." unique_id=576711769 groups=["NoSfx"]]
 offset_left = 843.0
 offset_top = 495.0
 offset_right = 978.0
@@ -92,7 +92,7 @@ offset_bottom = 432.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="bottone_lampadina" type="Button" parent="." unique_id=101257920]
+[node name="bottone_lampadina" type="Button" parent="." unique_id=101257920 groups=["NoSfx"]]
 offset_left = 552.0
 offset_top = 41.0
 offset_right = 669.0
@@ -100,7 +100,7 @@ offset_bottom = 138.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="bottone_derivazione" type="Button" parent="." unique_id=199738160]
+[node name="bottone_derivazione" type="Button" parent="." unique_id=199738160 groups=["NoSfx"]]
 offset_left = 19.0
 offset_top = 49.0
 offset_right = 75.3172
@@ -109,7 +109,7 @@ rotation = 0.2617994
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="bottone_lavello" type="Button" parent="." unique_id=1951603122]
+[node name="bottone_lavello" type="Button" parent="." unique_id=1951603122 groups=["NoSfx"]]
 offset_left = 727.0
 offset_top = 428.0
 offset_right = 897.0

@@ -75,18 +75,24 @@ func update_idra() -> void:
 	
 	# Apre e chiude i rubinetti (vasca, bidet, lavabo)
 	if (lavabo.is_working()):
+		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_1.visible = true
 	else:
+		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_1.visible = false
 	
 	if(vasca.is_working()):
+		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_2.visible = true
 	else:
+		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_2.visible = false
 	
 	if (bidet.is_working()):
+		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_3.visible = true
 	else:
+		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_3.visible = false
 
 
@@ -172,7 +178,7 @@ func _on_bottone_dettaglio_vasca_pressed() -> void:
 
 
 func _on_bottone_dettaglio_bidet_pressed() -> void:
-	selezionaGuastoIdraulico("VASCA", textureBidet)
+	selezionaGuastoIdraulico("BIDET", textureBidet)
 	return
 
 func selezionaGuastoIdraulico(nodoID: String, texture: PackedScene = null) -> void:

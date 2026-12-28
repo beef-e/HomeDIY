@@ -20,7 +20,7 @@ confs = Array[ExtResource("2_5uvdf")]([ExtResource("4_j0u4w"), ExtResource("3_j0
 [node name="sanitario" type="Sprite2D" parent="." unique_id=601325580]
 centered = false
 
-[node name="buttonChiudi" type="Button" parent="." unique_id=2081033788]
+[node name="buttonChiudi" type="Button" parent="." unique_id=2081033788 groups=["NoSfx"]]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -32,7 +32,7 @@ grow_vertical = 0
 focus_mode = 0
 text = "Chiudi"
 
-[node name="button_info" type="Button" parent="." unique_id=682721485]
+[node name="button_info" type="Button" parent="." unique_id=682721485 groups=["NoSfx"]]
 layout_mode = 0
 offset_left = 163.0
 offset_top = 264.0

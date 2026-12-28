@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ButtonLeft" type="Button" parent="Control" unique_id=1398109845]
+[node name="ButtonLeft" type="Button" parent="Control" unique_id=1398109845 groups=["NoSfx"]]
 custom_minimum_size = Vector2(180, 50)
 layout_mode = 1
 anchors_preset = 2
@@ -31,7 +31,7 @@ offset_right = 180.0
 grow_vertical = 0
 focus_mode = 0
 
-[node name="ButtonRight" type="Button" parent="Control" unique_id=971307881]
+[node name="ButtonRight" type="Button" parent="Control" unique_id=971307881 groups=["NoSfx"]]
 custom_minimum_size = Vector2(180, 50)
 layout_mode = 1
 anchors_preset = 3
