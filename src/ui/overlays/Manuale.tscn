@@ -6,10 +6,10 @@
 [ext_resource type="Resource" uid="uid://fppxrjy5t1uu" path="res://data/manuale/generale/01_sicurezza_base.tres" id="3_yhbo1"]
 [ext_resource type="Resource" uid="uid://b768cdvs7lg84" path="res://data/manuale/attrezzi/01_strumenti_contenitori.tres" id="4_j0sig"]
 [ext_resource type="Resource" uid="uid://dmmiiap8fe4ax" path="res://data/manuale/elettrico/01_lampadina.tres" id="5_glyg3"]
-[ext_resource type="Resource" path="res://data/manuale/attrezzi/02_sturalavandini.tres" id="5_j0sig"]
+[ext_resource type="Resource" uid="uid://cy4ltnq53nm77" path="res://data/manuale/attrezzi/02_sturalavandini.tres" id="5_j0sig"]
 [ext_resource type="Resource" uid="uid://rvy4433l2gcc" path="res://data/manuale/elettrico/02_scatola_derivazione.tres" id="6_ln8ea"]
 [ext_resource type="Resource" uid="uid://cd6r2211k3gdr" path="res://data/manuale/elettrico/03_salvavita.tres" id="7_tytk1"]
-[ext_resource type="Resource" path="res://data/manuale/idraulico/01_stasatura.tres" id="9_glyg3"]
+[ext_resource type="Resource" uid="uid://uior710ds5v" path="res://data/manuale/idraulico/01_stasatura.tres" id="9_glyg3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqrfk"]
 bg_color = Color(0.6, 0.6, 0.6, 0)

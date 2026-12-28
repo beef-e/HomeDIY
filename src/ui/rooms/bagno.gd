@@ -17,6 +17,7 @@ extends Node2D
 @export var textureLavabo: PackedScene
 @export var textureVasca: PackedScene
 @export var textureBidet: PackedScene
+@export var RiparazionePerdita: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -160,18 +161,22 @@ func _on_bottone_derivazione_pressed() -> void:
 
 
 func _on_bottone_dettaglio_lavabo_pressed() -> void:
-	OverlayManager.apriOverlay(textureLavabo, {
-		"nodo_id": "LAVABO"
-	})
+	selezionaGuastoIdraulico("LAVABO", textureLavabo)
+	return
 
 
 func _on_bottone_dettaglio_vasca_pressed() -> void:
-		OverlayManager.apriOverlay(textureVasca, {
-		"nodo_id": "VASCA"
-	})
+	selezionaGuastoIdraulico("VASCA", textureVasca)
+	return
 
 
 func _on_bottone_dettaglio_bidet_pressed() -> void:
-		OverlayManager.apriOverlay(textureBidet, {
-		"nodo_id": "BIDET"
-	})
+	selezionaGuastoIdraulico("VASCA", textureBidet)
+	return
+
+func selezionaGuastoIdraulico(nodoID: String, texture: PackedScene = null) -> void:
+	var nodo := ImpiantiManager.idraulico.ricercaNodo(nodoID)
+	if (nodo != null and nodo.statoGuarnizione == NodoIdraulico.Guarnizione.PERDITA):
+		OverlayManager.apriOverlay(RiparazionePerdita, {"nodo_id": nodoID})
+	else:
+		OverlayManager.apriOverlay(texture, {"nodo_id": nodoID})

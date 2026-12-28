@@ -14,11 +14,14 @@ extends Node2D
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
 	update_elec()
+	update_idra()
 
 func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
 		# devo aggiornare le luci e tutti i componenti elettrici
 		update_elec()
+	elif(impiantoID == "IDRAULICO"):
+		update_idra()
 
 func update_elec() -> void:
 	var lampa := ImpiantiManager.elettrico.ricercaNodo("LAMP_SGABUZZINO")
@@ -29,6 +32,9 @@ func update_elec() -> void:
 		sfondo_dark.visible = true
 		sfondo_light.visible = false
 
+func update_idra() -> void:
+	pass
+
 func _on_interruttore_sgabuzzino_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_SGABUZZINO")
 	EventBus.interactable_clicked.emit("interruttore_sgabuzzino")
@@ -36,9 +42,6 @@ func _on_interruttore_sgabuzzino_pressed() -> void:
 func _on_lampadine_nuove_pressed() -> void:
 	var ricambio := Item.new("LAMPADINA_NUOVA", "Lampadina LED", Item.Categoria.NUOVO)
 	InventoryManager.aggiungiItem(ricambio)
-	######## # momentaneo ########
-	# ImpiantiManager.elettrico.ricercaNodo("LAMP_SGABUZZINO").condizione = NodoElettrico.Status.ROTTO
-	# ImpiantiManager.aggiorna_stato_elettrico()
 
 
 func _on_bottone_lampadina_pressed() -> void:
@@ -72,3 +75,10 @@ func _on_bottone_cassettiera_pressed() -> void:
 		"contenitore_id": "cassettiera",
 		"titolo": "Cassettiera Ricambi"
 	})
+
+
+func _on_chiave_acqua_pressed() -> void:
+	ImpiantiManager.toggle_faucet("CHIAVE_GENERALE")
+	print(ImpiantiManager.idraulico.ricercaNodo("CHIAVE_GENERALE").trigger)
+	EventBus.interactable_clicked.emit("CHIAVE_GENERALE")
+	

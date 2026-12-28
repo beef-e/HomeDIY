@@ -55,7 +55,6 @@ func calcolaPropagation() -> Array[String]:
 				continue
 			predecessori[id_vicino] = id_corrente
 			coda.append(id_vicino)
-
 	return raggiunti
 
 func percorsoDaSorgente(nodeID: String) -> Array[String]:
@@ -86,6 +85,6 @@ func _nodoRaggiunto(nodo: NodoImpianto, id_precedente: String) -> void:
 	nodo.attiva(nodo, id_precedente)
 
 func _lasciaPassare(nodo: NodoImpianto) -> bool:
-	if nodo.tipo == NodoImpianto.TipoNodo.CONTROLLO:
+	if nodo.tipo == NodoImpianto.TipoNodo.CONTROLLO or nodo.tipo == NodoImpianto.TipoNodo.SORGENTE:
 		return nodo.is_working()
 	return true

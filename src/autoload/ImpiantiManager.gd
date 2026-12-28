@@ -39,8 +39,6 @@ func aggiorna_stato_idraulico() -> void:
 	idraulico.calcolaPropagation()
 	
 	EventBus.graph_state_changed.emit("IDRAULICO")
-	
-	pass
 
 func montaSmonta(nodoId: String) -> void:
 	var nodo := ImpiantiManager.elettrico.ricercaNodo(nodoId)

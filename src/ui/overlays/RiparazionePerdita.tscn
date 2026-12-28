@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://chs7btj76nhym"]
+
+[ext_resource type="Script" uid="uid://yefnjo3b2edq" path="res://src/ui/overlays/RiparazionePerdita.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cdshlc1mrycge" path="res://assets/sprites/close-ups/tubazioni_closeup_1280x720_perdita.png" id="2_va2rl"]
+[ext_resource type="Texture2D" uid="uid://b2sxls412tarr" path="res://assets/sprites/close-ups/tubazioni_closeup_1280x720_aperto_guarnizione_usurata.png" id="3_k70gc"]
+[ext_resource type="Texture2D" uid="uid://f3i1or6ylwfb" path="res://assets/sprites/close-ups/tubazioni_closeup_1280x720_aperto_guarnizione_nuova.png" id="4_2xidw"]
+[ext_resource type="Texture2D" uid="uid://c7gm6ngtkiobi" path="res://assets/sprites/close-ups/tubazioni_closeup_1280x720_asciutto.png" id="5_8wayj"]
+
+[node name="RiparazionePerdita" type="Control" unique_id=393520797]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+tex_perdita = ExtResource("2_va2rl")
+tex_aperto_usurata = ExtResource("3_k70gc")
+tex_aperto_nuova = ExtResource("4_2xidw")
+tex_riparato = ExtResource("5_8wayj")
+
+[node name="immagine_tubo" type="Sprite2D" parent="." unique_id=665347235]
+centered = false
+
+[node name="buttonChiudi" type="Button" parent="." unique_id=1071571735]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+text = "Chiudi"
+
+[node name="button_main" type="Button" parent="." unique_id=303214422]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 213.0
+offset_right = 801.0
+offset_bottom = 494.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="buttonChiudi" to="." method="_on_button_chiudi_pressed"]
+[connection signal="pressed" from="button_main" to="." method="_on_button_main_pressed"]

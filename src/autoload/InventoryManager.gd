@@ -64,6 +64,7 @@ func inizializzaContenitori() -> void:
 		Item.new("NASTRO_ISOLANTE", "Nastro Isolante", Item.Categoria.ATTREZZO),
 		Item.new("LAMPADINA_SPECCHIO_NUOVA", "Lampadina LED per specchio", Item.Categoria.NUOVO, true),
 		Item.new("FORBICI", "Un paio di forbici", Item.Categoria.ATTREZZO),
+		Item.new("GUARNIZIONI", "Guarnizioni per tubi", Item.Categoria.NUOVO, true),
 		Item.new("FUSIBILE", "Fusibile 16A", Item.Categoria.NUOVO, true),
 		Item.new("Nastro Americano", "Nastro americano", Item.Categoria.ATTREZZO),
 		Item.new("VITI_PICCOLE", "Viti piccole piatte", Item.Categoria.NUOVO, true),
