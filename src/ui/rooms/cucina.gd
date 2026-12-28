@@ -7,6 +7,7 @@ extends Node2D
 @onready var oven_overlay: Sprite2D = $Oven_overlay
 @export var scatolaDerivazioneScene: PackedScene
 @export var textureLavello: PackedScene
+@export var RiparazionePerdita: PackedScene
 @export var textureDerivazioneOpen: Texture2D
 @export var textureLuciDerivazone: Texture2D
 @export var texturePreseDerivazone: Texture2D
@@ -91,6 +92,12 @@ func _on_bottone_derivazione_pressed() -> void:
 	})
 
 func _on_bottone_lavello_pressed() -> void:
-		OverlayManager.apriOverlay(textureLavello, {
-		"nodo_id": "LAVELLO"
-	})
+	selezionaGuastoIdraulico("LAVELLO", textureLavello)
+	return
+
+func selezionaGuastoIdraulico(nodoID: String, texture: PackedScene = null) -> void:
+	var nodo := ImpiantiManager.idraulico.ricercaNodo(nodoID)
+	if (nodo != null and nodo.statoGuarnizione == NodoIdraulico.Guarnizione.PERDITA):
+		OverlayManager.apriOverlay(RiparazionePerdita, {"nodo_id": nodoID})
+	else:
+		OverlayManager.apriOverlay(texture, {"nodo_id": nodoID})

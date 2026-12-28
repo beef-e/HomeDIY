@@ -181,6 +181,14 @@ func _on_bottone_dettaglio_bidet_pressed() -> void:
 	selezionaGuastoIdraulico("BIDET", textureBidet)
 	return
 
+
+func _on_bottone_dettaglio_wc_pressed() -> void:
+	OverlayManager.apriOverlay(RiparazionePerdita, {"nodo_id": "WC"})
+
+
+func _on_bottone_dettaglio_lavatrice_pressed() -> void:
+	OverlayManager.apriOverlay(RiparazionePerdita, {"nodo_id": "LAVATRICE"})
+
 func selezionaGuastoIdraulico(nodoID: String, texture: PackedScene = null) -> void:
 	var nodo := ImpiantiManager.idraulico.ricercaNodo(nodoID)
 	if (nodo != null and nodo.statoGuarnizione == NodoIdraulico.Guarnizione.PERDITA):

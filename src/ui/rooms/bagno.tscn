@@ -41,11 +41,11 @@ textureNastroLuci = ExtResource("6_20yeg")
 textureNastroPrese = ExtResource("7_khe0v")
 
 [node name="sfondo_dark" type="Sprite2D" parent="." unique_id=189209236]
+visible = false
 texture = ExtResource("2_y3lci")
 centered = false
 
 [node name="sfondo_light" type="Sprite2D" parent="." unique_id=1931012829]
-visible = false
 texture = ExtResource("3_swinu")
 centered = false
 
@@ -241,6 +241,24 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
+[node name="bottone_dettaglio_wc" type="Button" parent="." unique_id=1771597490]
+offset_left = 1147.0
+offset_top = 448.0
+offset_right = 1271.0
+offset_bottom = 555.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="bottone_dettaglio_lavatrice" type="Button" parent="." unique_id=957208393]
+offset_left = 485.0
+offset_top = 452.0
+offset_right = 609.0
+offset_bottom = 559.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
 [connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
 [connection signal="pressed" from="interruttore_luce" to="." method="_on_interruttore_luce_pressed"]
 [connection signal="pressed" from="interruttore_specchio" to="." method="_on_interruttore_specchio_pressed"]
@@ -254,3 +272,5 @@ flat = true
 [connection signal="pressed" from="bottone_dettaglio_lavabo" to="." method="_on_bottone_dettaglio_lavabo_pressed"]
 [connection signal="pressed" from="bottone_dettaglio_vasca" to="." method="_on_bottone_dettaglio_vasca_pressed"]
 [connection signal="pressed" from="bottone_dettaglio_bidet" to="." method="_on_bottone_dettaglio_bidet_pressed"]
+[connection signal="pressed" from="bottone_dettaglio_wc" to="." method="_on_bottone_dettaglio_wc_pressed"]
+[connection signal="pressed" from="bottone_dettaglio_lavatrice" to="." method="_on_bottone_dettaglio_lavatrice_pressed"]
