@@ -27,6 +27,8 @@ func _ready() -> void:
 	button_precedente.pressed.connect(_cambia_pagina.bind(-1))
 	button_successivo.pressed.connect(_cambia_pagina.bind(1))
 	
+	EventBus.play_sfx.emit("book_open") #Sfx
+	
 	if pagine.is_empty():
 		push_warning("Manuale: nessuna pagina assegnata nell'Inspector.")
 		return
@@ -113,8 +115,11 @@ func _aggiorna_immagine(rect: TextureRect, didascalia: Label, tex: Texture2D, te
 	didascalia.visible = tex != null and not testo.is_empty()
 
 func _cambia_pagina(delta: int) -> void:
-	_mostra_pagina(currentIndex + delta)
-
+	var nuovo_indice: int = clampi(currentIndex + delta, 0, pagine.size() - 1)
+	if nuovo_indice != currentIndex:
+		EventBus.play_sfx.emit("book_turn") #Sfx
+		_mostra_pagina(nuovo_indice)
+	
 func _vai_a_categoria(cat: PaginaManuale.Categoria) -> void:
 	for i: int in range(pagine.size()):
 		if pagine[i].categoria == cat:
@@ -131,4 +136,5 @@ func _vai_a_pagina_id(pagina_id: String) -> bool:
 	return false
 
 func _on_button_chiudi_pressed() -> void:
+	EventBus.play_sfx.emit("book_close") #Sfx
 	chiudi()

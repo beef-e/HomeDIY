@@ -1,9 +1,9 @@
 extends Node2D
 
-@onready var sfondo_dark: Sprite2D = $Sfondo_dark
-@onready var sfondo_light: Sprite2D = $Sfondo_light
+@onready var sfondo_dark: Sprite2D = $sfondo_dark
+@onready var sfondo_light: Sprite2D = $sfondo_light
 @onready var burners_overlay: Sprite2D = $Burners_overlay
-@onready var faucet_overlay: Sprite2D = $Faucet_overlay
+@onready var rubinetto_overlay: Sprite2D = $Rubinetto_overlay
 @onready var oven_overlay: Sprite2D = $Oven_overlay
 @export var scatolaDerivazioneScene: PackedScene
 @export var textureLavello: PackedScene
@@ -48,9 +48,9 @@ func update_idra() -> void:
 	
 	# Apre e chiude i rubinetti (vasca, bidet, lavabo)
 	if (lavabo.is_working()):
-		faucet_overlay.visible = true
+		rubinetto_overlay.visible = true
 	else:
-		faucet_overlay.visible = false
+		rubinetto_overlay.visible = false
 
 
 func _on_interruttore_luce_pressed() -> void:
@@ -59,6 +59,10 @@ func _on_interruttore_luce_pressed() -> void:
 
 func _on_interruttore_burners_pressed() -> void:
 	burners_overlay.visible=!burners_overlay.visible
+	if (burners_overlay.visible):
+		EventBus.play_sfx.emit("piano_on")
+	else :
+		EventBus.stop_sfx.emit("piano_off")
 	EventBus.interactable_clicked.emit("interruttore_fornelli")
 
 

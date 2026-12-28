@@ -1,9 +1,9 @@
 extends Node2D
-@onready var luce_accesa: Sprite2D = $luceAccesa
-@onready var luce_spenta: Sprite2D = $luceSpenta
+@onready var sfondo_light: Sprite2D = $sfondo_light
+@onready var sfondo_dark: Sprite2D = $sfondo_dark
 
 
 func _on_interruttore_luce_pressed() -> void:
-	luce_accesa.visible = not luce_accesa.visible
-	luce_spenta.visible = not luce_accesa.visible
+	sfondo_light.visible = not sfondo_light.visible
+	sfondo_dark.visible = not sfondo_dark.visible
 	EventBus.interactable_clicked.emit("interruttore_camera")

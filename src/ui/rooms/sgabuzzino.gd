@@ -64,6 +64,7 @@ func _on_bottone_derivazione_pressed() -> void:
 
 
 func _on_bottone_attrezzi_pressed() -> void:
+	EventBus.play_sfx.emit("cassetta_apri")
 	OverlayManager.apriOverlay(scenaContenitore, {
 		"contenitore_id": "cassetta_attrezzi",
 		"titolo": "Cassetta degli Attrezzi"
@@ -71,6 +72,7 @@ func _on_bottone_attrezzi_pressed() -> void:
 
 
 func _on_bottone_cassettiera_pressed() -> void:
+	EventBus.play_sfx.emit("cassettiera_apri")
 	OverlayManager.apriOverlay(scenaContenitore, {
 		"contenitore_id": "cassettiera",
 		"titolo": "Cassettiera Ricambi"

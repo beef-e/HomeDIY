@@ -90,9 +90,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key_event := event as InputEventKey
 	
 	if currentState == "UP" and key_event.keycode == KEY_DOWN :
+		EventBus.play_sfx.emit("stura_giù")
 		sturataUpdate("DOWN")
 		get_viewport().set_input_as_handled()
 	elif currentState == "DOWN" and key_event.keycode == KEY_UP:
+		EventBus.play_sfx.emit("stura_su")
 		sturataUpdate("UP")
 		get_viewport().set_input_as_handled()
 

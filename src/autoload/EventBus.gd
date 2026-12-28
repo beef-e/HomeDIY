@@ -22,6 +22,9 @@ signal mission_update(numero_attive: int)
 # --- Segnali di controllo stato di gioco ---
 signal game_mode_changed(in_partita: bool)
 
+# --- Segnali Audio ---
+signal play_sfx(nome_suono: String)
+signal stop_sfx(nome_suono: String)
 
 const MENU_PRINCIPALE_PATH: String = "res://src/ui/menus/menu_iniziale.tscn"
 

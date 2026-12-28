@@ -31,7 +31,7 @@ layout_mode = 2
 focus_mode = 0
 text = "Missioni (0)"
 
-[node name="Manualebtn" type="Button" parent="Schermo/HBoxContainer" unique_id=248280925]
+[node name="Manualebtn" type="Button" parent="Schermo/HBoxContainer" unique_id=248280925 groups=["NoSfx"]]
 layout_mode = 2
 focus_mode = 0
 text = "Manuale"

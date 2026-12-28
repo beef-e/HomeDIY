@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://drjfm56hmrjh0"]
+
+[ext_resource type="Script" uid="uid://bo27hc7ms3bqh" path="res://src/autoload/audio_manager.gd" id="1_auov6"]
+[ext_resource type="AudioStream" uid="uid://cc06hfkvjtqqn" path="res://assets/sound/dragon-studio-pop-402324.mp3" id="2_pbdaj"]
+[ext_resource type="AudioStream" uid="uid://bgefyy4g83tdu" path="res://assets/sound/ON.wav" id="3_cmdha"]
+[ext_resource type="AudioStream" uid="uid://bggyt08kprvtx" path="res://assets/sound/OFF.wav" id="4_mdxe6"]
+[ext_resource type="AudioStream" uid="uid://cmh0f7bd42wjm" path="res://assets/sound/universfield-hammer-steel-impact-454390.mp3" id="5_8tiyr"]
+[ext_resource type="AudioStream" uid="uid://buv5usbt8tvhl" path="res://assets/sound/Bookopen.mp3" id="6_mdxe6"]
+[ext_resource type="AudioStream" uid="uid://njmb3q5a5qgf" path="res://assets/sound/Bookturn.mp3" id="7_8tiyr"]
+[ext_resource type="AudioStream" uid="uid://cv3kvx1yjtadw" path="res://assets/sound/Bookclose.mp3" id="8_kk84l"]
+[ext_resource type="AudioStream" uid="uid://0jph3sp0caso" path="res://assets/sound/PianoON.wav" id="9_bjq5x"]
+[ext_resource type="AudioStream" uid="uid://cjptubumiisc6" path="res://assets/sound/PianoGas.wav" id="10_tguw2"]
+[ext_resource type="AudioStream" uid="uid://qcp54vhsvi8k" path="res://assets/sound/PianoOFF.wav" id="11_4wg5e"]
+[ext_resource type="AudioStream" uid="uid://dp4pwqmxykvjh" path="res://assets/sound/Sturasu.wav" id="12_slykp"]
+[ext_resource type="AudioStream" uid="uid://7vytf41o1oon" path="res://assets/sound/Sturagiù.wav" id="13_5pwo6"]
+[ext_resource type="AudioStream" uid="uid://ywilipy2heml" path="res://assets/sound/salvavita.mp3" id="14_xeqvl"]
+[ext_resource type="AudioStream" uid="uid://rfsc6nkgip8r" path="res://assets/sound/AcquaLoop.wav" id="15_mqnxj"]
+[ext_resource type="AudioStream" uid="uid://dv8q7sgeplnhe" path="res://assets/sound/LavatriceLoop.wav" id="16_a8owg"]
+[ext_resource type="AudioStream" uid="uid://veso4op5l8m6" path="res://assets/sound/WashingBip.wav" id="17_wfp44"]
+[ext_resource type="AudioStream" uid="uid://278kvhif277a" path="res://assets/sound/ChestApri.mp3" id="18_wjj7b"]
+[ext_resource type="AudioStream" uid="uid://cyiv4gcg7nnhn" path="res://assets/sound/ChestChiudi.wav" id="19_tgfni"]
+[ext_resource type="AudioStream" uid="uid://ycpmhdevg0nb" path="res://assets/sound/CassettieraApri.wav" id="20_3nef7"]
+[ext_resource type="AudioStream" uid="uid://0mbn2xbl2pdo" path="res://assets/sound/CassettieraChiudi.wav" id="21_uncrk"]
+[ext_resource type="AudioStream" uid="uid://cw814wtyn0sd4" path="res://assets/sound/LampadinaAvvita.wav" id="22_u28ax"]
+[ext_resource type="AudioStream" uid="uid://crf0nlkn7tha0" path="res://assets/sound/LampadinaSvita.wav" id="23_2ein5"]
+[ext_resource type="AudioStream" uid="uid://comiih0c2nvwy" path="res://assets/sound/SvitaVite.wav" id="24_oskr5"]
+
+[node name="AudioManager" type="Node" unique_id=2100731448]
+script = ExtResource("1_auov6")
+
+[node name="SfxClick" type="AudioStreamPlayer" parent="." unique_id=1480535446]
+stream = ExtResource("2_pbdaj")
+volume_db = -14.596
+pitch_scale = 3.4
+
+[node name="SfxInterruttoreON" type="AudioStreamPlayer" parent="." unique_id=582843540 groups=["Interrutori"]]
+stream = ExtResource("3_cmdha")
+volume_db = -10.692
+pitch_scale = 2.64
+
+[node name="SfxInterruttoreOFF" type="AudioStreamPlayer" parent="." unique_id=1700183321]
+stream = ExtResource("4_mdxe6")
+volume_db = -10.035
+pitch_scale = 2.64
+
+[node name="SfxHammer" type="AudioStreamPlayer" parent="." unique_id=210697320 groups=["Martello"]]
+stream = ExtResource("5_8tiyr")
+volume_db = -15.586
+pitch_scale = 4.0
+
+[node name="BookOpen" type="AudioStreamPlayer" parent="." unique_id=1453694710]
+stream = ExtResource("6_mdxe6")
+
+[node name="BookTurn" type="AudioStreamPlayer" parent="." unique_id=175691904]
+stream = ExtResource("7_8tiyr")
+
+[node name="BookClose" type="AudioStreamPlayer" parent="." unique_id=705627910]
+stream = ExtResource("8_kk84l")
+
+[node name="PianoON" type="AudioStreamPlayer" parent="." unique_id=1949385659]
+stream = ExtResource("9_bjq5x")
+volume_db = -8.21
+
+[node name="PianoGas" type="AudioStreamPlayer" parent="." unique_id=792895183]
+stream = ExtResource("10_tguw2")
+volume_db = -4.105
+
+[node name="PianoOFF" type="AudioStreamPlayer" parent="." unique_id=1990090183]
+stream = ExtResource("11_4wg5e")
+volume_db = -8.667
+
+[node name="SfxSturaSu" type="AudioStreamPlayer" parent="." unique_id=15702228]
+stream = ExtResource("12_slykp")
+volume_db = -8.048
+
+[node name="SfxSturaGiù" type="AudioStreamPlayer" parent="." unique_id=1155373904]
+stream = ExtResource("13_5pwo6")
+volume_db = -8.048
+
+[node name="SfxSalvavita" type="AudioStreamPlayer" parent="." unique_id=617671175]
+stream = ExtResource("14_xeqvl")
+volume_db = -8.667
+
+[node name="SfxAcquaLoop" type="AudioStreamPlayer" parent="." unique_id=104651531 groups=["Acqua"]]
+stream = ExtResource("15_mqnxj")
+volume_db = -7.333
+
+[node name="SfxLavatriceLoop" type="AudioStreamPlayer" parent="." unique_id=2073495871]
+stream = ExtResource("16_a8owg")
+
+[node name="SfxLavatriceBip" type="AudioStreamPlayer" parent="." unique_id=837044929]
+stream = ExtResource("17_wfp44")
+volume_db = -14.071
+pitch_scale = 1.75
+
+[node name="SfxCassettaApri" type="AudioStreamPlayer" parent="." unique_id=339118127]
+stream = ExtResource("18_wjj7b")
+volume_db = -7.953
+
+[node name="SfxCassettaChiudi" type="AudioStreamPlayer" parent="." unique_id=1181330619]
+stream = ExtResource("19_tgfni")
+volume_db = -6.117
+
+[node name="SfxCassettieraApri" type="AudioStreamPlayer" parent="." unique_id=1876726309]
+stream = ExtResource("20_3nef7")
+volume_db = -7.953
+
+[node name="SfxCassettieraChiudi" type="AudioStreamPlayer" parent="." unique_id=27758631]
+stream = ExtResource("21_uncrk")
+volume_db = -5.507
+
+[node name="SfxLampadinaAvvita" type="AudioStreamPlayer" parent="." unique_id=439357992]
+stream = ExtResource("22_u28ax")
+volume_db = -6.118
+
+[node name="SfxLampadinaSvita" type="AudioStreamPlayer" parent="." unique_id=716621110]
+stream = ExtResource("23_2ein5")
+volume_db = -6.118
+
+[node name="SfxViteSvita" type="AudioStreamPlayer" parent="." unique_id=756621305]
+stream = ExtResource("24_oskr5")
+volume_db = -6.118

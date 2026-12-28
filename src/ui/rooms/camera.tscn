@@ -8,19 +8,19 @@
 [node name="Camera" type="Node2D" unique_id=1100627640]
 script = ExtResource("1_o2tc0")
 
-[node name="luceAccesa" type="Sprite2D" parent="." unique_id=809027502]
-visible = false
+[node name="sfondo_light" type="Sprite2D" parent="." unique_id=809027502]
 texture = ExtResource("1_2e0j1")
 centered = false
 
-[node name="luceSpenta" type="Sprite2D" parent="." unique_id=981939204]
+[node name="sfondo_dark" type="Sprite2D" parent="." unique_id=981939204]
+visible = false
 texture = ExtResource("2_g0lpg")
 centered = false
 
 [node name="NavigazioneStanze" parent="." unique_id=1674718038 instance=ExtResource("3_g0lpg")]
 stanza_corrente = "camera"
 
-[node name="interruttore_luce" type="Button" parent="." unique_id=550698824]
+[node name="interruttore_luce" type="Button" parent="." unique_id=550698824 groups=["Interrutori"]]
 offset_left = 43.0
 offset_top = 377.0
 offset_right = 81.0

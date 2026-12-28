@@ -28,21 +28,21 @@ grow_vertical = 2
 texture = ExtResource("2_h1s20")
 centered = false
 
-[node name="button_interruttore1" type="Button" parent="PanelContainer/sfondo_main" unique_id=1117232705]
+[node name="button_interruttore1" type="Button" parent="PanelContainer/sfondo_main" unique_id=1117232705 groups=["NoSfx"]]
 offset_left = 487.0
 offset_top = 316.0
 offset_right = 559.0
 offset_bottom = 414.0
 flat = true
 
-[node name="button_interruttore2" type="Button" parent="PanelContainer/sfondo_main" unique_id=1598829231]
+[node name="button_interruttore2" type="Button" parent="PanelContainer/sfondo_main" unique_id=1598829231 groups=["NoSfx"]]
 offset_left = 663.0
 offset_top = 315.0
 offset_right = 735.0
 offset_bottom = 414.0
 flat = true
 
-[node name="button_interruttore3" type="Button" parent="PanelContainer/sfondo_main" unique_id=1840006697]
+[node name="button_interruttore3" type="Button" parent="PanelContainer/sfondo_main" unique_id=1840006697 groups=["NoSfx"]]
 offset_left = 828.0
 offset_top = 315.0
 offset_right = 901.0

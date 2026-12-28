@@ -65,5 +65,10 @@ func _on_sposta_in_contenitore(indice_inventario: int) -> void:
 		listUpdate()
 
 func _on_button_chiudi_pressed() -> void:
+	match contenitoreID:
+		"cassetta_attrezzi":
+			EventBus.play_sfx.emit("cassetta_chiudi")
+		"cassettiera":
+			EventBus.play_sfx.emit("cassettiera_chiudi")
 	InventoryHud.setBlock(false)
 	chiudi()

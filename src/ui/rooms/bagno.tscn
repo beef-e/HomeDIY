@@ -41,7 +41,6 @@ textureNastroLuci = ExtResource("6_20yeg")
 textureNastroPrese = ExtResource("7_khe0v")
 
 [node name="sfondo_dark" type="Sprite2D" parent="." unique_id=189209236]
-visible = false
 texture = ExtResource("2_y3lci")
 centered = false
 
@@ -132,7 +131,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_luce" type="Button" parent="." unique_id=1281918922]
+[node name="interruttore_luce" type="Button" parent="." unique_id=1281918922 groups=["Interrutori"]]
 offset_left = 21.0
 offset_top = 377.0
 offset_right = 70.0
@@ -141,7 +140,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_specchio" type="Button" parent="." unique_id=510935696]
+[node name="interruttore_specchio" type="Button" parent="." unique_id=510935696 groups=["Interrutori"]]
 offset_left = 70.0
 offset_top = 375.0
 offset_right = 119.0
@@ -160,7 +159,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_lavatrice" type="Button" parent="." unique_id=464637131]
+[node name="interruttore_lavatrice" type="Button" parent="." unique_id=464637131 groups=["NoSfx"]]
 offset_left = 485.0
 offset_top = 410.0
 offset_right = 608.0
@@ -169,7 +168,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_rubinetto1" type="Button" parent="." unique_id=117596272]
+[node name="interruttore_rubinetto1" type="Button" parent="." unique_id=117596272 groups=["Acqua"]]
 offset_left = 289.0
 offset_top = 375.0
 offset_right = 335.0
@@ -178,7 +177,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_rubinetto2" type="Button" parent="." unique_id=1142664051]
+[node name="interruttore_rubinetto2" type="Button" parent="." unique_id=1142664051 groups=["Acqua"]]
 offset_left = 778.0
 offset_top = 399.0
 offset_right = 889.0
@@ -187,7 +186,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_rubinetto3" type="Button" parent="." unique_id=1057975180]
+[node name="interruttore_rubinetto3" type="Button" parent="." unique_id=1057975180 groups=["Acqua"]]
 offset_left = 1003.0
 offset_top = 476.0
 offset_right = 1080.0

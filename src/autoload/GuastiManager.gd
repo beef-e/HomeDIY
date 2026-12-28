@@ -2,7 +2,7 @@ extends Node
 
 const min_tempo_guasti = 45
 const max_tempo_guasti = 70
-const max_guasti_active = 2
+const max_guasti_active = 5
 
 var timer: Timer
 

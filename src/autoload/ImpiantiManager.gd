@@ -50,6 +50,7 @@ func montaSmonta(nodoId: String) -> void:
 		return
 	
 	if nodo.condizione == NodoElettrico.Status.ROTTO:
+		EventBus.play_sfx.emit("lampadina_svita")
 		var scarto := Item.new("LAMPADINA_ROTTA", "Lampadina rotta", Item.Categoria.USATO)
 		if(nodo.id.contains("SPECCHIO")):
 			scarto.id = "LAMPADINA_SPECCHIO_ROTTA"
@@ -68,6 +69,7 @@ func montaSmonta(nodoId: String) -> void:
 			print("[ERRATO] Questa lampadina non va bene, è troppo potente: ")
 			return
 		if taken != null and taken.id == "LAMPADINA_NUOVA" or (taken.id == "LAMPADINA_SPECCHIO_NUOVA" and nodo.id.contains("SPECCHIO")):
+			EventBus.play_sfx.emit("lampadina_avvita")
 			InventoryManager.consumaItem()
 			nodo.condizione = NodoElettrico.Status.SANO
 			nodo.scoperto = false

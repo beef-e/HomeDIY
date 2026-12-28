@@ -44,7 +44,7 @@ offset_bottom = 692.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="interruttore_sgabuzzino" type="Button" parent="." unique_id=1229339122]
+[node name="interruttore_sgabuzzino" type="Button" parent="." unique_id=1229339122 groups=["Interrutori"]]
 offset_left = 249.0
 offset_top = 330.0
 offset_right = 292.0
@@ -59,7 +59,7 @@ offset_bottom = 95.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="bottone_salvavita" type="Button" parent="." unique_id=1284721494]
+[node name="bottone_salvavita" type="Button" parent="." unique_id=1284721494 groups=["NoSfx"]]
 offset_left = 926.0
 offset_top = 205.0
 offset_right = 1027.0
@@ -74,7 +74,7 @@ offset_bottom = 167.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="bottone_attrezzi" type="Button" parent="." unique_id=1160290648]
+[node name="bottone_attrezzi" type="Button" parent="." unique_id=1160290648 groups=["NoSfx"]]
 offset_left = 568.0
 offset_top = 287.0
 offset_right = 713.0
@@ -82,7 +82,7 @@ offset_bottom = 361.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="bottone_cassettiera" type="Button" parent="." unique_id=1151657048]
+[node name="bottone_cassettiera" type="Button" parent="." unique_id=1151657048 groups=["NoSfx"]]
 offset_left = 477.0
 offset_top = 361.0
 offset_right = 794.0

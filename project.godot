@@ -27,6 +27,7 @@ OverlayManager="*uid://coop4s3hnwfq1"
 MissionManager="*uid://csydqlpvi4qai"
 MissionHud="*uid://bceyd42iv1v5s"
 FeedbackHud="*uid://dvctpv3t37ow2"
+AudioManager="*uid://drjfm56hmrjh0"
 
 [display]
 
@@ -37,6 +38,13 @@ window/stretch/mode="canvas_items"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
+
+[global_group]
+
+Interrutori=""
+Martello=""
+NoSfx=""
+Acqua=""
 
 [physics]
 

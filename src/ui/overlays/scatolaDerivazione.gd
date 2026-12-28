@@ -30,6 +30,7 @@ func _ready() -> void:
 	bottone_ripara_prese.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _on_button_tl_pressed() -> void:
+	EventBus.play_sfx.emit("vite_svita")
 	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
 		buco_tl.visible = !buco_tl.visible
 		if (buco_tl.visible):
@@ -41,6 +42,7 @@ func _on_button_tl_pressed() -> void:
 		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func _on_button_tr_pressed() -> void:
+	EventBus.play_sfx.emit("vite_svita")
 	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
 		buco_tr.visible = !buco_tr.visible
 		if (buco_tr.visible):
@@ -52,6 +54,7 @@ func _on_button_tr_pressed() -> void:
 		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func _on_button_bl_pressed() -> void:
+	EventBus.play_sfx.emit("vite_svita")
 	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
 		buco_bl.visible = !buco_bl.visible
 		if (buco_bl.visible):
@@ -63,6 +66,7 @@ func _on_button_bl_pressed() -> void:
 		EventBus.feedback_azione.emit("Mi serve il cacciavite a stella", true)
 
 func _on_button_br_pressed() -> void:
+	EventBus.play_sfx.emit("vite_svita")
 	if(InventoryManager.getSelectedItem() != null and InventoryManager.getSelectedItem().id == "CACCIAVITE_CROCE"):
 		buco_br.visible = !buco_br.visible
 		if (buco_br.visible):
