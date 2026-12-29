@@ -80,7 +80,7 @@ func buttonClick() -> void:
 			assetUpdate()
 
 		StatoRiparazione.APERTO_USURATA:
-			if InventoryManager.getSelectedItem().id != "CHIAVE_INGLESE":
+			if InventoryManager.getSelectedItem().id != "GUARNIZIONI":
 				EventBus.feedback_azione.emit("Mi serve una guarnizione nuova", true)
 				return
 			stato = StatoRiparazione.APERTO_NUOVA
