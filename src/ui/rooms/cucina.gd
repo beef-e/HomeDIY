@@ -18,9 +18,13 @@ func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
 	update_elec()
 	update_idra()
+	if (AudioManager.showKitchenBurners):
+		burners_overlay.visible = true
+		EventBus.play_sfx.emit("piano_running")
 
 func _exit_tree() -> void:
 	EventBus.stop_sfx.emit("acqua_off")
+	EventBus.stop_sfx.emit("piano_on")
 
 func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
@@ -64,11 +68,13 @@ func _on_interruttore_luce_pressed() -> void:
 	EventBus.interactable_clicked.emit("interruttore_cucina")
 
 func _on_interruttore_burners_pressed() -> void:
-	burners_overlay.visible=!burners_overlay.visible
+	burners_overlay.visible= not burners_overlay.visible
 	if (burners_overlay.visible):
 		EventBus.play_sfx.emit("piano_on")
+		AudioManager.showKitchenBurners = true
 	else :
 		EventBus.stop_sfx.emit("piano_off")
+		AudioManager.showKitchenBurners = false
 	EventBus.interactable_clicked.emit("interruttore_fornelli")
 
 
@@ -79,6 +85,7 @@ func _on_interruttore_faucet_pressed() -> void:
 
 func _on_interruttore_oven_pressed() -> void:
 	ImpiantiManager.flip_trigger("FORNO")
+	EventBus.play_sfx.emit("ON")
 	EventBus.interactable_clicked.emit("interruttore_forno")
 
 
