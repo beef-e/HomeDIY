@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://crfqjphg1gxwl"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_8eexo"]
+
+[resource]
+script = ExtResource("1_8eexo")
+id = "att_chiave_inglese"
+categoria = 1
+ordine = 40
+titolo = "Chiave inglese"
+leftTitle = "A cosa serve"
+leftText = "È l'attrezzo idraulico per aprire e richiudere i raccordi dei tubi:
+
+• Si trova nella [b]cassetta degli attrezzi[/b] nello Sgabuzzino.
+• È uno strumento [b]riutilizzabile[/b]: non si consuma dopo la riparazione."
+rightTitle = "Come si usa"
+rightText = "• Assicurati che la [b]chiave dell'acqua[/b] a monte sia chiusa (nessuna pressione nel raccordo).
+• Seleziona la [b]Chiave inglese[/b] nell'inventario e clicca sul raccordo per svitarlo.
+• Dopo aver inserito la [b]Guarnizione[/b] nuova, usala una seconda volta per richiudere e completare la riparazione."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

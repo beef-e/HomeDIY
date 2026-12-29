@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://b5m6rhqqiqp18"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_8eexo"]
+
+[resource]
+script = ExtResource("1_8eexo")
+id = "idra_perdite"
+categoria = 3
+ordine = 30
+titolo = "Riparare le perdite"
+leftTitle = "Sicurezza e strumenti"
+leftText = "Una perdita può interessare i raccordi di [b]Lavello[/b], [b]Lavabo[/b], [b]Bidet[/b], [b]Vasca[/b], [b]WC[/b], [b]Lavatrice[/b], [b]Scaldabagno[/b] o [b]Scarico[/b].
+
+• Prima di intervenire [b]chiudi la chiave[/b] del bagno o della cucina (oppure la [b]Chiave generale[/b]): con acqua in pressione il raccordo non può essere aperto.
+• Controlla la spia in alto nella schermata: deve segnalare [b]Acqua chiusa[/b].
+• Porta con te [b]Chiave inglese[/b] e una [b]Guarnizione[/b] nuova."
+rightTitle = "Sostituire la guarnizione"
+rightText = "Una volta azzerata la pressione, segui questi [b]3 passaggi[/b] sul raccordo:
+
+1. Con la [b]Chiave inglese[/b] in mano, clicca per svitare il raccordo e togliere la guarnizione usurata.
+2. Seleziona la [b]Guarnizione[/b] nuova e clicca per inserirla in sede.
+3. Clicca di nuovo con la [b]Chiave inglese[/b] per stringere il raccordo e completare la missione.
+
+Al termine ricordati di [b]riaprire la chiave[/b] dell'acqua. Chiudere la schermata prima di stringere fa ripartire la procedura da capo."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PaginaManuale" format=3 uid="uid://bm1b7h45vkjln"]
+
+[ext_resource type="Script" uid="uid://tbwh3pwghghu" path="res://src/domain/manual/PaginaManuale.gd" id="1_8eexo"]
+
+[resource]
+script = ExtResource("1_8eexo")
+id = "att_guarnizione"
+categoria = 1
+ordine = 50
+titolo = "Guarnizione"
+leftTitle = "A cosa serve"
+leftText = "È l'anello di gomma che assicura la tenuta idraulica tra due estremità di un raccordo:
+
+• Si preleva dalla [b]cassettiera[/b] nello Sgabuzzino (scorte sempre disponibili).
+• È un oggetto [b]consumabile[/b]: viene usata una guarnizione per ogni riparazione."
+rightTitle = "Come si usa"
+rightText = "• Chiudi prima l'acqua e svita il raccordo con la [b]Chiave inglese[/b].
+• Seleziona la [b]Guarnizione[/b] nell'inventario e clicca sul raccordo aperto per sostituire quella usurata.
+• Richiudi infine il raccordo con la [b]Chiave inglese[/b] prima di riaprire la chiave dell'acqua."
+metadata/_custom_type_script = "uid://tbwh3pwghghu"

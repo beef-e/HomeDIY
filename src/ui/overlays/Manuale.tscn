@@ -8,8 +8,11 @@
 [ext_resource type="Resource" uid="uid://dmmiiap8fe4ax" path="res://data/manuale/elettrico/01_lampadina.tres" id="5_glyg3"]
 [ext_resource type="Resource" uid="uid://cy4ltnq53nm77" path="res://data/manuale/attrezzi/02_sturalavandini.tres" id="5_j0sig"]
 [ext_resource type="Resource" uid="uid://rvy4433l2gcc" path="res://data/manuale/elettrico/02_scatola_derivazione.tres" id="6_ln8ea"]
+[ext_resource type="Resource" uid="uid://crfqjphg1gxwl" path="res://data/manuale/attrezzi/03_chiave_inglese.tres" id="6_tytk1"]
+[ext_resource type="Resource" uid="uid://bm1b7h45vkjln" path="res://data/manuale/attrezzi/04_guarnizioni.tres" id="7_bqrfk"]
 [ext_resource type="Resource" uid="uid://cd6r2211k3gdr" path="res://data/manuale/elettrico/03_salvavita.tres" id="7_tytk1"]
 [ext_resource type="Resource" uid="uid://uior710ds5v" path="res://data/manuale/idraulico/01_stasatura.tres" id="9_glyg3"]
+[ext_resource type="Resource" path="res://data/manuale/idraulico/02_perdite.tres" id="12_coigt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqrfk"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -26,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_sul7h")
-pagine = Array[ExtResource("2_mkmk5")]([ExtResource("3_yhbo1"), ExtResource("4_j0sig"), ExtResource("5_j0sig"), ExtResource("5_glyg3"), ExtResource("6_ln8ea"), ExtResource("7_tytk1"), ExtResource("9_glyg3")])
+pagine = Array[ExtResource("2_mkmk5")]([ExtResource("3_yhbo1"), ExtResource("4_j0sig"), ExtResource("5_j0sig"), ExtResource("6_tytk1"), ExtResource("7_bqrfk"), ExtResource("5_glyg3"), ExtResource("6_ln8ea"), ExtResource("7_tytk1"), ExtResource("9_glyg3"), ExtResource("12_coigt")])
 
 [node name="Centratore" type="CenterContainer" parent="." unique_id=1910277869]
 layout_mode = 1
