@@ -18,7 +18,7 @@ static func build() -> GrafoImpianto:
 	var scaldabagno := NodoIdraulico.new("SCALDABAGNO", "Scaldabagno", NodoImpianto.TipoNodo.TERMINALE) # Peso calcolato 0.6 rimosso per inaccessibilità - probPerdita 0.8
 	var lavabo := NodoIdraulico.new("LAVABO", "Lavabo", NodoImpianto.TipoNodo.TERMINALE, 1.5, 0.4) 
 	var vasca := NodoIdraulico.new("VASCA", "Vasca", NodoImpianto.TipoNodo.TERMINALE, 0.9, 0.4)
-	var wc := NodoIdraulico.new("WC", "WC", NodoImpianto.TipoNodo.TERMINALE, 2.0, 0.5)  # Peso da confermare
+	var wc := NodoIdraulico.new("WC", "WC", NodoImpianto.TipoNodo.TERMINALE, 2.0, 1.0)  # Peso da confermare
 	var bidet := NodoIdraulico.new("BIDET", "Bidet", NodoImpianto.TipoNodo.TERMINALE, 0.6, 0.6)
 	var lavatrice := NodoIdraulico.new("LAVATRICE", "Lavatrice", NodoImpianto.TipoNodo.TERMINALE) # Peso calcolato 1.2 rimosso per inaccessibilità - probPerdita 0.8
 
