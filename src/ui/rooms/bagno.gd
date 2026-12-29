@@ -24,10 +24,17 @@ extends Node2D
 @export var textureNastroLuci: Texture2D
 @export var textureNastroPrese: Texture2D
 
+var acquaAperta: bool
+
 func _ready() -> void:
 	EventBus.graph_state_changed.connect(_grafo_aggiornato)
 	update_elec()
+	acquaAperta = false
 	update_idra()
+
+func _exit_tree() -> void:
+	EventBus.stop_sfx.emit("acqua_off")
+
 
 func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
@@ -77,24 +84,26 @@ func update_idra() -> void:
 	if (lavabo.is_working()):
 		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_1.visible = true
+		acquaAperta = true
 	else:
-		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_1.visible = false
 	
 	if(vasca.is_working()):
 		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_2.visible = true
+		acquaAperta = true
 	else:
-		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_2.visible = false
 	
 	if (bidet.is_working()):
 		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_3.visible = true
+		acquaAperta = true
 	else:
-		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_3.visible = false
-
+	
+	if acquaAperta == false:
+		EventBus.stop_sfx.emit("acqua_off")
 
 func _on_interruttore_luce_pressed() -> void:
 	ImpiantiManager.flip_trigger("INT_BAGNO")
@@ -133,14 +142,17 @@ func check_tazza_wc() -> void:
 
 
 func _on_interruttore_rubinetto_1_pressed() -> void:
+	acquaAperta = false
 	ImpiantiManager.toggle_faucet("LAVABO")
 	EventBus.interactable_clicked.emit("LAVABO")
 
 func _on_interruttore_rubinetto_2_pressed() -> void:
+	acquaAperta = false
 	ImpiantiManager.toggle_faucet("VASCA")
 	EventBus.interactable_clicked.emit("VASCA")
 
 func _on_interruttore_rubinetto_3_pressed() -> void:
+	acquaAperta = false
 	ImpiantiManager.toggle_faucet("BIDET")
 	EventBus.interactable_clicked.emit("BIDET")
 

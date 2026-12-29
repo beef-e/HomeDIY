@@ -19,6 +19,9 @@ func _ready() -> void:
 	update_elec()
 	update_idra()
 
+func _exit_tree() -> void:
+	EventBus.stop_sfx.emit("acqua_off")
+
 func _grafo_aggiornato(impiantoID: String) -> void:
 	if(impiantoID == "ELETTRICO"):
 		# devo aggiornare le luci e tutti i componenti elettrici
@@ -47,10 +50,12 @@ func update_idra() -> void:
 	# Verifica tutti gli utilizzatori idraulici della stanza
 	var lavabo := ImpiantiManager.idraulico.ricercaNodo("LAVELLO")
 	
-	# Apre e chiude i rubinetti (vasca, bidet, lavabo)
+	# Apre e chiude i rubinetti (lavello)
 	if (lavabo.is_working()):
+		EventBus.play_sfx.emit("acqua_on")
 		rubinetto_overlay.visible = true
 	else:
+		EventBus.stop_sfx.emit("acqua_off")
 		rubinetto_overlay.visible = false
 
 
@@ -93,7 +98,6 @@ func _on_bottone_derivazione_pressed() -> void:
 
 func _on_bottone_lavello_pressed() -> void:
 	selezionaGuastoIdraulico("LAVELLO", textureLavello)
-	return
 
 func selezionaGuastoIdraulico(nodoID: String, texture: PackedScene = null) -> void:
 	var nodo := ImpiantiManager.idraulico.ricercaNodo(nodoID)

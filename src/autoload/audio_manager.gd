@@ -120,19 +120,25 @@ func play_piano() -> void:
 	if not PianoGas.playing:
 		PianoGas.play()
 
-func toggle_acqua(bottone: BaseButton) -> void:
-	var chiave: String = get_tree().current_scene.name + "_" + bottone.name
-	
-	if acque_attive.has(chiave):
-		acque_attive.erase(chiave)
-	else:
-		acque_attive[chiave] = true
-	
-	if acque_attive.is_empty():
-		EventBus.stop_sfx.emit("acqua_off")
-	else:
-		if not sfx_acqua_loop.playing:
-			EventBus.play_sfx.emit("acqua_on")
+#func toggle_acqua(bottone: BaseButton) -> void:
+	#
+	#if(sfx_acqua_loop.playing):
+		#return
+	#
+	#
+	#return
+	#var chiave: String = get_tree().current_scene.name + "_" + bottone.name
+	#
+	#if acque_attive.has(chiave):
+		#acque_attive.erase(chiave)
+	#else:
+		#acque_attive[chiave] = true
+	#
+	#if acque_attive.is_empty():
+		#EventBus.stop_sfx.emit("acqua_off")
+	#else:
+		#if not sfx_acqua_loop.playing:
+			#EventBus.play_sfx.emit("acqua_on")
 
 func _on_node_added(nodo: Node) -> void:
 	if nodo is BaseButton:
@@ -147,9 +153,9 @@ func _collega_bottoni_ricorsivo(nodo: Node) -> void:
 func _connetti_bottone(bottone: BaseButton) -> void:
 	if bottone.is_in_group("Interrutori"):
 		bottone.pressed.connect(func(): EventBus.play_sfx.emit("interruttore"))
-	elif bottone.is_in_group("Acqua"):
-		bottone.pressed.connect(func(): EventBus.play_sfx.emit("martello"))
-		bottone.pressed.connect(func(): toggle_acqua(bottone))
+	#elif bottone.is_in_group("Acqua"):
+		#bottone.pressed.connect(func(): EventBus.play_sfx.emit("martello"))
+		#bottone.pressed.connect(func(): toggle_acqua(bottone))
 	elif bottone.is_in_group("Martello"):
 		bottone.pressed.connect(func(): EventBus.play_sfx.emit("martello"))
 	elif bottone.is_in_group("NoSfx") or bottone.is_in_group("no_sfx"):
