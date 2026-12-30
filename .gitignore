@@ -4,3 +4,6 @@
 
 # Report generati da GdUnit4
 reports/
+
+# File binari generati
+builds/
