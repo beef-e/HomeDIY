@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://cw814wtyn0sd4" path="res://assets/sound/LampadinaAvvita.wav" id="22_u28ax"]
 [ext_resource type="AudioStream" uid="uid://crf0nlkn7tha0" path="res://assets/sound/LampadinaSvita.wav" id="23_2ein5"]
 [ext_resource type="AudioStream" uid="uid://comiih0c2nvwy" path="res://assets/sound/SvitaVite.wav" id="24_oskr5"]
+[ext_resource type="AudioStream" uid="uid://g8u8c7vd2c21" path="res://assets/sound/water_dropping.mp3" id="25_5pwo6"]
 
 [node name="AudioManager" type="Node" unique_id=2100731448]
 script = ExtResource("1_auov6")
@@ -123,4 +124,8 @@ volume_db = -6.118
 
 [node name="SfxFornoON" type="AudioStreamPlayer" parent="." unique_id=1886505958]
 stream = ExtResource("3_cmdha")
+volume_db = -6.118
+
+[node name="SfxWaterFalling" type="AudioStreamPlayer" parent="." unique_id=323067629]
+stream = ExtResource("25_5pwo6")
 volume_db = -6.118

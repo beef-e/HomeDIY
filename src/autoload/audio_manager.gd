@@ -24,6 +24,7 @@ extends Node
 @onready var sfx_lampadina_svita: AudioStreamPlayer = $SfxLampadinaSvita
 @onready var sfx_vite_svita: AudioStreamPlayer = $SfxViteSvita
 @onready var sfx_forno_on: AudioStreamPlayer = $SfxFornoON
+@onready var sfx_water_falling: AudioStreamPlayer = $SfxWaterFalling
 
 var showKitchenBurners: bool = false
 
@@ -83,6 +84,8 @@ func _on_play_sfx(nome_suono: String) -> void:
 			sfx_vite_svita.play()
 		"ON":
 			sfx_forno_on.play()
+		"water_falling":
+			sfx_water_falling.play()
 
 func _on_stop_sfx(nome_suono: String) -> void:
 	match nome_suono:

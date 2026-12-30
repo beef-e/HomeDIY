@@ -101,6 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func sturataUpdate(nextStato: String) -> void:
 	sturateFatte += 1
 	if sturateFatte >= sturateNum:
+		EventBus.play_sfx.emit("water_falling")
 		fullfillDamage()
 		return
 	currentState = nextStato

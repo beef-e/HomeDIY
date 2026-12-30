@@ -86,7 +86,7 @@ offset_bottom = 601.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Interruttore_rubinetto" type="Button" parent="." unique_id=1309371527 groups=["Acqua"]]
+[node name="Interruttore_rubinetto" type="Button" parent="." unique_id=1309371527 groups=["Martello"]]
 offset_left = 815.0
 offset_top = 368.0
 offset_right = 868.0
