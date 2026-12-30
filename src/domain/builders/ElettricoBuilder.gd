@@ -70,14 +70,14 @@ static func build() -> GrafoImpianto:
 	grafo.aggiungiNodo(nodo)
 	nodo = NodoElettrico.new("LAMP_SPECCHIO", "Lampadina specchio", 10, NodoImpianto.TipoNodo.TERMINALE, 10.0)
 	grafo.aggiungiNodo(nodo)
-	nodo = NodoElettrico.new("LAVATRICE", "Lavatrice", 500, NodoImpianto.TipoNodo.TERMINALE, 2.0)
+	nodo = NodoElettrico.new("LAVATRICE", "Lavatrice", 500, NodoImpianto.TipoNodo.TERMINALE, 0) # Peso calcolato 2
 	nodo.trigger = false
 	grafo.aggiungiNodo(nodo)
 	nodo = NodoElettrico.new("PRESA1_BAGNO", "Presa 1 bagno", 0, NodoImpianto.TipoNodo.CONTROLLO, 0, 0.5)  # Peso calcolato 4
 	grafo.aggiungiNodo(nodo)
 	nodo = NodoElettrico.new("PRESA2_BAGNO", "Presa 2 bagno", 0, NodoImpianto.TipoNodo.CONTROLLO, 0, 0.5)  # Peso calcolato 4
 	grafo.aggiungiNodo(nodo)
-	nodo = NodoElettrico.new("SCALDABAGNO", "Scaldabagno", 1200, NodoImpianto.TipoNodo.TERMINALE, 2.0)
+	nodo = NodoElettrico.new("SCALDABAGNO", "Scaldabagno", 1200, NodoImpianto.TipoNodo.TERMINALE, 0) # Peso calcolato 2
 	
 	grafo.aggiungiArco("MAGN_LUCI","BAGNO_LUCI")
 	grafo.aggiungiArco("MAGN_PRESE","BAGNO_PRESE")
