@@ -60,6 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			selezionaSlot(4)
 
 func inizializzaContenitori() -> void:
+	inventory.clear()
 	contenitori["cassettiera"] = [
 		Item.new("NASTRO_ISOLANTE", "Nastro Isolante", Item.Categoria.ATTREZZO),
 		Item.new("LAMPADINA_SPECCHIO_NUOVA", "Lampadina LED per specchio", Item.Categoria.NUOVO, true),

@@ -6,20 +6,17 @@ const SCENA_MENU := "res://src/ui/menus/menu_iniziale.tscn"
 @onready var riprendi: Button = $Centro/Menu/Riprendi
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS  
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_cancel"):  # "ui_cancel" = tasto Esc
-		return
-	if _siamoNelMenu():
-		return
-	# 2. Se c'è un overlay aperto (e non siamo già in pausa), lascia gestire ESC a OverlayManager
-	if not get_tree().paused and OverlayManager.isOpen():
-		return
-	_impostaPausa(not visible)
-	get_viewport().set_input_as_handled()
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		print("primoqui")
+		if not (_siamoNelMenu() or (not get_tree().paused and OverlayManager.isOpen())):
+				print("qui")
+				_impostaPausa(not visible)
+				get_viewport().set_input_as_handled()
 
 
 func _siamoNelMenu() -> bool:
@@ -40,6 +37,7 @@ func _onRiprendiPressed() -> void:
 
 func _onTornaAlMenuPressed() -> void:
 	_impostaPausa(false)
+	SaveManager.salva_partita()
 	get_tree().change_scene_to_file(SCENA_MENU)
 
 

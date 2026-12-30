@@ -159,7 +159,7 @@ theme_override_styles/normal = SubResource("crema_n")
 theme_override_styles/pressed = SubResource("crema_p")
 theme_override_styles/hover = SubResource("crema_h")
 theme_override_styles/focus = SubResource("crema_h")
-text = "Torna al menù"
+text = "Salva e torna al menù"
 
 [node name="Esci" type="Button" parent="Centro/Menu" unique_id=642854390]
 custom_minimum_size = Vector2(360, 64)

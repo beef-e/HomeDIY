@@ -5,7 +5,7 @@ extends Control
 
 @export_file("*.tscn") var scenaGioco: String = ""
 
-@export var fileSalvataggio: String = "user://salvataggio.save"
+@export var fileSalvataggio: String = "user://savegame.json"
 
 
 const PAUSA := preload("res://src/ui/menus/menu_pausa.tscn")
@@ -15,17 +15,14 @@ const PAUSA := preload("res://src/ui/menus/menu_pausa.tscn")
 
 
 func _ready() -> void:
-	btnRiprendi.disabled = not FileAccess.file_exists(fileSalvataggio)
-	btnNuova.grab_focus()
+	get_tree().paused = false
+	btnRiprendi.disabled = not SaveManager.ha_salvataggio()
 
 
 func _avviaGioco() -> void:
-	if scenaGioco == "":
-		push_warning("MenuIniziale: manca la scena del gioco. Selezionala nell'Ispettore (campo 'Scena Gioco').")
-		return
-	_attivaPausa()
+	SaveManager.nuova_partita()
+	get_tree().paused = false
 	get_tree().change_scene_to_file(scenaGioco)
-
 
 
 func _attivaPausa() -> void:
@@ -40,6 +37,9 @@ func _onNuovaPartitaPressed() -> void:
 
 
 func _onRiprendiPartitaPressed() -> void:
+	if not SaveManager.carica_partita():
+		btnRiprendi.disabled = true
+		return
 	_avviaGioco()
 
 

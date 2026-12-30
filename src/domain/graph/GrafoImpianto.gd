@@ -88,3 +88,8 @@ func _lasciaPassare(nodo: NodoImpianto) -> bool:
 	if nodo.tipo == NodoImpianto.TipoNodo.CONTROLLO or nodo.tipo == NodoImpianto.TipoNodo.SORGENTE:
 		return nodo.is_working()
 	return true
+
+func get_tutti_gli_id() -> Array[String]:
+	var ids: Array[String] = []
+	ids.assign(nodi.keys())
+	return ids
