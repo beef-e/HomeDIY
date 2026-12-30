@@ -98,6 +98,14 @@ offset_bottom = 556.0
 mouse_default_cursor_shape = 2
 flat = true
 
+[node name="bottone_spazzatura" type="Button" parent="." unique_id=1043296545]
+offset_left = 290.0
+offset_top = 568.0
+offset_right = 402.0
+offset_bottom = 720.0
+mouse_default_cursor_shape = 2
+flat = true
+
 [connection signal="pressed" from="lampadine_nuove" to="." method="_on_lampadine_nuove_pressed"]
 [connection signal="pressed" from="interruttore_sgabuzzino" to="." method="_on_interruttore_sgabuzzino_pressed"]
 [connection signal="pressed" from="bottone_lampadina" to="." method="_on_bottone_lampadina_pressed"]
@@ -106,3 +114,4 @@ flat = true
 [connection signal="pressed" from="bottone_attrezzi" to="." method="_on_bottone_attrezzi_pressed"]
 [connection signal="pressed" from="bottone_cassettiera" to="." method="_on_bottone_cassettiera_pressed"]
 [connection signal="pressed" from="chiave_acqua" to="." method="_on_chiave_acqua_pressed"]
+[connection signal="pressed" from="bottone_spazzatura" to="." method="_on_bottone_spazzatura_pressed"]

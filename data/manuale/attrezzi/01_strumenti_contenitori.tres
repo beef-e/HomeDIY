@@ -11,12 +11,12 @@ leftTitle = "Cassetta e cassettiera"
 leftText = "Nello [b]Sgabuzzino[/b] trovi tre contenitori persistenti:
 
 • [b]Cassetta degli attrezzi[/b]: contiene cacciaviti, cercafase e strumenti da lavoro.
-• [b]Cassettiera[/b]: contiene ricambi e consumabili vari (lampadine LED, ecc.).
+• [b]Cassettiera[/b]: contiene ricambi e consumabili vari (guarnizioni, viti, ecc.).
 • [b]Pila delle lampadine[/b]: fornisce le lampadine di ricambio per tutta la casa!
 
 Clicca su un oggetto per spostarlo nel tuo inventario e viceversa."
 rightTitle = "Gestione dell'inventario"
 rightText = "Puoi portare al massimo [b]5 oggetti[/b] alla volta.
 
-Se l'inventario è pieno, non potrai raccogliere nuovi attrezzi né smontare componenti guasti: riponi ciò che non ti serve nello sgabuzzino prima di tornare al lavoro."
+Se l'inventario è pieno, non potrai raccogliere nuovi attrezzi né smontare componenti guasti: riponi ciò che non ti serve nello sgabuzzino o butta i rifiuti con scopa e paletta prima di tornare al lavoro."
 metadata/_custom_type_script = "uid://tbwh3pwghghu"

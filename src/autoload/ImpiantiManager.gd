@@ -65,7 +65,7 @@ func montaSmonta(nodoId: String) -> void:
 	if nodo.condizione == NodoElettrico.Status.ASSENTE:
 		var taken = InventoryManager.getSelectedItem()
 		if (nodo.id.contains("SPECCHIO") and taken != null and taken.id == "LAMPADINA_NUOVA"):
-			# EventBus.feedback_azione.emit("Lampadina fulminata smontata.", false)
+			EventBus.feedback_azione.emit("Questa lampadina non va bene, è troppo potente. Cercane una adatta", true)
 			print("[ERRATO] Questa lampadina non va bene, è troppo potente: ")
 			return
 		if taken != null and taken.id == "LAMPADINA_NUOVA" or (taken.id == "LAMPADINA_SPECCHIO_NUOVA" and nodo.id.contains("SPECCHIO")):

@@ -81,6 +81,16 @@ func _on_bottone_cassettiera_pressed() -> void:
 
 func _on_chiave_acqua_pressed() -> void:
 	ImpiantiManager.toggle_faucet("CHIAVE_GENERALE")
-	print(ImpiantiManager.idraulico.ricercaNodo("CHIAVE_GENERALE").trigger)
+	if (ImpiantiManager.idraulico.ricercaNodo("CHIAVE_GENERALE").trigger == false):
+		EventBus.feedback_azione.emit("La chiave dell'acqua è chiusa", false)
+	else:
+		EventBus.feedback_azione.emit("La chiave dell'acqua è aperta", false)
 	EventBus.interactable_clicked.emit("CHIAVE_GENERALE")
-	
+
+
+func _on_bottone_spazzatura_pressed() -> void:
+	if (InventoryManager.getSelectedItem() != null):
+		if(InventoryManager.getSelectedItem().tipo == Item.Categoria.ATTREZZO):
+			EventBus.feedback_azione.emit("Riponi gli attrezzi al loro posto", true)
+			return
+		InventoryManager.consumaItem()
