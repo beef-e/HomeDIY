@@ -12,9 +12,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		print("primoqui")
 		if not (_siamoNelMenu() or (not get_tree().paused and OverlayManager.isOpen())):
-				print("qui")
 				_impostaPausa(not visible)
 				get_viewport().set_input_as_handled()
 

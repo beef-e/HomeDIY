@@ -152,8 +152,6 @@ func _applica_elettrico(dati: Dictionary) -> void:
 		nodo.condizione = int(e.get("condizione", NodoElettrico.Status.SANO)) as NodoElettrico.Status
 
 
-# --- HELPER ITEM <-> DICTIONARY ---
-
 func _item_to_dict(item: Item) -> Dictionary:
 	return {
 		"id": item.id,
