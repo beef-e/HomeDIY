@@ -20,7 +20,6 @@ func _ready() -> void:
 
 
 func _avviaGioco() -> void:
-	SaveManager.nuova_partita()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(scenaGioco)
 
@@ -33,6 +32,7 @@ func _attivaPausa() -> void:
 
 
 func _onNuovaPartitaPressed() -> void:
+	SaveManager.nuova_partita()
 	_avviaGioco()
 
 
