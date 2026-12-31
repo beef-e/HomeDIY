@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dartugkw2exh6"]
+
+[ext_resource type="Script" uid="uid://dyvda4lneadkf" path="res://menu_impostazioni.gd" id="1_6stl1"]
+
+[node name="menu_impostazioni" type="Control" unique_id=1934909956]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6stl1")
+
+[node name="Sfondo" type="ColorRect" parent="." unique_id=2103648456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9529412, 0.9019608, 0.7411765, 0.6039216)
+
+[node name="Pannello" type="PanelContainer" parent="." unique_id=1564422452]
+custom_minimum_size = Vector2(520, 320)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -15.5
+offset_right = 100.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margine" type="MarginContainer" parent="Pannello" unique_id=887154087]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Pannello/Margine" unique_id=1779018969]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Titolo" type="Label" parent="Pannello/Margine/VBox" unique_id=596324350]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "IMPOSTAZIONI"
+
+[node name="Separatore" type="HSeparator" parent="Pannello/Margine/VBox" unique_id=1771333042]
+layout_mode = 2
+
+[node name="RigaVolume" type="HBoxContainer" parent="Pannello/Margine/VBox" unique_id=1419375624]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelVolume" type="Label" parent="Pannello/Margine/VBox/RigaVolume" unique_id=268511712]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Volume Generale"
+
+[node name="SliderVolume" type="HSlider" parent="Pannello/Margine/VBox/RigaVolume" unique_id=764384840]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LabelValore" type="Label" parent="Pannello/Margine/VBox/RigaVolume" unique_id=2125407660]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "100%"
+
+[node name="RigaFullscreen" type="HBoxContainer" parent="Pannello/Margine/VBox" unique_id=1019129151]
+layout_mode = 2
+
+[node name="CheckFullscreen" type="CheckButton" parent="Pannello/Margine/VBox/RigaFullscreen" unique_id=896109442]
+layout_mode = 2
+text = "Schermo Intero"
+
+[node name="LabelTesto" type="Label" parent="Pannello/Margine/VBox/RigaFullscreen" unique_id=1141212112]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Schermo Intero"
+
+[node name="RigaRisoluzione" type="HBoxContainer" parent="Pannello/Margine/VBox" unique_id=1168731486]
+layout_mode = 2
+
+[node name="OptionRisoluzione" type="OptionButton" parent="Pannello/Margine/VBox/RigaRisoluzione" unique_id=2089010863]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="LabelTesto" type="Label" parent="Pannello/Margine/VBox/RigaRisoluzione" unique_id=1537570715]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Risoluzione"
+
+[node name="Spaziatore" type="Control" parent="Pannello/Margine/VBox" unique_id=1009234599]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnChiudi" type="Button" parent="Pannello/Margine/VBox" unique_id=3161765]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+text = "Salva e chiudi"

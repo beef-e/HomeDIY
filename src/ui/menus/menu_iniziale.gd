@@ -9,6 +9,10 @@ extends Control
 
 
 const PAUSA := preload("res://src/ui/menus/menu_pausa.tscn")
+const IMPOSTAZIONI := preload("res://src/ui/menus/menu_impostazioni.tscn")
+const CREDITI := preload("res://src/ui/menus/menu_crediti.tscn")
+var _pannello_impostazioni: Control = null
+var _pannello_crediti: Control = null
 
 @onready var btnNuova: Button = $Menu/NuovaPartita
 @onready var btnRiprendi: Button = $Menu/RiprendiPartita
@@ -44,11 +48,25 @@ func _onRiprendiPartitaPressed() -> void:
 
 
 func _onImpostazioniPressed() -> void:
-	print("Impostazioni: da fare")
+	if _pannello_impostazioni != null:
+		return
+	_pannello_impostazioni = IMPOSTAZIONI.instantiate()
+	add_child(_pannello_impostazioni)
+	_pannello_impostazioni.chiuso.connect(func():
+		_pannello_impostazioni = null
+		$Menu/Impostazioni.grab_focus()
+	)
 
 
 func _onCreditiPressed() -> void:
-	print("Crediti: da fare")
+	if _pannello_crediti != null:
+		return
+	_pannello_crediti = CREDITI.instantiate()
+	add_child(_pannello_crediti)
+	_pannello_crediti.chiuso.connect(func():
+		_pannello_crediti = null
+		$Menu/Crediti.grab_focus()
+	)
 
 
 func _onEsciPressed() -> void:

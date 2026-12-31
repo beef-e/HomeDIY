@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c7vesaxqpfh2s"]
+
+[ext_resource type="Script" uid="uid://dhgtsommai0lu" path="res://src/ui/menus/menu_crediti.gd" id="1_xptsb"]
+
+[node name="Menucrediti" type="Control" unique_id=1713701853]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xptsb")
+
+[node name="Sfondo" type="ColorRect" parent="." unique_id=2132965096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pannello" type="PanelContainer" parent="." unique_id=2125144646]
+custom_minimum_size = Vector2(560, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -40.5
+offset_right = 80.0
+offset_bottom = 40.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margine" type="MarginContainer" parent="Pannello" unique_id=2026441415]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="Pannello/Margine" unique_id=1255692784]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titolo" type="Label" parent="Pannello/Margine/VBox" unique_id=1612195359]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "CREDITI"
+
+[node name="Separatore" type="HSeparator" parent="Pannello/Margine/VBox" unique_id=1664899133]
+layout_mode = 2
+
+[node name="TestoCrediti" type="RichTextLabel" parent="Pannello/Margine/VBox" unique_id=197908592]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="BtnChiudi" type="Button" parent="Pannello/Margine/VBox" unique_id=1551503128]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Chiudi"
