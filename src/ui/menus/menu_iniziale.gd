@@ -48,14 +48,7 @@ func _onRiprendiPartitaPressed() -> void:
 
 
 func _onImpostazioniPressed() -> void:
-	if _pannello_impostazioni != null:
-		return
-	_pannello_impostazioni = IMPOSTAZIONI.instantiate()
-	add_child(_pannello_impostazioni)
-	_pannello_impostazioni.chiuso.connect(func():
-		_pannello_impostazioni = null
-		$Menu/Impostazioni.grab_focus()
-	)
+	print("Impostazioni: da fare")
 
 
 func _onCreditiPressed() -> void:
