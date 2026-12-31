@@ -9,9 +9,7 @@ extends Control
 
 
 const PAUSA := preload("res://src/ui/menus/menu_pausa.tscn")
-const IMPOSTAZIONI := preload("res://src/ui/menus/menu_impostazioni.tscn")
 const CREDITI := preload("res://src/ui/menus/menu_crediti.tscn")
-var _pannello_impostazioni: Control = null
 var _pannello_crediti: Control = null
 
 @onready var btnNuova: Button = $Menu/NuovaPartita
