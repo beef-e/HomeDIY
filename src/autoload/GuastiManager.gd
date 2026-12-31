@@ -4,22 +4,29 @@ const min_tempo_guasti = 45
 const max_tempo_guasti = 70
 const max_guasti_active = 2
 
-var timer: Timer
+var timer: Timer = null
 
 func _ready() -> void:
 	timer_conf()
-
-func timer_conf() -> void:
-	timer = Timer.new()
-	timer.wait_time = randf_range(min_tempo_guasti, max_tempo_guasti)
-	timer.one_shot = false
-	timer.autostart = true
 	
 	timer.timeout.connect(timerTerminato)
 	
 	add_child(timer)
 	EventBus.game_mode_changed.connect(onGameModeChange)
 	onGameModeChange(EventBus.in_partita)
+
+func timer_conf() -> void:
+	if (timer == null):
+		timer = Timer.new()
+	timer.wait_time = randf_range(min_tempo_guasti, max_tempo_guasti)
+	timer.one_shot = false
+	timer.autostart = true
+	
+	#timer.timeout.connect(timerTerminato)
+	#
+	#add_child(timer)
+	#EventBus.game_mode_changed.connect(onGameModeChange)
+	#onGameModeChange(EventBus.in_partita)
 
 func timerTerminato():
 	timer.wait_time = randf_range(min_tempo_guasti, max_tempo_guasti)
