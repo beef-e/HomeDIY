@@ -65,6 +65,15 @@ func test_contatore_e_quadro_non_si_guastano() -> void:
 		assert_float(_nodo(id).pesoGuasto).override_failure_message("%s non dovrebbe essere guastabile" % id).is_equal(0.0)
 
 
+func test_ogni_guasto_generabile_e_riparabile() -> void:
+	# si riparano solo lampadine (montaSmonta) e scatole di derivazione
+	for id: String in grafo.nodi:
+		if _nodo(id).pesoGuasto <= 0.0:
+			continue
+		var riparabile: bool = id.begins_with("LAMP_") or id.ends_with("_LUCI") or id.ends_with("_PRESE")
+		assert_bool(riparabile).override_failure_message("Il guasto su %s non si può riparare" % id).is_true()
+
+
 func test_ogni_build_crea_un_grafo_indipendente() -> void:
 	var altro: GrafoImpianto = ElettricoBuilder.build()
 	_nodo("SALVAVITA").toggle()
