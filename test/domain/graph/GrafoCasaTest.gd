@@ -24,13 +24,13 @@ func test_ogni_destinazione_ha_scena_e_nome() -> void:
 			assert_bool(GrafoCasa.NOMI_STANZE.has(destinazione)).override_failure_message("Nessun nome per %s" % destinazione).is_true()
 
 
-func test_scene_delle_stanze_implementate_esistono() -> void:
-	for stanza: String in ["cucina", "bagno", "sgabuzzino"]:
+func test_scene_delle_stanze_esistono() -> void:
+	for stanza: String in GrafoCasa.SCENE_STANZE:
 		var percorso: String = GrafoCasa.get_percorso_scena(stanza)
 		assert_bool(ResourceLoader.exists(percorso)).override_failure_message("Scena mancante: %s" % percorso).is_true()
 
 
-func test_scena_camera_esiste(do_skip := true, skip_reason := "Camera da letto non ancora implementata") -> void:
+func test_scena_camera_esiste() -> void:
 	assert_bool(ResourceLoader.exists(GrafoCasa.get_percorso_scena("camera"))).is_true()
 
 
