@@ -89,7 +89,7 @@ func nuova_partita() -> void:
 	InventoryManager.inizializzaContenitori()
 	MissionManager.missioniAttive.clear()
 	MissionManager.missioniCompletate.clear()
-	GuastiManager.timer_conf()
+	GuastiManager.timer.start(randf_range(GuastiManager.min_tempo_guasti, GuastiManager.max_tempo_guasti))
 
 
 func _serializza_idraulico() -> Dictionary:
