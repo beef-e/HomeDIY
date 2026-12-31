@@ -1,12 +1,14 @@
 extends GdUnitTestSuite
 
 # Test di ImpiantiManager: interazioni del giocatore con l'impianto elettrico
-# (interruttori, salvavita, scoperta dei guasti, sostituzione delle lampadine).
+# (interruttori, salvavita, scoperta dei guasti, sostituzione delle lampadine)
+# e con quello idraulico (rubinetti, chiave generale, scoperta dei guasti).
 
 
 func before_test() -> void:
 	GuastiManager.timer.paused = true
 	ImpiantiManager.elettrico = ElettricoBuilder.build()
+	ImpiantiManager.idraulico = IdraulicoBuilder.build()
 	_svuota_inventario()
 	MissionManager.missioniAttive.clear()
 	MissionManager.missioniCompletate.clear()
@@ -14,10 +16,11 @@ func before_test() -> void:
 
 func after_test() -> void:
 	ImpiantiManager.elettrico = ElettricoBuilder.build()
+	ImpiantiManager.idraulico = IdraulicoBuilder.build()
 	_svuota_inventario()
 	MissionManager.missioniAttive.clear()
 	MissionManager.missioniCompletate.clear()
-	GuastiManager.timer.paused = false
+	GuastiManager.timer.paused = not EventBus.in_partita
 
 
 func _svuota_inventario() -> void:
@@ -27,6 +30,10 @@ func _svuota_inventario() -> void:
 
 func _nodo(id: String) -> NodoElettrico:
 	return ImpiantiManager.elettrico.ricercaNodo(id) as NodoElettrico
+
+
+func _nodo_idr(id: String) -> NodoIdraulico:
+	return ImpiantiManager.idraulico.ricercaNodo(id) as NodoIdraulico
 
 
 func _spegni(id_interruttore: String) -> void:
@@ -222,3 +229,88 @@ func test_oggetto_sbagliato_non_ripara_il_portalampada() -> void:
 
 	assert_int(_nodo("LAMP_CUCINA").condizione).is_equal(NodoElettrico.Status.ASSENTE)
 	await assert_signal(EventBus).is_emitted("feedback_azione", any(), true)
+
+
+# --- Rubinetti e chiave dell'acqua ---
+
+func test_aprire_il_rubinetto_fa_uscire_l_acqua() -> void:
+	monitor_signals(EventBus, false)
+
+	ImpiantiManager.toggle_faucet("LAVABO")
+
+	assert_bool(_nodo_idr("LAVABO").is_working()).is_true()
+	assert_bool(_nodo_idr("BIDET").is_working()).is_false()
+	await assert_signal(EventBus).is_emitted("graph_state_changed", "IDRAULICO")
+
+
+func test_chiudere_il_rubinetto_ferma_l_acqua() -> void:
+	ImpiantiManager.toggle_faucet("LAVABO")
+	ImpiantiManager.toggle_faucet("LAVABO")
+
+	assert_bool(_nodo_idr("LAVABO").is_working()).is_false()
+
+
+func test_chiave_generale_chiusa_toglie_l_acqua_a_tutta_la_casa() -> void:
+	ImpiantiManager.toggle_faucet("LAVABO")
+	ImpiantiManager.toggle_faucet("LAVELLO")
+
+	ImpiantiManager.toggle_faucet("CHIAVE_GENERALE")
+
+	for id: String in ["LAVABO", "LAVELLO"]:
+		assert_bool(_nodo_idr(id).is_working()).override_failure_message("%s non dovrebbe avere acqua" % id).is_false()
+		assert_int(_nodo_idr(id).statoPressione).is_equal(NodoIdraulico.Pressione.BASSA)
+
+
+func test_riaprire_la_chiave_generale_ripristina_l_acqua() -> void:
+	ImpiantiManager.toggle_faucet("LAVABO")
+	ImpiantiManager.toggle_faucet("CHIAVE_GENERALE")
+	ImpiantiManager.toggle_faucet("CHIAVE_GENERALE")
+
+	assert_bool(_nodo_idr("LAVABO").is_working()).is_true()
+	assert_int(_nodo_idr("LAVABO").statoPressione).is_equal(NodoIdraulico.Pressione.MEDIA)
+
+
+# --- Guasti idraulici ---
+
+func test_rubinetto_otturato_non_eroga() -> void:
+	_nodo_idr("LAVABO").statoGuarnizione = NodoIdraulico.Guarnizione.OTTURATO
+
+	ImpiantiManager.toggle_faucet("LAVABO")
+
+	assert_bool(_nodo_idr("LAVABO").is_working()).is_false()
+
+
+func test_rubinetto_con_perdita_eroga_a_pressione_ridotta() -> void:
+	_nodo_idr("LAVABO").statoGuarnizione = NodoIdraulico.Guarnizione.PERDITA
+
+	ImpiantiManager.toggle_faucet("LAVABO")
+
+	assert_bool(_nodo_idr("LAVABO").is_working()).is_true()
+	assert_int(_nodo_idr("LAVABO").getPressioneUscita()).is_equal(NodoIdraulico.Pressione.MEDIO_BASSA)
+
+
+func test_usare_un_rubinetto_guasto_crea_la_missione() -> void:
+	_nodo_idr("LAVABO").statoGuarnizione = NodoIdraulico.Guarnizione.OTTURATO
+	monitor_signals(EventBus, false)
+
+	ImpiantiManager.toggle_faucet("LAVABO")
+
+	assert_bool(_nodo_idr("LAVABO").scoperto).is_true()
+	assert_int(MissionManager.get_numero_attive()).is_equal(1)
+	assert_str(MissionManager.get_lista_attive()[0]["impiantoID"]).is_equal("IDRAULICO")
+	await assert_signal(EventBus).is_emitted("guasto_scoperto", "IDRAULICO", "LAVABO", any())
+
+
+func test_usare_un_rubinetto_sano_non_crea_missioni() -> void:
+	ImpiantiManager.toggle_faucet("LAVABO")
+	ImpiantiManager.toggle_faucet("LAVABO")
+
+	assert_int(MissionManager.get_numero_attive()).is_equal(0)
+
+
+func test_lavatrice_elettrica_e_idraulica_sono_indipendenti() -> void:
+	# lo stesso id compare nei due impianti
+	ImpiantiManager.flip_trigger("LAVATRICE")
+
+	assert_bool(_nodo("LAVATRICE").is_on()).is_true()
+	assert_bool(_nodo_idr("LAVATRICE").is_on()).is_false()

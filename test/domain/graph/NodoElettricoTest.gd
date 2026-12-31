@@ -54,7 +54,7 @@ func test_non_funziona_senza_tensione() -> void:
 func test_attiva_ripristina_la_tensione() -> void:
 	var nodo := _crea_nodo()
 	nodo.reset()
-	nodo.attiva()
+	nodo.attiva(nodo, "")
 
 	assert_bool(nodo.tensione).is_true()
 	assert_bool(nodo.is_working()).is_true()
